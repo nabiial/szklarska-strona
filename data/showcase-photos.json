@@ -115,7 +115,7 @@
     {
       "slug": "billard",
       "folder": "billard",
-      "title": "Pokój gier",
+      "title": "Pokój gier — stół bilardowy / pingpongowy",
       "title_en": "Games room",
       "title_de": "Spielzimmer",
       "description": "Przestrzeń do wspólnej zabawy dla dzieci i dorosłych. Ma osobne wyjście na mini taras oraz dostęp do ganku z ogródkiem. Mini taras to kameralne miejsce przy pokoju gier, idealne na chwilę oddechu z widokiem na ogród.",
@@ -128,29 +128,6 @@
         "/assets/library/rooms/billard/normalne/dji_mimo_20260927_170116_20260927170114_1790612277170_photo.webp",
         "/assets/library/rooms/billard/closeup/6E8A5998.webp",
         "/assets/library/rooms/billard/closeup/6E8A6004.webp"
-      ]
-    },
-    {
-      "slug": "guest-bedroom",
-      "folder": "guest-bedroom",
-      "title": "Gabinet",
-      "title_en": "Study",
-      "title_de": "Arbeitszimmer",
-      "description": "Oddzielne pomieszczenie do pracy, które pozwala wygodnie pracować zdalnie w otoczeniu gór.",
-      "description_en": "A separate workspace where you can work remotely in comfort, surrounded by the mountains.",
-      "description_de": "Ein separates Arbeitszimmer, in dem Sie in angenehmer Umgebung und mit Blick auf die Berge bequem im Homeoffice arbeiten können.",
-      "images": [
-        "/assets/library/rooms/guest-bedroom/cover.webp",
-        "/assets/library/rooms/guest-bedroom/normalne/dji_mimo_20260927_164758_20260927164753_1790612285901_photo.webp",
-        "/assets/library/rooms/guest-bedroom/normalne/dji_mimo_20260927_164806_20260927164803_1790612285474_photo.webp",
-        "/assets/library/rooms/guest-bedroom/normalne/dji_mimo_20260927_164812_20260927164809_1790612285013_photo.webp",
-        "/assets/library/rooms/guest-bedroom/normalne/dji_mimo_20260927_164818_20260927164815_1790612284828_photo.webp",
-        "/assets/library/rooms/guest-bedroom/closeup/6E8A5777.webp",
-        "/assets/library/rooms/guest-bedroom/closeup/6E8A5778.webp",
-        "/assets/library/rooms/guest-bedroom/closeup/6E8A5782.webp",
-        "/assets/library/rooms/guest-bedroom/closeup/6E8A5783.webp",
-        "/assets/library/rooms/guest-bedroom/closeup/6E8A5784.webp",
-        "/assets/library/rooms/guest-bedroom/closeup/6E8A5787.webp"
       ]
     },
     {
@@ -276,19 +253,12 @@
       ]
     },
     {
-      "slug": "drone-views",
+      "slug": "property-details",
       "folder": "property",
-      "title": "Pozostałe ujęcia zewnętrzne i z drona",
-      "title_en": "Additional exterior and drone views",
-      "title_de": "Weitere Außen- und Drohnenaufnahmen",
+      "title": "Detale nieruchomości",
+      "title_en": "Property details",
+      "title_de": "Details der Immobilie",
       "images": [
-        "/assets/library/property/normalne/DJI_20260928095453_0138_D.webp",
-        "/assets/library/property/normalne/DJI_20260928100022_0158_D.webp",
-        "/assets/library/property/normalne/DJI_20260928100118_0159_D.webp",
-        "/assets/library/property/normalne/DJI_20260928112337_0173_D.webp",
-        "/assets/library/property/normalne/DJI_20260928120431_0179_D.webp",
-        "/assets/library/property/normalne/DJI_20260928120439_0180_D.webp",
-        "/assets/library/property/normalne/DJI_20260928120444_0181_D.webp",
         "/assets/library/property/closeup/6E8A6084.webp",
         "/assets/library/property/closeup/6E8A6093.webp",
         "/assets/library/property/closeup/6E8A6114.webp",
@@ -303,6 +273,22 @@
         "/assets/library/property/closeup/6E8A6310.webp",
         "/assets/library/property/closeup/6E8A6315.webp",
         "/assets/library/property/closeup/6E8A6352.webp"
+      ]
+    },
+    {
+      "slug": "drone-views",
+      "folder": "property",
+      "title": "Ujęcia z drona",
+      "title_en": "Drone views",
+      "title_de": "Drohnenaufnahmen",
+      "images": [
+        "/assets/library/property/normalne/DJI_20260928095453_0138_D.webp",
+        "/assets/library/property/normalne/DJI_20260928100022_0158_D.webp",
+        "/assets/library/property/normalne/DJI_20260928100118_0159_D.webp",
+        "/assets/library/property/normalne/DJI_20260928112337_0173_D.webp",
+        "/assets/library/property/normalne/DJI_20260928120431_0179_D.webp",
+        "/assets/library/property/normalne/DJI_20260928120439_0180_D.webp",
+        "/assets/library/property/normalne/DJI_20260928120444_0181_D.webp"
       ]
     }
   ]
