@@ -247,8 +247,7 @@
     var openLightbox;
     function refreshPhotoIndexes() {
       Array.prototype.forEach.call(section.querySelectorAll(".gorna-photo-tile"), function (tile) {
-        var src = tile.getAttribute("data-photo-src");
-        tile.setAttribute("data-photo-index", String(allPhotos.findIndex(function (photo) { return photo.src === src; })));
+        tile.setAttribute("data-photo-index", String(allPhotos.indexOf(tile._photoItem)));
       });
       count.textContent = allPhotos.length + " " + T.photos;
     }
@@ -268,6 +267,7 @@
         var button = el("button", "gorna-photo-tile");
         button.type = "button";
         button.setAttribute("data-photo-src", src);
+        button._photoItem = item;
         button.setAttribute("data-photo-index", String(allPhotos.length - 1));
         button.setAttribute("aria-label", T.viewPhoto + ": " + item.alt);
 
