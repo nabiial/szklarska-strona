@@ -237,34 +237,50 @@
     track.replaceChildren();
 
     const lightbox = createLightbox(slides);
+    const slideImages = [];
     slides.forEach((item, index) => {
       const slide = document.createElement("div");
       slide.className = "gorna-carousel-slide";
 
       const image = document.createElement("img");
-      image.loading = "eager";
+      image.loading = index === 0 ? "eager" : "lazy";
       image.decoding = "async";
       image.alt = item.alt?.[lang] || (ui.photo + " " + (index + 1));
       image.tabIndex = 0;
       image.setAttribute("role", "button");
       image.setAttribute("aria-label", image.alt + " — " + ui.photo);
+      image.dataset.carouselSrc = item.src;
       image.addEventListener("error", () => {
         slide.replaceChildren(makePlaceholder(item, index));
       }, { once: true });
-      image.addEventListener("click", () => lightbox.open(index, image));
+      image.addEventListener("click", () => {
+        loadSlideImage(index);
+        lightbox.open(index, image);
+      });
       image.addEventListener("keydown", event => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
+          loadSlideImage(index);
           lightbox.open(index, image);
         }
       });
-      image.src = item.src;
+      slideImages.push(image);
       slide.appendChild(image);
       track.appendChild(slide);
     });
 
+    // The carousel starts by loading only the first image. Other full-size
+    // photographs are requested only when the visitor navigates to that slide.
+    function loadSlideImage(index) {
+      const image = slideImages[index];
+      if (!image || image.getAttribute("src") || !image.dataset.carouselSrc) return;
+      image.src = image.dataset.carouselSrc;
+      delete image.dataset.carouselSrc;
+    }
+
     let current = 0;
     const render = () => {
+      loadSlideImage(current);
       track.style.transform = "translate3d(-" + (current * 100) + "%,0,0)";
       if (counter) counter.textContent = (current + 1) + " / " + slides.length;
       previous.disabled = current === 0;
