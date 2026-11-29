@@ -31,11 +31,19 @@
         var href='/rooms/'+routeSlug(r.slug)+'/?lang='+encodeURIComponent(lang);
         var cover=asset(r.cover || (r.gallery||[])[0]);
         var count=uniquePhotos(r).length;
+        if(!cover)return '';
         return '<a class="cms-room-card" href="'+escapeHtml(href)+'" data-room-slug="'+escapeHtml(r.slug)+'">'+
           '<span class="cms-room-card__media"><img src="'+escapeHtml(cover)+'" alt="'+escapeHtml(roomTitle(r))+'" loading="lazy"></span>'+
           '<span class="cms-room-card__caption"><span><span class="cms-room-card__name">'+escapeHtml(roomTitle(r))+'</span><span class="cms-room-card__count">'+escapeHtml(photoLabel(count))+'</span></span><span class="cms-room-card__arrow" aria-hidden="true">↗</span></span></a>';
       }).join('');
-      if (!items.length) container.innerHTML='<p class="library-empty">'+escapeHtml(lang==='en'?'No rooms added yet.':'Nie dodano jeszcze pomieszczeń.')+'</p>';
+      Array.prototype.forEach.call(container.querySelectorAll('.cms-room-card__media img'),function(img){
+        img.addEventListener('error',function(){
+          var card=img.closest('.cms-room-card');
+          if(card)card.remove();
+          if(!container.querySelector('.cms-room-card'))container.innerHTML='<p class="library-empty">'+escapeHtml(lang==='en'?'No rooms added yet.':'Nie dodano jeszcze pomieszczeń.')+'</p>';
+        },{once:true});
+      });
+      if (!container.querySelector('.cms-room-card')) container.innerHTML='<p class="library-empty">'+escapeHtml(lang==='en'?'No rooms added yet.':'Nie dodano jeszcze pomieszczeń.')+'</p>';
     });
   }
   function renderPropertyGallery(items) {
@@ -43,6 +51,9 @@
     items=items.filter(function(x){return x.visible!==false && x.image;}).sort(function(a,b){return (Number(a.sort_order)||0)-(Number(b.sort_order)||0);});
     container.classList.add('cms-property-gallery-grid');
     container.innerHTML=items.map(function(x,i){var title=x[lang==='en'?'title_en':lang==='de'?'title_de':'title']||x.title||'';return '<figure class="cms-property-photo"><img class="cms-property-photo__image" data-library-lightbox src="'+escapeHtml(asset(x.image))+'" alt="'+escapeHtml(x.alt||title||t.photo)+'" loading="lazy" data-gallery-index="'+i+'"><figcaption>'+escapeHtml(title)+'</figcaption></figure>';}).join('');
+    Array.prototype.forEach.call(container.querySelectorAll('.cms-property-photo__image'),function(img){
+      img.addEventListener('error',function(){var figure=img.closest('.cms-property-photo');if(figure)figure.remove();},{once:true});
+    });
     initSimpleLightbox(container);
   }
   function renderPlans(plans) {
