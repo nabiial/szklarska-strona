@@ -1531,3 +1531,6 @@
 #floor-0[hidden],#floor-1[hidden],#floor-2[hidden],
 .gorna-property-videos[hidden],.gorna-earth-overview[hidden]{display:none!important}
 #potencjal{overflow:visible!important}
+
+/* Legacy room subpage cards and secondary videos are intentionally replaced by the one-page gallery. */
+#floor-0,#floor-1,#floor-2,.gorna-property-videos,.gorna-earth-overview{display:none!important}
