@@ -110,7 +110,15 @@
     form.classList.add("gorna-contact-form--top");
     form.removeAttribute("id");
     var honeypot = form.querySelector(".gorna-contact-honeypot");
-    if (honeypot) honeypot.remove();
+    if (honeypot) {
+      var honeypotInput = honeypot.querySelector("input");
+      var honeypotLabel = honeypot.querySelector("label");
+      if (honeypotInput) {
+        honeypotInput.id = "contact-website-top";
+        honeypotInput.value = "";
+      }
+      if (honeypotLabel) honeypotLabel.htmlFor = "contact-website-top";
+    }
     var message = form.querySelector('textarea[name="message"]');
     if (message) {
       var field = message.closest(".gorna-contact-field");
@@ -413,7 +421,10 @@
 
   function hideLegacyContent() {
     ["#floor-0", "#floor-1", "#floor-2", ".gorna-property-videos", ".gorna-earth-overview"].forEach(function (selector) {
-      document.querySelectorAll(selector).forEach(function (node) { node.hidden = true; });
+      document.querySelectorAll(selector).forEach(function (node) {
+        node.hidden = true;
+        node.style.display = "none";
+      });
     });
   }
 
