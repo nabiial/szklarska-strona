@@ -1175,3 +1175,353 @@
  .gorna-potential-carousel .gorna-carousel-prev{left:10px}
  .gorna-potential-carousel .gorna-carousel-next{right:10px}
 }
+
+
+/* ===== Single-page property showcase redesign ===== */
+.framer-MKYZs > nav.framer-10x8oio{
+  position:sticky!important;top:0!important;z-index:1000!important;
+  display:flex!important;flex-direction:column!important;gap:0!important;
+  width:100%!important;padding:10px clamp(18px,4vw,58px)!important;
+  background:rgba(17,18,16,.96)!important;
+  border-bottom:1px solid rgba(230,224,211,.15)!important;
+  backdrop-filter:blur(16px);
+}
+.gorna-nav-topline{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;width:100%;min-height:27px;
+}
+.gorna-nav-topline .framer-a44mph{margin:0!important}
+.gorna-nav-links{
+  display:flex;align-items:center;gap:clamp(14px,2.8vw,34px);
+  width:100%;padding-top:8px;margin-top:6px;
+  border-top:1px solid rgba(230,224,211,.12);
+}
+.gorna-nav-item{flex:0 0 auto}
+.gorna-nav-item a{
+  color:rgba(241,237,229,.78)!important;text-decoration:none!important;
+  font-size:11px!important;letter-spacing:.07em!important;
+  transition:color .2s ease;
+}
+.gorna-nav-item a:hover{color:#fff!important}
+.gorna-nav-topline .gorna-language-switch{margin-left:auto!important}
+.gorna-nav-topline .gorna-language-panel{z-index:1100}
+#residence{
+  padding-top:clamp(34px,5vw,66px)!important;
+}
+.gorna-residence-copy{
+  max-width:1120px!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);
+  align-items:end;gap:12px 46px;
+}
+.gorna-intro-kicker,.gorna-editorial-kicker{
+  color:#bcae96;font-size:10px;letter-spacing:.18em;
+  text-transform:uppercase;font-weight:600;
+}
+.gorna-intro-title{
+  grid-column:1;max-width:780px;margin:10px 0 0!important;
+  color:#f2eee6;font:400 clamp(28px,4.5vw,54px)/1.12 "Manrope","Manrope Placeholder",sans-serif;
+  letter-spacing:-.045em;
+}
+.gorna-intro-highlights{
+  grid-column:2;grid-row:1/3;display:grid;grid-template-columns:1fr 1fr;
+  gap:11px 20px;margin:0;padding:0;list-style:none;
+}
+.gorna-intro-highlights li{
+  position:relative;padding:0 0 0 15px;color:rgba(243,239,232,.78);
+  font:400 12px/1.65 "Manrope","Manrope Placeholder",sans-serif;
+}
+.gorna-intro-highlights li:before{
+  content:"";position:absolute;left:0;top:.62em;width:5px;height:5px;
+  border-radius:50%;background:#bcae96;
+}
+.gorna-hero-contact{
+  position:absolute!important;z-index:30;right:clamp(22px,5.4vw,84px);
+  bottom:clamp(18px,3vw,42px);width:min(410px,calc(100% - 44px));
+  max-height:calc(100% - 34px);overflow:auto;
+  border:1px solid rgba(238,233,223,.24);border-radius:3px;
+  background:rgba(18,19,17,.91);backdrop-filter:blur(18px);
+  box-shadow:0 18px 50px rgba(0,0,0,.24);
+}
+.framer-16pzmbf{position:relative!important}
+.gorna-contact-form--top{
+  width:100%!important;max-width:none!important;margin:0!important;
+  padding:18px 20px 16px!important;border:0!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.gorna-contact-form--top .gorna-contact-form-heading{margin:0 0 12px!important}
+.gorna-contact-form--top .gorna-contact-form-heading h3{
+  margin:0!important;color:#f3efe8!important;font-size:17px!important;
+  line-height:1.25!important;font-weight:400!important;
+}
+.gorna-contact-form--top .gorna-contact-form-grid{
+  display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;
+}
+.gorna-contact-form--top .gorna-contact-field span{
+  display:block;margin-bottom:5px;font-size:10px!important;
+}
+.gorna-contact-form--top .gorna-contact-field input{
+  min-height:40px!important;height:40px!important;padding:8px 10px!important;
+  font-size:12px!important;
+}
+.gorna-contact-form--top .gorna-contact-consent{
+  margin-top:11px!important;padding-top:10px!important;
+}
+.gorna-contact-form--top .gorna-contact-consent-label{
+  gap:8px!important;font-size:10px!important;line-height:1.45!important;
+}
+.gorna-contact-form--top .gorna-contact-consent-label input{
+  width:15px!important;height:15px!important;flex-basis:15px!important;
+}
+.gorna-contact-form--top .gorna-contact-form-footer{
+  display:flex!important;align-items:center!important;gap:9px!important;
+  margin-top:12px!important;
+}
+.gorna-contact-form--top .gorna-contact-form-note{display:none!important}
+.gorna-contact-form--top .gorna-contact-submit{
+  width:100%!important;min-height:40px!important;padding:9px 12px!important;
+  font-size:11px!important;
+}
+.gorna-contact-form--top .gorna-contact-form-status{
+  margin:8px 0 0!important;font-size:11px!important;
+}
+.gorna-single-gallery,.gorna-rebuilt-section,.gorna-specification{
+  width:min(100% - 48px,1180px)!important;max-width:1180px!important;
+  margin:clamp(48px,7vw,94px) auto!important;padding:0!important;
+  color:#eee9df!important;
+}
+.gorna-editorial-heading{max-width:900px;margin:0 0 28px!important}
+.gorna-editorial-heading h2{
+  margin:10px 0 0!important;color:#f2eee6!important;
+  font:400 clamp(27px,4vw,46px)/1.14 "Manrope","Manrope Placeholder",sans-serif!important;
+  letter-spacing:-.04em!important;
+}
+.gorna-editorial-heading>p{
+  max-width:740px;margin:12px 0 0!important;color:rgba(234,229,218,.66)!important;
+  font:400 13px/1.75 "Manrope","Manrope Placeholder",sans-serif!important;
+}
+.gorna-gallery-count{
+  margin:13px 0 0!important;color:rgba(234,229,218,.48)!important;
+  font-size:10px!important;letter-spacing:.1em;text-transform:uppercase;
+}
+.gorna-photo-group{margin:clamp(32px,5vw,58px) 0}
+.gorna-photo-group__title{
+  margin:0 0 8px!important;color:#eee9df!important;
+  font:400 clamp(19px,2.3vw,25px)/1.25 "Manrope","Manrope Placeholder",sans-serif!important;
+}
+.gorna-photo-group__description{
+  max-width:760px;margin:0 0 17px!important;color:rgba(234,229,218,.55)!important;
+  font-size:12px!important;line-height:1.7!important;
+}
+.gorna-photo-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:9px;
+}
+.gorna-photo-tile{
+  display:block;position:relative;min-width:0;width:100%;padding:0;
+  overflow:hidden;border:0;border-radius:2px;background:#181a17;
+  cursor:zoom-in;aspect-ratio:4/3;
+}
+.gorna-photo-tile img{
+  display:block;width:100%;height:100%;object-fit:cover;
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .35s ease;
+}
+.gorna-photo-tile:hover img{transform:scale(1.035);opacity:.92}
+.gorna-showcase-lightbox{
+  position:fixed;inset:0;z-index:3000;display:none;align-items:center;
+  justify-content:center;padding:5vh 5vw;background:rgba(8,9,8,.96);
+}
+.gorna-showcase-lightbox.is-open{display:flex}
+.gorna-showcase-lightbox__image{
+  display:block;max-width:88vw;max-height:84vh;object-fit:contain;
+}
+.gorna-showcase-lightbox__close,.gorna-showcase-lightbox__previous,
+.gorna-showcase-lightbox__next{
+  position:absolute;display:grid;place-items:center;width:42px;height:42px;
+  border:1px solid rgba(230,224,211,.3);border-radius:50%;
+  background:rgba(26,28,25,.9);color:#f4efe4;font-size:26px;cursor:pointer;
+}
+.gorna-showcase-lightbox__close{top:20px;right:22px}
+.gorna-showcase-lightbox__previous{left:20px;top:50%;transform:translateY(-50%)}
+.gorna-showcase-lightbox__next{right:20px;top:50%;transform:translateY(-50%)}
+.gorna-showcase-lightbox__counter{
+  position:absolute;bottom:17px;left:50%;transform:translateX(-50%);
+  color:rgba(255,255,255,.7);font-size:11px;letter-spacing:.1em;
+}
+.gorna-plans-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;
+}
+.gorna-plan-card{
+  min-width:0;padding:18px;border:1px solid rgba(230,224,211,.16);
+  background:rgba(255,255,255,.018);
+}
+.gorna-plan-card__heading{margin:0 0 13px}
+.gorna-plan-card__number{
+  display:block;margin-bottom:7px;color:#bcae96;font-size:10px;letter-spacing:.14em;
+}
+.gorna-plan-card__heading h3{
+  margin:0;color:#f0ece4;font-size:17px;font-weight:400;line-height:1.35;
+}
+.gorna-plan-card__heading p{
+  margin:5px 0 0;color:rgba(238,233,223,.55);font-size:11px;
+}
+.gorna-plan-card__image-link{display:block;background:#171a17}
+.gorna-plan-card__image{
+  display:block;width:100%;height:auto;max-height:540px;object-fit:contain;
+}
+.gorna-plan-card__detail{
+  margin:12px 0 0;color:rgba(238,233,223,.62);font-size:11px;line-height:1.6;
+}
+.gorna-plans-download{
+  display:inline-flex;align-items:center;justify-content:center;
+  margin-top:23px;padding:13px 18px;border:1px solid rgba(230,224,211,.35);
+  color:#f0ece4!important;text-decoration:none!important;font-size:11px;
+  letter-spacing:.04em;transition:background .2s ease;
+}
+.gorna-plans-download:hover{background:rgba(255,255,255,.08)}
+.gorna-location-simple{
+  display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);
+  gap:clamp(20px,4vw,48px);align-items:center;
+  padding:clamp(15px,2.3vw,26px);
+  border:1px solid rgba(230,224,211,.16);
+}
+.gorna-location-simple__image{
+  display:block;width:100%;height:auto;max-height:540px;
+  object-fit:contain;background:#171a17;
+}
+.gorna-location-simple__copy{min-width:0}
+.gorna-location-simple__note{
+  margin:0 0 20px;color:rgba(238,233,223,.64);
+  font-size:12px;line-height:1.75;
+}
+.gorna-location-simple__links{display:flex;flex-direction:column;gap:9px}
+.gorna-location-simple__links a{
+  display:block;padding:13px 15px;border:1px solid rgba(230,224,211,.27);
+  color:#eee9df!important;text-decoration:none!important;font-size:11px;
+}
+.gorna-location-simple__links a:hover{background:rgba(255,255,255,.07)}
+.gorna-spec-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;
+}
+.gorna-spec-card{
+  padding:21px;border-top:1px solid rgba(230,224,211,.3);
+  background:rgba(255,255,255,.02);
+}
+.gorna-spec-card h3{
+  margin:0 0 16px;color:#f0ece4;font-size:17px;font-weight:400;
+}
+.gorna-spec-card ul{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.gorna-spec-card li{
+  position:relative;padding-left:15px;color:rgba(238,233,223,.67);
+  font-size:12px;line-height:1.6;
+}
+.gorna-spec-card li:before{
+  content:"";position:absolute;left:0;top:.58em;width:5px;height:5px;
+  border-radius:50%;background:#bcae96;
+}
+.gorna-scroll-story{
+  position:relative;min-height:155vh;margin:36px 0 55px;
+}
+.gorna-scroll-story__label{
+  position:relative;z-index:2;display:flex;align-items:center;gap:13px;
+  margin:0 0 13px;color:rgba(238,233,223,.65);
+}
+.gorna-scroll-story__label>span{
+  color:#bcae96;font-size:10px;letter-spacing:.16em;
+}
+.gorna-scroll-story__label h3{
+  margin:0;color:#f0ece4;font-size:17px;font-weight:400;
+}
+.gorna-scroll-story__stage{
+  position:sticky;top:132px;height:min(68vh,700px);min-height:360px;
+  overflow:hidden;background:#161815;
+}
+.gorna-scroll-story__photo{
+  position:absolute;inset:0;display:block;width:100%;height:100%;
+  object-fit:cover;
+}
+.gorna-scroll-story__photo--real{opacity:1}
+.gorna-scroll-story__photo--vision{
+  opacity:var(--concept-progress,0);
+  will-change:opacity;
+}
+.gorna-scroll-story__tags{
+  position:absolute;left:16px;right:16px;bottom:16px;
+  display:flex;justify-content:space-between;gap:12px;
+}
+.gorna-scroll-story__tag{
+  display:inline-flex;padding:9px 12px;background:rgba(17,18,16,.78);
+  color:#f0ece4;font-size:10px;letter-spacing:.07em;
+  backdrop-filter:blur(8px);
+}
+.gorna-scroll-story__tag--vision{opacity:var(--concept-progress,0)}
+.gorna-concepts-disclaimer{
+  margin:20px 0 0;color:rgba(238,233,223,.48);font-size:10px;line-height:1.6;
+}
+@media(max-width:1000px){
+  .gorna-residence-copy{grid-template-columns:1fr!important;gap:12px!important}
+  .gorna-intro-highlights{grid-column:1;grid-row:auto;max-width:750px}
+  .gorna-plans-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gorna-spec-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .framer-MKYZs > nav.framer-10x8oio{
+    padding:8px 15px!important;gap:0!important;
+  }
+  .gorna-nav-topline{min-height:25px}
+  .gorna-nav-links{
+    gap:20px!important;padding-top:9px!important;margin-top:6px!important;
+    overflow-x:auto!important;overflow-y:hidden!important;
+    scrollbar-width:none!important;white-space:nowrap!important;
+    -webkit-overflow-scrolling:touch;
+  }
+  .gorna-nav-links::-webkit-scrollbar{display:none}
+  .gorna-nav-item a{font-size:10px!important}
+  .gorna-hero-contact{
+    left:12px!important;right:12px!important;bottom:10px!important;
+    width:auto!important;max-height:46%!important;
+  }
+  .gorna-contact-form--top{padding:12px 13px 11px!important}
+  .gorna-contact-form--top .gorna-contact-form-heading{margin-bottom:8px!important}
+  .gorna-contact-form--top .gorna-contact-form-heading h3{font-size:15px!important}
+  .gorna-contact-form--top .gorna-contact-form-grid{gap:8px!important}
+  .gorna-contact-form--top .gorna-contact-field span{font-size:9px!important}
+  .gorna-contact-form--top .gorna-contact-field input{min-height:36px!important;height:36px!important;font-size:11px!important}
+  .gorna-contact-form--top .gorna-contact-consent{margin-top:8px!important;padding-top:8px!important}
+  .gorna-contact-form--top .gorna-contact-consent-label{font-size:9px!important;line-height:1.35!important}
+  .gorna-contact-form--top .gorna-contact-form-footer{margin-top:8px!important}
+  .gorna-contact-form--top .gorna-contact-submit{min-height:36px!important;font-size:10px!important}
+  .gorna-single-gallery,.gorna-rebuilt-section,.gorna-specification{
+    width:calc(100% - 30px)!important;margin:48px auto!important;
+  }
+  .gorna-editorial-heading{margin-bottom:20px!important}
+  .gorna-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+  .gorna-photo-tile{aspect-ratio:1/1}
+  .gorna-photo-group{margin:31px 0}
+  .gorna-photo-group__description{font-size:11px!important}
+  .gorna-plans-grid,.gorna-spec-grid{grid-template-columns:1fr}
+  .gorna-plan-card{padding:14px}
+  .gorna-plan-card__image{max-height:none}
+  .gorna-location-simple{grid-template-columns:1fr;padding:12px}
+  .gorna-location-simple__image{max-height:360px}
+  .gorna-scroll-story{min-height:125vh;margin:26px 0 38px}
+  .gorna-scroll-story__stage{top:112px;height:54vh;min-height:270px}
+  .gorna-scroll-story__label h3{font-size:15px}
+  .gorna-scroll-story__tags{left:8px;right:8px;bottom:8px}
+  .gorna-scroll-story__tag{padding:7px 9px;font-size:9px}
+  .gorna-showcase-lightbox{padding:5vh 10px}
+  .gorna-showcase-lightbox__image{max-width:96vw;max-height:78vh}
+  .gorna-showcase-lightbox__previous{left:8px}
+  .gorna-showcase-lightbox__next{right:8px}
+  .gorna-showcase-lightbox__close{top:12px;right:12px}
+}
+@media(max-width:390px){
+  .gorna-hero-contact{max-height:50%!important}
+  .gorna-contact-form--top .gorna-contact-field input{padding:6px 7px!important}
+  .gorna-nav-item a{font-size:9px!important}
+  .gorna-nav-links{gap:16px!important}
+  .gorna-intro-highlights{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .gorna-photo-tile img,.gorna-nav-item a{transition:none!important}
+}
