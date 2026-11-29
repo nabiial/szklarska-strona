@@ -10,23 +10,12 @@
       "/assets/library/property/normalne/DJI_20260928095453_0138_D.webp",
       "/assets/library/property/normalne/DJI_20260928100022_0158_D.webp",
       "/assets/library/property/normalne/DJI_20260928100118_0159_D.webp",
-      "/assets/library/property/normalne/DJI_20260928112337_0173_D.webp",
-      "/assets/library/property/normalne/DJI_20260928120431_0179_D.webp",
-      "/assets/library/property/normalne/DJI_20260928120439_0180_D.webp",
-      "/assets/library/property/normalne/DJI_20260928120444_0181_D.webp",
-      "/assets/library/property/closeup/6E8A6084.webp",
-      "/assets/library/property/closeup/6E8A6093.webp",
-      "/assets/library/property/closeup/6E8A6114.webp",
       "/assets/library/property/closeup/6E8A6150.webp",
       "/assets/library/property/closeup/6E8A6198.webp",
       "/assets/library/property/closeup/6E8A6234.webp",
-      "/assets/library/property/closeup/6E8A6264-Prompt.webp",
-      "/assets/library/property/closeup/6E8A6269.webp",
       "/assets/library/property/closeup/6E8A6282.webp",
-      "/assets/library/property/closeup/6E8A6290.webp",
       "/assets/library/property/closeup/6E8A6298.webp",
       "/assets/library/property/closeup/6E8A6310.webp",
-      "/assets/library/property/closeup/6E8A6315.webp",
       "/assets/library/property/closeup/6E8A6352.webp",
       "/assets/library/property/property-01.webp",
       "/assets/library/property/property-02.webp",
@@ -49,17 +38,10 @@
       "images": [
         "/assets/library/rooms/basen/cover.png",
         "/assets/library/rooms/basen/normalne/dji_mimo_20260927_165800_20260927165757_1790612279018_photo.webp",
-        "/assets/library/rooms/basen/normalne/dji_mimo_20260927_165916_20260927165912_1790612278827_photo.webp",
         "/assets/library/rooms/basen/normalne/dji_mimo_20260927_165932_20260927165930_1790612278255_photo.webp",
-        "/assets/library/rooms/basen/closeup/6E8A5973.webp",
         "/assets/library/rooms/basen/closeup/6E8A5975.webp",
         "/assets/library/rooms/basen/closeup/6E8A5978.webp",
-        "/assets/library/rooms/basen/closeup/6E8A5986.webp",
-        "/assets/library/rooms/basen/closeup/6E8A5988.webp",
-        "/assets/library/rooms/basen/closeup/6E8A5989.webp",
-        "/assets/library/rooms/basen/closeup/6E8A5991.webp",
-        "/assets/library/rooms/basen/closeup/6E8A5995.webp",
-        "/assets/library/rooms/basen/closeup/6E8A6353.webp"
+        "/assets/library/rooms/basen/closeup/6E8A5989.webp"
       ]
     },
     {
@@ -78,35 +60,8 @@
         "/assets/library/rooms/living-room/normalne/dji_mimo_20260927_170312_20260927170308_1790612274279_photo.webp",
         "/assets/library/rooms/living-room/normalne/Przestronny salon z wiklinowymi meblami.png",
         "/assets/library/rooms/living-room/normalne/Salon bez stolika pod telewizor.png",
-        "/assets/library/rooms/living-room/closeup/6E8A6013.webp",
-        "/assets/library/rooms/living-room/closeup/6E8A6014.webp",
-        "/assets/library/rooms/living-room/closeup/6E8A6016.webp",
-        "/assets/library/rooms/living-room/closeup/6E8A6018.webp",
-        "/assets/library/rooms/living-room/closeup/6E8A6021.webp",
-        "/assets/library/rooms/living-room/closeup/6E8A6024.webp",
-        "/assets/library/rooms/living-room/closeup/6E8A6028.webp",
         "/assets/library/rooms/living-room/closeup/6E8A6034.webp",
         "/assets/library/rooms/living-room/closeup/6E8A6036.webp"
-      ]
-    },
-    {
-      "slug": "kitchen-dining",
-      "folder": "kitchen-dining",
-      "title": "Łazienka",
-      "title_en": "Bathroom",
-      "title_de": "Badezimmer",
-      "description": "Funkcjonalna łazienka z prysznicem, toaletą i bidetem, wygodnie położona przy strefie basenu i rekreacji.",
-      "description_en": "A practical bathroom with a shower, toilet and bidet, conveniently located next to the pool and recreation area.",
-      "description_de": "Ein funktionales Badezimmer mit Dusche, WC und Bidet, günstig gelegen neben dem Pool- und Freizeitbereich.",
-      "images": [
-        "/assets/library/rooms/kitchen-dining/cover.webp",
-        "/assets/library/rooms/kitchen-dining/normalne/dji_mimo_20260927_170858_20260927170853_1790612273347_photo.webp",
-        "/assets/library/rooms/kitchen-dining/normalne/dji_mimo_20260927_170858_20260927170856_1790612272998_photo.webp",
-        "/assets/library/rooms/kitchen-dining/normalne/dji_mimo_20260927_170906_20260927170902_1790612272656_photo.webp",
-        "/assets/library/rooms/kitchen-dining/closeup/6E8A6040.webp",
-        "/assets/library/rooms/kitchen-dining/closeup/6E8A6049.webp",
-        "/assets/library/rooms/kitchen-dining/closeup/6E8A6053.webp",
-        "/assets/library/rooms/kitchen-dining/closeup/6E8A6054.webp"
       ]
     },
     {
@@ -178,11 +133,7 @@
         "/assets/library/rooms/pomieszczenie-gospodarcze/normalne/dji_mimo_20260927_165626_20260927165624_1790612281495_photo.webp",
         "/assets/library/rooms/pomieszczenie-gospodarcze/normalne/dji_mimo_20260927_165630_20260927165626_1790612280890_photo.webp",
         "/assets/library/rooms/pomieszczenie-gospodarcze/normalne/dji_mimo_20260927_165734_20260927165728_1790612280699_photo.webp",
-        "/assets/library/rooms/pomieszczenie-gospodarcze/normalne/dji_mimo_20260927_165742_20260927165737_1790612280020_photo.webp",
-        "/assets/library/rooms/pomieszczenie-gospodarcze/closeup/6E8A5901.webp",
-        "/assets/library/rooms/pomieszczenie-gospodarcze/closeup/6E8A5906.webp",
-        "/assets/library/rooms/pomieszczenie-gospodarcze/closeup/6E8A5910.webp",
-        "/assets/library/rooms/pomieszczenie-gospodarcze/closeup/6E8A5911.webp"
+        "/assets/library/rooms/pomieszczenie-gospodarcze/normalne/dji_mimo_20260927_165742_20260927165737_1790612280020_photo.webp"
       ]
     },
     {
@@ -197,15 +148,8 @@
       "images": [
         "/assets/library/rooms/primary-suite/cover.webp",
         "/assets/library/rooms/primary-suite/normalne/dji_mimo_20260927_164444_20260927164441_1790612288348_photo.webp",
-        "/assets/library/rooms/primary-suite/normalne/dji_mimo_20260927_164452_20260927164449_1790612288163_photo.webp",
         "/assets/library/rooms/primary-suite/normalne/dji_mimo_20260927_164516_20260927164511_1790612287613_photo.webp",
         "/assets/library/rooms/primary-suite/normalne/dji_mimo_20260927_164532_20260927164530_1790612287041_photo.webp",
-        "/assets/library/rooms/primary-suite/closeup/6E8A5728.webp",
-        "/assets/library/rooms/primary-suite/closeup/6E8A5731.webp",
-        "/assets/library/rooms/primary-suite/closeup/6E8A5734.webp",
-        "/assets/library/rooms/primary-suite/closeup/6E8A5735.webp",
-        "/assets/library/rooms/primary-suite/closeup/6E8A5747.webp",
-        "/assets/library/rooms/primary-suite/closeup/6E8A5751.webp",
         "/assets/library/rooms/primary-suite/closeup/6E8A5755.webp",
         "/assets/library/rooms/primary-suite/closeup/6E8A5760.webp",
         "/assets/library/rooms/primary-suite/closeup/6E8A5773.webp"
@@ -222,24 +166,16 @@
       "description_de": "Ein separates Arbeitszimmer, in dem Sie in angenehmer Umgebung und mit Blick auf die Berge bequem im Homeoffice arbeiten können.",
       "images": [
         "/assets/library/rooms/guest-bedroom/cover.webp",
-        "/assets/library/rooms/guest-bedroom/normalne/dji_mimo_20260927_164758_20260927164753_1790612285901_photo.webp",
-        "/assets/library/rooms/guest-bedroom/normalne/dji_mimo_20260927_164806_20260927164803_1790612285474_photo.webp",
         "/assets/library/rooms/guest-bedroom/normalne/dji_mimo_20260927_164812_20260927164809_1790612285013_photo.webp",
-        "/assets/library/rooms/guest-bedroom/normalne/dji_mimo_20260927_164818_20260927164815_1790612284828_photo.webp",
-        "/assets/library/rooms/guest-bedroom/closeup/6E8A5777.webp",
-        "/assets/library/rooms/guest-bedroom/closeup/6E8A5778.webp",
-        "/assets/library/rooms/guest-bedroom/closeup/6E8A5782.webp",
-        "/assets/library/rooms/guest-bedroom/closeup/6E8A5783.webp",
-        "/assets/library/rooms/guest-bedroom/closeup/6E8A5784.webp",
-        "/assets/library/rooms/guest-bedroom/closeup/6E8A5787.webp"
+        "/assets/library/rooms/guest-bedroom/normalne/dji_mimo_20260927_164818_20260927164815_1790612284828_photo.webp"
       ]
     },
     {
       "slug": "salon",
       "folder": "salon",
-      "title": "Salon z kuchnią",
-      "title_en": "Living room with kitchen",
-      "title_de": "Wohnzimmer mit Küche",
+      "title": "Salon, kuchnia i jadalnia",
+      "title_en": "Living room, kitchen and dining area",
+      "title_de": "Wohnzimmer, Küche und Essbereich",
       "description": "Centralne miejsce domu, w którym spotyka się cała rodzina. Kominek nadaje wnętrzu górski charakter i zaprasza na długie, wspólne wieczory. Z salonu prowadzi wyjście na własny taras. Kuchnia wyposażona jest w płytę indukcyjną, okap, zmywarkę oraz mikrofalę.",
       "description_en": "The heart of the home, where the whole family comes together. The fireplace gives the interior a mountain character and invites you to enjoy long evenings together. The living room opens onto a private terrace. The kitchen is equipped with an induction hob, extractor hood, dishwasher and microwave.",
       "description_de": "Das Herzstück des Hauses, in dem die ganze Familie zusammenkommt. Der Kamin verleiht dem Raum alpinen Charakter und lädt zu langen gemeinsamen Abenden ein. Vom Wohnzimmer gelangt man auf die eigene Terrasse. Die Küche ist mit Induktionskochfeld, Dunstabzugshaube, Geschirrspüler und Mikrowelle ausgestattet.",
@@ -250,37 +186,10 @@
         "/assets/library/rooms/salon/normalne/dji_mimo_20260927_165152_20260927165149_1790612282792_photo-Prompt.webp",
         "/assets/library/rooms/salon/normalne/dji_mimo_20260927_171346_20260927171342_1790612271561_photo.webp",
         "/assets/library/rooms/salon/normalne/dji_mimo_20260927_171358_20260927171353_1790612270685_photo.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5797.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5800.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5803.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5808.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5815.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5824.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5834.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5844.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5847.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5871.webp",
-        "/assets/library/rooms/salon/closeup/f2da93ed-9158-4b4b-a624-9d537a7ca322.png"
-      ]
-    },
-    {
-      "slug": "kuchnia",
-      "folder": "kuchnia",
-      "title": "Kuchnia",
-      "title_en": "Kitchen",
-      "title_de": "Küche",
-      "description": "Kuchnia wyposażona jest w płytę indukcyjną, okap, zmywarkę oraz mikrofalę.",
-      "description_en": "The kitchen is equipped with an induction hob, extractor hood, dishwasher and microwave.",
-      "description_de": "Die Küche ist mit Induktionskochfeld, Dunstabzugshaube, Geschirrspüler und Mikrowelle ausgestattet.",
-      "images": [
+        "/assets/library/rooms/salon/closeup/f2da93ed-9158-4b4b-a624-9d537a7ca322.png",
         "/assets/library/rooms/kuchnia/cover.webp",
         "/assets/library/rooms/kuchnia/normalne/dji_mimo_20260927_165040_20260927165037_1790612283996_photo.webp",
-        "/assets/library/rooms/kuchnia/normalne/dji_mimo_20260927_165044_20260927165042_1790612283773_photo.webp",
-        "/assets/library/rooms/kuchnia/closeup/6E8A5872.webp",
-        "/assets/library/rooms/kuchnia/closeup/6E8A5876.webp",
-        "/assets/library/rooms/kuchnia/closeup/6E8A5878.webp",
-        "/assets/library/rooms/kuchnia/closeup/6E8A5883.webp",
-        "/assets/library/rooms/kuchnia/closeup/6E8A5884.webp"
+        "/assets/library/rooms/kuchnia/normalne/dji_mimo_20260927_165044_20260927165042_1790612283773_photo.webp"
       ]
     },
     {
@@ -293,29 +202,7 @@
       "description_en": "A single-car garage with front access through an automatic door. It provides a secure space for a car, as well as extra room for seasonal equipment, skis and bicycles.",
       "description_de": "Eine Einzelgarage mit Zufahrt von der Vorderseite des Hauses und einem automatischen Garagentor. Sie bietet einen sicheren Stellplatz für ein Auto sowie zusätzlichen Raum für saisonale Ausrüstung, Skier und Fahrräder.",
       "images": [
-        "/assets/library/rooms/garaz/cover.webp",
-        "/assets/library/rooms/garaz/normalne/6E8A6084.webp",
-        "/assets/library/rooms/garaz/normalne/6E8A6360.webp",
-        "/assets/library/rooms/garaz/normalne/6E8A6366.webp"
-      ]
-    },
-    {
-      "slug": "toaleta",
-      "folder": "toaleta",
-      "title": "Łazienka",
-      "title_en": "Bathroom",
-      "title_de": "Badezimmer",
-      "description": "Ogólnodostępna łazienka z toaletą, dla domowników i gości na poziomie strefy dziennej.",
-      "description_en": "A shared bathroom with a toilet for residents and guests, conveniently located on the main living level.",
-      "description_de": "Ein gemeinschaftlich genutztes Badezimmer mit WC für Bewohner und Gäste, bequem auf der Wohnebene gelegen.",
-      "images": [
-        "/assets/library/rooms/toaleta/cover.webp",
-        "/assets/library/rooms/toaleta/normalne/dji_mimo_20260927_165440_20260927165437_1790612282554_photo.webp",
-        "/assets/library/rooms/toaleta/normalne/dji_mimo_20260927_165442_20260927165441_1790612282062_photo.webp",
-        "/assets/library/rooms/toaleta/closeup/6E8A5709.webp",
-        "/assets/library/rooms/toaleta/closeup/6E8A5710.webp",
-        "/assets/library/rooms/toaleta/closeup/6E8A5713.webp",
-        "/assets/library/rooms/toaleta/closeup/6E8A5714.webp"
+        "/assets/library/rooms/garaz/normalne/6E8A6084.webp"
       ]
     },
     {
@@ -329,18 +216,7 @@
       "description_de": "Ein ruhiges Schlafzimmer im privaten Schlafbereich mit eigenem Bad mit Dusche, WC und Bidet, das viel Privatsphäre bietet.",
       "images": [
         "/assets/library/rooms/attic-studio/cover.webp",
-        "/assets/library/rooms/attic-studio/closeup/6E8A5626.webp",
-        "/assets/library/rooms/attic-studio/closeup/6E8A5627.webp",
-        "/assets/library/rooms/attic-studio/closeup/6E8A5628.webp",
-        "/assets/library/rooms/attic-studio/closeup/6E8A5634.webp",
-        "/assets/library/rooms/attic-studio/closeup/6E8A5637.webp",
-        "/assets/library/rooms/attic-studio/closeup/6E8A5641.webp",
-        "/assets/library/rooms/attic-studio/closeup/6E8A5646.webp",
-        "/assets/library/rooms/attic-studio/closeup/6E8A5647.webp",
-        "/assets/library/rooms/attic-studio/closeup/6E8A5650.webp",
-        "/assets/library/rooms/attic-studio/closeup/6E8A5653.webp",
-        "/assets/library/rooms/attic-studio/closeup/6E8A5657.webp",
-        "/assets/library/rooms/attic-studio/closeup/6E8A5671.webp"
+        "/assets/library/rooms/attic-studio/closeup/6E8A5637.webp"
       ]
     },
     {
@@ -354,59 +230,11 @@
       "description_de": "Ein gemütliches Schlafzimmer mit eigenem Badezimmer mit Dusche, Whirlpool-Badewanne, WC und Bidet. Eine private Wohlfühloase direkt im Haus.",
       "images": [
         "/assets/library/rooms/flexible-space/cover.webp",
-        "/assets/library/rooms/flexible-space/normalne/dji_mimo_20260927_164022_20260927164019_1790612291084_photo.webp",
-        "/assets/library/rooms/flexible-space/normalne/dji_mimo_20260927_164026_20260927164024_1790612290890_photo.webp",
         "/assets/library/rooms/flexible-space/normalne/dji_mimo_20260927_164030_20260927164027_1790612290723_photo.webp",
-        "/assets/library/rooms/flexible-space/normalne/dji_mimo_20260927_164032_20260927164029_1790612290090_photo.webp",
         "/assets/library/rooms/flexible-space/normalne/dji_mimo_20260927_164040_20260927164037_1790612290268_photo.webp",
-        "/assets/library/rooms/flexible-space/normalne/dji_mimo_20260927_164114_20260927164111_1790612290526_photo.webp",
-        "/assets/library/rooms/flexible-space/normalne/dji_mimo_20260927_164116_20260927164112_1790612289913_photo.webp",
-        "/assets/library/rooms/flexible-space/normalne/dji_mimo_20260927_164118_20260927164117_1790612289730_photo.webp",
         "/assets/library/rooms/flexible-space/normalne/dji_mimo_20260927_164122_20260927164119_1790612289509_photo.webp",
-        "/assets/library/rooms/flexible-space/normalne/dji_mimo_20260927_164124_20260927164120_1790612288974_photo.webp",
-        "/assets/library/rooms/flexible-space/normalne/dji_mimo_20260927_164144_20260927164142_1790612289148_photo.webp",
         "/assets/library/rooms/flexible-space/normalne/dji_mimo_20260927_164148_20260927164143_1790612289328_photo.webp",
-        "/assets/library/rooms/flexible-space/normalne/dji_mimo_20260927_164148_20260927164147_1790612288777_photo.webp",
-        "/assets/library/rooms/flexible-space/normalne/dji_mimo_20260927_164208_20260927164205_1790612288545_photo.webp",
-        "/assets/library/rooms/flexible-space/closeup/6E8A5467.webp",
-        "/assets/library/rooms/flexible-space/closeup/6E8A5469.webp",
-        "/assets/library/rooms/flexible-space/closeup/6E8A5471.webp",
-        "/assets/library/rooms/flexible-space/closeup/6E8A5473.webp",
-        "/assets/library/rooms/flexible-space/closeup/6E8A5475.webp",
-        "/assets/library/rooms/flexible-space/closeup/6E8A5477.webp",
-        "/assets/library/rooms/flexible-space/closeup/6E8A5481.webp",
-        "/assets/library/rooms/flexible-space/closeup/6E8A5483.webp",
-        "/assets/library/rooms/flexible-space/closeup/6E8A5485.webp",
-        "/assets/library/rooms/flexible-space/closeup/6E8A5486.webp",
-        "/assets/library/rooms/flexible-space/closeup/6E8A5489.webp",
-        "/assets/library/rooms/flexible-space/closeup/6E8A5490.webp",
-        "/assets/library/rooms/flexible-space/closeup/6E8A5495.webp"
-      ]
-    },
-    {
-      "slug": "sypialnia-łazienka",
-      "folder": "sypialnia-lazienka",
-      "title": "Sypialnia 3",
-      "title_en": "Bedroom 3",
-      "title_de": "Schlafzimmer 3",
-      "description": "Komfortowe miejsce na odpoczynek, z prywatną łazienką wyposażoną w prysznic, wannę, toaletę i bidet.",
-      "description_en": "A comfortable place to relax, with a private bathroom equipped with a shower, bathtub, toilet and bidet.",
-      "description_de": "Ein komfortabler Rückzugsort mit eigenem Badezimmer, ausgestattet mit Dusche, Badewanne, WC und Bidet.",
-      "images": [
-        "/assets/library/rooms/sypialnia-lazienka/normalne/dji_mimo_20260927_163442_20260927163439_1790612293684_photo.webp",
-        "/assets/library/rooms/sypialnia-lazienka/normalne/dji_mimo_20260927_163456_20260927163454_1790612293116_photo.webp",
-        "/assets/library/rooms/sypialnia-lazienka/closeup/6E8A5580.webp",
-        "/assets/library/rooms/sypialnia-lazienka/closeup/6E8A5582.webp",
-        "/assets/library/rooms/sypialnia-lazienka/closeup/6E8A5585.webp",
-        "/assets/library/rooms/sypialnia-lazienka/closeup/6E8A5587.webp",
-        "/assets/library/rooms/sypialnia-lazienka/closeup/6E8A5598.webp",
-        "/assets/library/rooms/sypialnia-lazienka/closeup/6E8A5601.webp",
-        "/assets/library/rooms/sypialnia-lazienka/closeup/6E8A5603.webp",
-        "/assets/library/rooms/sypialnia-lazienka/closeup/6E8A5605.webp",
-        "/assets/library/rooms/sypialnia-lazienka/closeup/6E8A5608.webp",
-        "/assets/library/rooms/sypialnia-lazienka/closeup/6E8A5609.webp",
-        "/assets/library/rooms/sypialnia-lazienka/closeup/6E8A5610.webp",
-        "/assets/library/rooms/sypialnia-lazienka/closeup/6E8A5622.webp"
+        "/assets/library/rooms/flexible-space/normalne/dji_mimo_20260927_164148_20260927164147_1790612288777_photo.webp"
       ]
     },
     {
@@ -421,23 +249,10 @@
       "images": [
         "/assets/library/rooms/sypialnia-lazienka-2/cover.webp",
         "/assets/library/rooms/sypialnia-lazienka-2/normalne/dji_mimo_20260927_163550_20260927163546_1790612292910_photo.webp",
-        "/assets/library/rooms/sypialnia-lazienka-2/normalne/dji_mimo_20260927_163552_20260927163550_1790612292400_photo.webp",
-        "/assets/library/rooms/sypialnia-lazienka-2/normalne/dji_mimo_20260927_163600_20260927163557_1790612292568_photo.webp",
         "/assets/library/rooms/sypialnia-lazienka-2/normalne/dji_mimo_20260927_163608_20260927163605_1790612292761_photo.webp",
         "/assets/library/rooms/sypialnia-lazienka-2/normalne/dji_mimo_20260927_163614_20260927163612_1790612292228_photo.webp",
         "/assets/library/rooms/sypialnia-lazienka-2/normalne/dji_mimo_20260927_163634_20260927163630_1790612291849_photo.webp",
-        "/assets/library/rooms/sypialnia-lazienka-2/normalne/dji_mimo_20260927_163652_20260927163649_1790612291445_photo.webp",
-        "/assets/library/rooms/sypialnia-lazienka-2/closeup/6E8A5532.webp",
-        "/assets/library/rooms/sypialnia-lazienka-2/closeup/6E8A5536.webp",
-        "/assets/library/rooms/sypialnia-lazienka-2/closeup/6E8A5539.webp",
-        "/assets/library/rooms/sypialnia-lazienka-2/closeup/6E8A5543.webp",
-        "/assets/library/rooms/sypialnia-lazienka-2/closeup/6E8A5546.webp",
-        "/assets/library/rooms/sypialnia-lazienka-2/closeup/6E8A5548.webp",
-        "/assets/library/rooms/sypialnia-lazienka-2/closeup/6E8A5557.webp",
-        "/assets/library/rooms/sypialnia-lazienka-2/closeup/6E8A5560.webp",
-        "/assets/library/rooms/sypialnia-lazienka-2/closeup/6E8A5564.webp",
-        "/assets/library/rooms/sypialnia-lazienka-2/closeup/6E8A5565.webp",
-        "/assets/library/rooms/sypialnia-lazienka-2/closeup/6E8A5573.webp"
+        "/assets/library/rooms/sypialnia-lazienka-2/normalne/dji_mimo_20260927_163652_20260927163649_1790612291445_photo.webp"
       ]
     }
   ]
