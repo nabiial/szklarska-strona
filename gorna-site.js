@@ -271,16 +271,20 @@
 
     // The carousel starts by loading only the first image. Other full-size
     // photographs are requested only when the visitor navigates to that slide.
+    let current = 0;
     function loadSlideImage(index) {
       const image = slideImages[index];
       if (!image || image.getAttribute("src") || !image.dataset.carouselSrc) return;
+      image.loading = index === current ? "eager" : "lazy";
+      image.fetchPriority = index === current ? "high" : "low";
       image.src = image.dataset.carouselSrc;
       delete image.dataset.carouselSrc;
     }
 
-    let current = 0;
     const render = () => {
       loadSlideImage(current);
+      // Preload only the next slide, not all remaining full-resolution photos.
+      if (current + 1 < slideImages.length) loadSlideImage(current + 1);
       track.style.transform = "translate3d(-" + (current * 100) + "%,0,0)";
       if (counter) counter.textContent = (current + 1) + " / " + slides.length;
       previous.disabled = current === 0;
