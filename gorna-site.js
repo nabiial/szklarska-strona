@@ -30,42 +30,46 @@
 
 
   function initContactForm() {
-    document.querySelectorAll("[data-contact-form]").forEach(form => {
-      if (form.dataset.handlerReady === "true") return;
+    if (document.documentElement.dataset.contactDelegationReady === "true") return;
+    document.documentElement.dataset.contactDelegationReady = "true";
+
+    document.addEventListener("submit", async event => {
+      const form = event.target && event.target.closest
+        ? event.target.closest("[data-contact-form]")
+        : null;
+      if (!form) return;
+
+      event.preventDefault();
       const status = form.querySelector("[data-contact-status]");
       const submit = form.querySelector('button[type="submit"]');
-      if (!status || !submit) return;
-      form.dataset.handlerReady = "true";
-      const endpoint = (form.getAttribute("data-endpoint") || "").trim();
+      if (!status || !submit || !form.reportValidity()) return;
 
-      form.addEventListener("submit", async event => {
-        event.preventDefault();
-        if (!form.reportValidity()) return;
-        if (!endpoint) {
-          status.textContent = ui.formNotConfigured;
-          status.hidden = false;
-          return;
-        }
-        submit.disabled = true;
-        status.textContent = ui.formSending;
+      const endpoint = (form.getAttribute("data-endpoint") || "").trim();
+      if (!endpoint) {
+        status.textContent = ui.formNotConfigured;
         status.hidden = false;
-        try {
-          const payload = Object.fromEntries(new FormData(form).entries());
-          const response = await fetch(endpoint, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          if (!response.ok) throw new Error("Contact form request failed: " + response.status);
-          form.reset();
-          status.textContent = ui.formSuccess;
-        } catch (error) {
-          console.error("[Gorna 22] Contact form submission failed.", error);
-          status.textContent = ui.formError;
-        } finally {
-          submit.disabled = false;
-        }
-      });
+        return;
+      }
+
+      submit.disabled = true;
+      status.textContent = ui.formSending;
+      status.hidden = false;
+      try {
+        const payload = Object.fromEntries(new FormData(form).entries());
+        const response = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!response.ok) throw new Error("Contact form request failed: " + response.status);
+        form.reset();
+        status.textContent = ui.formSuccess;
+      } catch (error) {
+        console.error("[Gorna 22] Contact form submission failed.", error);
+        status.textContent = ui.formError;
+      } finally {
+        submit.disabled = false;
+      }
     });
   }
 
