@@ -41,7 +41,7 @@
       toolbar.innerHTML='<span>'+escape(T.kicker)+'</span><span>'+photos.length+' '+escape(T.photos)+'</span>';
       gallery.appendChild(toolbar);
       if(cover){
-        var featured=document.createElement('button');featured.type='button';featured.className='cms-room-gallery__featured';featured.setAttribute('data-property-index','0');featured.setAttribute('aria-label',T.photo+' 1');
+        var featured=document.createElement('button');featured.type='button';featured.className='cms-room-gallery__featured';featured.setAttribute('data-property-index','0');featured.setAttribute('data-property-src',cover);featured.setAttribute('aria-label',T.photo+' 1');
         featured.innerHTML='<img src="'+escape(cover)+'" alt="'+escape(T.title)+'" loading="eager"><span class="cms-room-gallery__featured-label">01 / '+escape(T.title)+'</span>';
         gallery.appendChild(featured);
       }
@@ -51,7 +51,7 @@
         gallery.appendChild(normalHeading);
         var normalGrid=document.createElement('div');normalGrid.className='cms-room-gallery__grid';
         normal.forEach(function(photo,i){
-          var n=(cover?1:0)+i,btn=document.createElement('button');btn.type='button';btn.className='cms-room-gallery__item';btn.setAttribute('data-property-index',String(n));btn.setAttribute('aria-label',T.photo+' '+(n+1));
+          var n=(cover?1:0)+i,btn=document.createElement('button');btn.type='button';btn.className='cms-room-gallery__item';btn.setAttribute('data-property-index',String(n));btn.setAttribute('data-property-src',photo);btn.setAttribute('aria-label',T.photo+' '+(n+1));
           btn.innerHTML='<img src="'+escape(photo)+'" alt="'+escape(T.normal)+' — '+(n+1)+'" loading="lazy"><span>'+String(n+1).padStart(2,'0')+' / '+String(photos.length).padStart(2,'0')+'</span>';
           normalGrid.appendChild(btn);
         });
@@ -63,12 +63,36 @@
         gallery.appendChild(closeHeading);
         var closeGrid=document.createElement('div');closeGrid.className='cms-room-gallery__grid';
         closeups.forEach(function(photo,i){
-          var n=mainPhotos.length+i,btn=document.createElement('button');btn.type='button';btn.className='cms-room-gallery__item';btn.setAttribute('data-property-index',String(n));btn.setAttribute('aria-label',T.photo+' '+(n+1));
+          var n=mainPhotos.length+i,btn=document.createElement('button');btn.type='button';btn.className='cms-room-gallery__item';btn.setAttribute('data-property-index',String(n));btn.setAttribute('data-property-src',photo);btn.setAttribute('aria-label',T.photo+' '+(n+1));
           btn.innerHTML='<img src="'+escape(photo)+'" alt="'+escape(T.closeups)+' — '+(n+1)+'" loading="lazy"><span>'+String(n+1).padStart(2,'0')+' / '+String(photos.length).padStart(2,'0')+'</span>';
           closeGrid.appendChild(btn);
         });
         gallery.appendChild(closeGrid);
       }
+      // Remove tiles whose files fail to load and keep lightbox indexes aligned.
+      gallery.querySelectorAll('button[data-property-src] img').forEach(function(img){
+        img.addEventListener('error',function(){
+          var button=img.closest('button[data-property-src]');
+          if(!button)return;
+          var src=button.getAttribute('data-property-src');
+          var photoIndex=photos.indexOf(src);
+          if(photoIndex!==-1)photos.splice(photoIndex,1);
+          mainPhotos=mainPhotos.filter(function(item){return item!==src;});
+          button.remove();
+          gallery.querySelectorAll('button[data-property-src]').forEach(function(tile){
+            var index=photos.indexOf(tile.getAttribute('data-property-src'));
+            tile.setAttribute('data-property-index',String(index));
+            var label=tile.querySelector('span');
+            if(label)label.textContent=String(index+1).padStart(2,'0')+' / '+String(photos.length).padStart(2,'0');
+            tile.setAttribute('aria-label',T.photo+' '+(index+1));
+          });
+          var count=toolbar.querySelector('span:last-child');
+          if(count)count.textContent=photos.length+' '+T.photos;
+          if(!photos.length && !gallery.querySelector('.cms-room-gallery__empty')){
+            var empty=document.createElement('p');empty.className='cms-room-gallery__empty';empty.textContent=T.disclaimer;gallery.appendChild(empty);
+          }
+        },{once:true});
+      });
       container.innerHTML='';container.appendChild(gallery);
 
       var lb=document.createElement('div');lb.className='cms-room-lightbox';lb.setAttribute('aria-hidden','true');
