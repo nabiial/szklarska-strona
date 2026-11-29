@@ -20,25 +20,7 @@
       "description_en": "The heart of the home, where the whole family comes together. The fireplace gives the interior a mountain character and invites you to enjoy long evenings together. The living room opens onto a private terrace. The kitchen is equipped with an induction hob, extractor hood, dishwasher and microwave.",
       "description_de": "Das Herzstück des Hauses, in dem die ganze Familie zusammenkommt. Der Kamin verleiht dem Raum alpinen Charakter und lädt zu langen gemeinsamen Abenden ein. Vom Wohnzimmer gelangt man auf die eigene Terrasse. Die Küche ist mit Induktionskochfeld, Dunstabzugshaube, Geschirrspüler und Mikrowelle ausgestattet.",
       "images": [
-        "/assets/library/rooms/living-room/normalne/Przestronny salon z wiklinowymi meblami.png",
-        "/assets/library/rooms/living-room/normalne/Salon bez stolika pod telewizor.png",
-        "/assets/library/rooms/salon/cover.webp",
-        "/assets/library/rooms/salon/normalne/dji_mimo_20260927_165024_20260927165022_1790612284626_photo.webp",
-        "/assets/library/rooms/salon/normalne/dji_mimo_20260927_165030_20260927165027_1790612284436_photo.webp",
-        "/assets/library/rooms/salon/normalne/dji_mimo_20260927_165152_20260927165149_1790612282792_photo-Prompt.webp",
-        "/assets/library/rooms/salon/normalne/dji_mimo_20260927_171346_20260927171342_1790612271561_photo.webp",
-        "/assets/library/rooms/salon/normalne/dji_mimo_20260927_171358_20260927171353_1790612270685_photo.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5797.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5800.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5803.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5808.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5815.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5824.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5834.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5844.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5847.webp",
-        "/assets/library/rooms/salon/closeup/6E8A5871.webp",
-        "/assets/library/rooms/salon/closeup/f2da93ed-9158-4b4b-a624-9d537a7ca322.png"
+        "/assets/library/rooms/living-room/normalne/Przestronny salon z wiklinowymi meblami.png"
       ]
     },
     {
@@ -51,20 +33,7 @@
       "description_en": "A ground-floor bedroom with a private bathroom featuring a shower, bathtub, toilet and bidet. An excellent option for guests or anyone who prefers to avoid stairs.",
       "description_de": "Ein Schlafzimmer im Erdgeschoss mit eigenem Badezimmer mit Dusche, Badewanne, WC und Bidet. Ideal für Gäste oder Personen, die Treppen lieber vermeiden.",
       "images": [
-        "/assets/library/rooms/primary-suite/cover.webp",
-        "/assets/library/rooms/primary-suite/normalne/dji_mimo_20260927_164444_20260927164441_1790612288348_photo.webp",
-        "/assets/library/rooms/primary-suite/normalne/dji_mimo_20260927_164452_20260927164449_1790612288163_photo.webp",
-        "/assets/library/rooms/primary-suite/normalne/dji_mimo_20260927_164516_20260927164511_1790612287613_photo.webp",
-        "/assets/library/rooms/primary-suite/normalne/dji_mimo_20260927_164532_20260927164530_1790612287041_photo.webp",
-        "/assets/library/rooms/primary-suite/closeup/6E8A5728.webp",
-        "/assets/library/rooms/primary-suite/closeup/6E8A5731.webp",
-        "/assets/library/rooms/primary-suite/closeup/6E8A5734.webp",
-        "/assets/library/rooms/primary-suite/closeup/6E8A5735.webp",
-        "/assets/library/rooms/primary-suite/closeup/6E8A5747.webp",
-        "/assets/library/rooms/primary-suite/closeup/6E8A5751.webp",
-        "/assets/library/rooms/primary-suite/closeup/6E8A5755.webp",
-        "/assets/library/rooms/primary-suite/closeup/6E8A5760.webp",
-        "/assets/library/rooms/primary-suite/closeup/6E8A5773.webp"
+        "/assets/library/rooms/primary-suite/cover.webp"
       ]
     },
     {
@@ -77,19 +46,7 @@
       "description_en": "A private wellness area where you can unwind without leaving the house. After a day on the trails or ski slopes, there is no better way to recharge. Direct access leads to the veranda and garden.",
       "description_de": "Ein privater Wellnessbereich, in dem Sie sich entspannen können, ohne das Haus zu verlassen. Nach einem Tag auf den Wanderwegen oder Skipisten gibt es kaum eine bessere Möglichkeit, neue Energie zu tanken. Ein direkter Ausgang führt auf den überdachten Gang und in den Garten.",
       "images": [
-        "/assets/library/rooms/basen/cover.png",
-        "/assets/library/rooms/basen/normalne/dji_mimo_20260927_165800_20260927165757_1790612279018_photo.webp",
-        "/assets/library/rooms/basen/normalne/dji_mimo_20260927_165916_20260927165912_1790612278827_photo.webp",
-        "/assets/library/rooms/basen/normalne/dji_mimo_20260927_165932_20260927165930_1790612278255_photo.webp",
-        "/assets/library/rooms/basen/closeup/6E8A5973.webp",
-        "/assets/library/rooms/basen/closeup/6E8A5975.webp",
-        "/assets/library/rooms/basen/closeup/6E8A5978.webp",
-        "/assets/library/rooms/basen/closeup/6E8A5986.webp",
-        "/assets/library/rooms/basen/closeup/6E8A5988.webp",
-        "/assets/library/rooms/basen/closeup/6E8A5989.webp",
-        "/assets/library/rooms/basen/closeup/6E8A5991.webp",
-        "/assets/library/rooms/basen/closeup/6E8A5995.webp",
-        "/assets/library/rooms/basen/closeup/6E8A6353.webp"
+        "/assets/library/rooms/basen/cover.png"
       ]
     },
     {
@@ -250,6 +207,76 @@
         "/assets/library/rooms/sypialnia-lazienka/closeup/6E8A5609.webp",
         "/assets/library/rooms/sypialnia-lazienka/closeup/6E8A5610.webp",
         "/assets/library/rooms/sypialnia-lazienka/closeup/6E8A5622.webp"
+      ]
+    },
+    {
+      "slug": "salon-more",
+      "folder": "salon",
+      "title": "Salon — pozostałe zdjęcia",
+      "title_en": "Living room — more photos",
+      "title_de": "Wohnzimmer — weitere Fotos",
+      "images": [
+        "/assets/library/rooms/living-room/normalne/Salon bez stolika pod telewizor.png",
+        "/assets/library/rooms/salon/cover.webp",
+        "/assets/library/rooms/salon/normalne/dji_mimo_20260927_165024_20260927165022_1790612284626_photo.webp",
+        "/assets/library/rooms/salon/normalne/dji_mimo_20260927_165030_20260927165027_1790612284436_photo.webp",
+        "/assets/library/rooms/salon/normalne/dji_mimo_20260927_165152_20260927165149_1790612282792_photo-Prompt.webp",
+        "/assets/library/rooms/salon/normalne/dji_mimo_20260927_171346_20260927171342_1790612271561_photo.webp",
+        "/assets/library/rooms/salon/normalne/dji_mimo_20260927_171358_20260927171353_1790612270685_photo.webp",
+        "/assets/library/rooms/salon/closeup/6E8A5797.webp",
+        "/assets/library/rooms/salon/closeup/6E8A5800.webp",
+        "/assets/library/rooms/salon/closeup/6E8A5803.webp",
+        "/assets/library/rooms/salon/closeup/6E8A5808.webp",
+        "/assets/library/rooms/salon/closeup/6E8A5815.webp",
+        "/assets/library/rooms/salon/closeup/6E8A5824.webp",
+        "/assets/library/rooms/salon/closeup/6E8A5834.webp",
+        "/assets/library/rooms/salon/closeup/6E8A5844.webp",
+        "/assets/library/rooms/salon/closeup/6E8A5847.webp",
+        "/assets/library/rooms/salon/closeup/6E8A5871.webp",
+        "/assets/library/rooms/salon/closeup/f2da93ed-9158-4b4b-a624-9d537a7ca322.png"
+      ]
+    },
+    {
+      "slug": "primary-suite-more",
+      "folder": "primary-suite",
+      "title": "Sypialnia główna — pozostałe zdjęcia",
+      "title_en": "Primary bedroom — more photos",
+      "title_de": "Hauptschlafzimmer — weitere Fotos",
+      "images": [
+        "/assets/library/rooms/primary-suite/normalne/dji_mimo_20260927_164444_20260927164441_1790612288348_photo.webp",
+        "/assets/library/rooms/primary-suite/normalne/dji_mimo_20260927_164452_20260927164449_1790612288163_photo.webp",
+        "/assets/library/rooms/primary-suite/normalne/dji_mimo_20260927_164516_20260927164511_1790612287613_photo.webp",
+        "/assets/library/rooms/primary-suite/normalne/dji_mimo_20260927_164532_20260927164530_1790612287041_photo.webp",
+        "/assets/library/rooms/primary-suite/closeup/6E8A5728.webp",
+        "/assets/library/rooms/primary-suite/closeup/6E8A5731.webp",
+        "/assets/library/rooms/primary-suite/closeup/6E8A5734.webp",
+        "/assets/library/rooms/primary-suite/closeup/6E8A5735.webp",
+        "/assets/library/rooms/primary-suite/closeup/6E8A5747.webp",
+        "/assets/library/rooms/primary-suite/closeup/6E8A5751.webp",
+        "/assets/library/rooms/primary-suite/closeup/6E8A5755.webp",
+        "/assets/library/rooms/primary-suite/closeup/6E8A5760.webp",
+        "/assets/library/rooms/primary-suite/closeup/6E8A5773.webp"
+      ]
+    },
+    {
+      "slug": "pool-more",
+      "folder": "basen",
+      "title": "Basen i sauna — pozostałe zdjęcia",
+      "title_en": "Pool and sauna — more photos",
+      "title_de": "Pool und Sauna — weitere Fotos",
+      "images": [
+        "/assets/library/rooms/basen/normalne/dji_mimo_20260927_165800_20260927165757_1790612279018_photo.webp",
+        "/assets/library/rooms/basen/normalne/dji_mimo_20260927_165916_20260927165912_1790612278827_photo.webp",
+        "/assets/library/rooms/basen/normalne/dji_mimo_20260927_165932_20260927165930_1790612278255_photo.webp",
+        "/assets/library/rooms/basen/closeup/6E8A5973.webp",
+        "/assets/library/rooms/basen/closeup/6E8A5975.webp",
+        "/assets/library/rooms/basen/closeup/6E8A5978.webp",
+        "/assets/library/rooms/basen/closeup/6E8A5986.webp",
+        "/assets/library/rooms/basen/closeup/6E8A5988.webp",
+        "/assets/library/rooms/basen/closeup/6E8A5989.webp",
+        "/assets/library/rooms/basen/closeup/6E8A5991.webp",
+        "/assets/library/rooms/basen/closeup/6E8A5995.webp",
+        "/assets/library/rooms/basen/closeup/6E8A6353.webp"
       ]
     },
     {
