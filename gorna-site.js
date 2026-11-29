@@ -237,54 +237,34 @@
     track.replaceChildren();
 
     const lightbox = createLightbox(slides);
-    const slideImages = [];
     slides.forEach((item, index) => {
       const slide = document.createElement("div");
       slide.className = "gorna-carousel-slide";
 
       const image = document.createElement("img");
-      image.loading = index === 0 ? "eager" : "lazy";
+      image.loading = "eager";
       image.decoding = "async";
       image.alt = item.alt?.[lang] || (ui.photo + " " + (index + 1));
       image.tabIndex = 0;
       image.setAttribute("role", "button");
       image.setAttribute("aria-label", image.alt + " — " + ui.photo);
-      image.dataset.carouselSrc = item.src;
       image.addEventListener("error", () => {
         slide.replaceChildren(makePlaceholder(item, index));
       }, { once: true });
-      image.addEventListener("click", () => {
-        loadSlideImage(index);
-        lightbox.open(index, image);
-      });
+      image.addEventListener("click", () => lightbox.open(index, image));
       image.addEventListener("keydown", event => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          loadSlideImage(index);
           lightbox.open(index, image);
         }
       });
-      slideImages.push(image);
+      image.src = item.src;
       slide.appendChild(image);
       track.appendChild(slide);
     });
 
-    // The carousel starts by loading only the first image. Other full-size
-    // photographs are requested only when the visitor navigates to that slide.
     let current = 0;
-    function loadSlideImage(index) {
-      const image = slideImages[index];
-      if (!image || image.getAttribute("src") || !image.dataset.carouselSrc) return;
-      image.loading = index === current ? "eager" : "lazy";
-      image.fetchPriority = index === current ? "high" : "low";
-      image.src = image.dataset.carouselSrc;
-      delete image.dataset.carouselSrc;
-    }
-
     const render = () => {
-      // Load only the active slide. The next slide is prefetched on arrow hover
-      // or keyboard focus; on touch, it loads when the user advances.
-      loadSlideImage(current);
       track.style.transform = "translate3d(-" + (current * 100) + "%,0,0)";
       if (counter) counter.textContent = (current + 1) + " / " + slides.length;
       previous.disabled = current === 0;
@@ -293,9 +273,6 @@
 
     previous.addEventListener("click", () => { current = Math.max(0, current - 1); render(); });
     next.addEventListener("click", () => { current = Math.min(slides.length - 1, current + 1); render(); });
-    const prefetchNext = () => loadSlideImage(current + 1);
-    next.addEventListener("pointerenter", prefetchNext, { passive: true });
-    next.addEventListener("focus", prefetchNext);
     render();
   }
 
