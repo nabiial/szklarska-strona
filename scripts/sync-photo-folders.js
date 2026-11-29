@@ -173,22 +173,60 @@ function syncShowcasePhotos() {
   if (!fs.existsSync(file)) return;
 
   const showcase = readJson('showcase-photos.json');
+  const rooms = readJson('rooms.json');
+
   if (showcase.property && Array.isArray(showcase.property.images)) {
-    showcase.property.images = showcase.property.images.filter(publicUrlExists);
+    showcase.property.images = uniqueByUrl(
+      showcase.property.images.filter(publicUrlExists).map(url => {
+        const full = diskPathFromPublicUrl(url);
+        return full ? full : null;
+      }).filter(Boolean)
+    );
   }
 
-  if (Array.isArray(showcase.rooms)) {
-    showcase.rooms = showcase.rooms
-      .map(room => Object.assign({}, room, {
-        images: Array.isArray(room.images) ? room.images.filter(publicUrlExists) : []
-      }))
-      .filter(room => room.images.length > 0);
-  }
+  const previousBySlug = new Map(
+    (Array.isArray(showcase.rooms) ? showcase.rooms : [])
+      .filter(room => room && room.slug)
+      .map(room => [slugify(room.slug), room])
+  );
+
+  showcase.rooms = rooms
+    .filter(room => room && room.visible !== false)
+    .map(room => {
+      const previous = previousBySlug.get(slugify(room.slug)) || {};
+      const currentFiles = [
+        room.cover,
+        ...(Array.isArray(room.gallery) ? room.gallery : []),
+        ...(Array.isArray(room.closeup_gallery) ? room.closeup_gallery : [])
+      ].filter(publicUrlExists);
+
+      const previousFiles = Array.isArray(previous.images) ? previous.images.filter(publicUrlExists) : [];
+      const images = [];
+      const seen = new Set();
+      for (const image of [...previousFiles, ...currentFiles]) {
+        if (!image || seen.has(image)) continue;
+        seen.add(image);
+        images.push(image);
+      }
+
+      return Object.assign({}, previous, {
+        slug: room.slug,
+        folder: slugify(room.slug),
+        title: room.title || previous.title || room.slug,
+        title_en: room.title_en || previous.title_en || room.title || room.slug,
+        title_de: room.title_de || previous.title_de || room.title || room.slug,
+        description: room.description || previous.description || '',
+        description_en: room.description_en || previous.description_en || room.description || '',
+        description_de: room.description_de || previous.description_de || room.description || '',
+        images
+      });
+    })
+    .filter(room => room.images.length > 0);
 
   writeJson('showcase-photos.json', showcase);
   const total = (showcase.property && showcase.property.images ? showcase.property.images.length : 0) +
-    (showcase.rooms || []).reduce((sum, room) => sum + room.images.length, 0);
-  log('showcase-photos.json synchronized (' + total + ' existing photos).');
+    showcase.rooms.reduce((sum, room) => sum + room.images.length, 0);
+  log('showcase-photos.json synchronized from rooms.json (' + total + ' existing photos).');
 }
 
 function syncPropertyGallery() {
