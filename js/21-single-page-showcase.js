@@ -225,10 +225,14 @@
       el("p", "", T.galleryLead)
     );
     section.appendChild(header);
+
     var allPhotos = [];
     var groups = [];
+    var count = el("p", "gorna-gallery-count", "0 " + T.photos);
+    header.appendChild(count);
+
     var property = data.property || {};
-    if (property.images && property.images.length) {
+    if (Array.isArray(property.images) && property.images.length) {
       groups.push({ title: property["title" + (LANG === "pl" ? "" : "_" + LANG)] || T.property, images: property.images });
     }
     (data.rooms || []).forEach(function (room) {
@@ -236,38 +240,66 @@
       groups.push({
         title: room[titleKey] || room.title,
         description: room["description" + (LANG === "pl" ? "" : "_" + LANG)] || room.description || "",
-        images: room.images || []
+        images: Array.isArray(room.images) ? room.images : []
       });
     });
+
     var openLightbox;
-    groups.forEach(function (group, groupIndex) {
+    function refreshPhotoIndexes() {
+      Array.prototype.forEach.call(section.querySelectorAll(".gorna-photo-tile"), function (tile) {
+        var src = tile.getAttribute("data-photo-src");
+        tile.setAttribute("data-photo-index", String(allPhotos.findIndex(function (photo) { return photo.src === src; })));
+      });
+      count.textContent = allPhotos.length + " " + T.photos;
+    }
+
+    groups.forEach(function (group) {
       if (!group.images || !group.images.length) return;
       var block = el("section", "gorna-photo-group");
       block.appendChild(el("h3", "gorna-photo-group__title", group.title));
       if (group.description) block.appendChild(el("p", "gorna-photo-group__description", group.description));
       var grid = el("div", "gorna-photo-grid");
+
       group.images.forEach(function (src, photoIndex) {
+        if (!src) return;
         var item = { src: src, alt: group.title + " — " + T.photo.toLowerCase() + " " + (photoIndex + 1) };
-        var globalIndex = allPhotos.length;
         allPhotos.push(item);
+
         var button = el("button", "gorna-photo-tile");
         button.type = "button";
+        button.setAttribute("data-photo-src", src);
+        button.setAttribute("data-photo-index", String(allPhotos.length - 1));
         button.setAttribute("aria-label", T.viewPhoto + ": " + item.alt);
+
         var image = el("img", "", "");
         image.src = src;
         image.alt = item.alt;
-        image.loading = globalIndex < 3 ? "eager" : "lazy";
+        image.loading = allPhotos.length <= 3 ? "eager" : "lazy";
         image.decoding = "async";
-        if (globalIndex < 3) image.fetchPriority = "high";
+        if (allPhotos.length <= 3) image.fetchPriority = "high";
+        image.addEventListener("error", function () {
+          button.remove();
+          var index = allPhotos.indexOf(item);
+          if (index !== -1) allPhotos.splice(index, 1);
+          if (!grid.querySelector(".gorna-photo-tile")) block.remove();
+          refreshPhotoIndexes();
+        }, { once: true });
+
         button.appendChild(image);
-        button.addEventListener("click", function () { if (openLightbox) openLightbox(globalIndex); });
+        button.addEventListener("click", function () {
+          var index = Number(button.getAttribute("data-photo-index"));
+          if (openLightbox && index >= 0) openLightbox(index);
+        });
         grid.appendChild(button);
       });
-      block.appendChild(grid);
-      section.appendChild(block);
+
+      if (grid.children.length) {
+        block.appendChild(grid);
+        section.appendChild(block);
+      }
     });
-    var count = el("p", "gorna-gallery-count", allPhotos.length + " " + T.photos);
-    header.appendChild(count);
+
+    refreshPhotoIndexes();
     intro.insertAdjacentElement("afterend", section);
     openLightbox = createLightbox(allPhotos);
   }
