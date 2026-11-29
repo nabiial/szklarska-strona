@@ -1,0 +1,466 @@
+(function () {
+  "use strict";
+
+  var LANG = (document.documentElement.lang || "pl").slice(0, 2).toLowerCase();
+  if (!["pl", "en", "de"].includes(LANG)) LANG = "pl";
+
+  var T = {
+    pl: {
+      navHome:"Dom", navPhotos:"Zdjęcia", navPlans:"Rzuty", navSpec:"Specyfikacja", navLocation:"Lokalizacja", navConcepts:"Koncepcje", navContact:"Kontakt",
+      introKicker:"GÓRNA 22A · SZKLARSKA PORĘBA",
+      introTitle:"Dom w Karkonoszach. Przestrzeń, prywatność i widok na góry.",
+      introItems:["5 sypialni i 3 kondygnacje","Basen, sauna i pokój gier","Salon z kominkiem, kuchnia i taras","Pompa ciepła, ogrzewanie podłogowe i garaż"],
+      galleryKicker:"GALERIA · JEDNA STRONA", galleryTitle:"Zobacz całą nieruchomość", galleryLead:"Wszystkie fotografie w jednym miejscu. Przewijaj stronę, aby obejrzeć dom, wnętrza i detale.", property:"Dom i otoczenie",
+      photos:"zdjęć", photo:"Zdjęcie", viewPhoto:"Otwórz zdjęcie", close:"Zamknij", previous:"Poprzednie zdjęcie", next:"Następne zdjęcie",
+      plansKicker:"DOKUMENTACJA", plansTitle:"Rzuty kondygnacji", plansLead:"Trzy poziomy domu przedstawione w jednym miejscu.", openPlan:"Otwórz rzut w nowej karcie", downloadPlans:"Pobierz komplet rzutów (PDF)",
+      locationKicker:"POŁOŻENIE", locationTitle:"Szklarska Poręba · Górna 22A", locationLead:"Zobacz położenie nieruchomości i działkę w oficjalnym Geoportalu.", geoportal:"Otwórz działkę w Geoportalu", maps:"Otwórz w Google Maps", mapNote:"Grafika poglądowa działki — szczegółowy przebieg granic należy sprawdzić w Geoportalu.",
+      specKicker:"INFORMACJE O NIERUCHOMOŚCI", specTitle:"Najważniejsze informacje",
+      specGroups:[
+        {title:"Układ i przestrzeń",items:["5 sypialni","3 kondygnacje","Garaż jednostanowiskowy","Salon z kuchnią i tarasem"]},
+        {title:"Rekreacja",items:["Basen i sauna","Pokój gier","Mini bar z kominkiem","Ganek i ogród"]},
+        {title:"Ogrzewanie i instalacje",items:["Ogrzewanie podłogowe","Pompa ciepła","Indukcyjny kocioł Pereko","System monitoringu i alarmowy","Rolety zewnętrzne","Automatyczna brama wjazdowa i garażowa"]}
+      ],
+      conceptsKicker:"MOŻLIWE KIERUNKI ROZWOJU", conceptsTitle:"Od istniejącej nieruchomości do wizji", conceptsLead:"Przewijaj, aby zobaczyć, jak prawdziwe zdjęcia przechodzą w przykładowe wizje koncepcyjne. Wizualizacje nie są zatwierdzonymi projektami.",
+      existing:"Stan obecny", concept:"Wizja koncepcyjna", resort:"Resort butikowy", retreat:"Prywatna strefa wypoczynku", boutique:"Boutique hospitality",
+      topFormTitle:"Zapytaj o nieruchomość", topFormButton:"Wyślij zapytanie", topFormNote:"Odezwiemy się, aby przekazać szczegóły i umówić prezentację."
+    },
+    en: {
+      navHome:"Home", navPhotos:"Photos", navPlans:"Plans", navSpec:"Details", navLocation:"Location", navConcepts:"Concepts", navContact:"Contact",
+      introKicker:"GÓRNA 22A · SZKLARSKA PORĘBA",
+      introTitle:"A mountain home. Space, privacy and views of the Karkonosze.",
+      introItems:["5 bedrooms and 3 levels","Swimming pool, sauna and games room","Living room with fireplace, kitchen and terrace","Heat pump, underfloor heating and garage"],
+      galleryKicker:"GALLERY · ONE PAGE", galleryTitle:"Explore the entire property", galleryLead:"All photographs in one place. Scroll to explore the house, interiors and details.", property:"House and surroundings",
+      photos:"photos", photo:"Photo", viewPhoto:"Open photo", close:"Close", previous:"Previous photo", next:"Next photo",
+      plansKicker:"DOCUMENTATION", plansTitle:"Floor plans", plansLead:"All three levels of the house in one place.", openPlan:"Open plan in a new tab", downloadPlans:"Download all floor plans (PDF)",
+      locationKicker:"LOCATION", locationTitle:"Szklarska Poręba · Górna 22A", locationLead:"View the property location and plot in the official land registry map.", geoportal:"Open plot in Geoportal", maps:"Open in Google Maps", mapNote:"Illustrative plot graphic — verify the exact boundaries in Geoportal.",
+      specKicker:"PROPERTY INFORMATION", specTitle:"Key details",
+      specGroups:[
+        {title:"Layout and space",items:["5 bedrooms","3 levels","Single-car garage","Living room with kitchen and terrace"]},
+        {title:"Leisure",items:["Swimming pool and sauna","Games room","Mini bar with fireplace","Veranda and garden"]},
+        {title:"Heating and systems",items:["Underfloor heating","Heat pump","Pereko induction boiler","CCTV and alarm system","External roller shutters","Automatic entrance and garage gates"]}
+      ],
+      conceptsKicker:"POSSIBLE DIRECTIONS FOR DEVELOPMENT", conceptsTitle:"From the existing property to a vision", conceptsLead:"Scroll to see real photographs transition into illustrative concept visions. These visualizations are not approved designs.",
+      existing:"Existing property", concept:"Concept vision", resort:"Boutique resort", retreat:"Private retreat", boutique:"Boutique hospitality",
+      topFormTitle:"Enquire about the property", topFormButton:"Send enquiry", topFormNote:"We will get back to you with more details and to arrange a viewing."
+    },
+    de: {
+      navHome:"Haus", navPhotos:"Fotos", navPlans:"Grundrisse", navSpec:"Details", navLocation:"Lage", navConcepts:"Konzepte", navContact:"Kontakt",
+      introKicker:"GÓRNA 22A · SZKLARSKA PORĘBA",
+      introTitle:"Ein Haus im Riesengebirge. Raum, Privatsphäre und Bergblick.",
+      introItems:["5 Schlafzimmer und 3 Etagen","Pool, Sauna und Spielzimmer","Wohnzimmer mit Kamin, Küche und Terrasse","Wärmepumpe, Fußbodenheizung und Garage"],
+      galleryKicker:"GALERIE · EINE SEITE", galleryTitle:"Entdecken Sie die gesamte Immobilie", galleryLead:"Alle Fotos an einem Ort. Scrollen Sie durch das Haus, die Innenräume und Details.", property:"Haus und Umgebung",
+      photos:"Fotos", photo:"Foto", viewPhoto:"Foto öffnen", close:"Schließen", previous:"Vorheriges Foto", next:"Nächstes Foto",
+      plansKicker:"DOKUMENTATION", plansTitle:"Grundrisse", plansLead:"Alle drei Etagen des Hauses an einem Ort.", openPlan:"Grundriss in neuem Tab öffnen", downloadPlans:"Alle Grundrisse herunterladen (PDF)",
+      locationKicker:"LAGE", locationTitle:"Szklarska Poręba · Górna 22A", locationLead:"Sehen Sie die Lage der Immobilie und das Grundstück im offiziellen Geoportal.", geoportal:"Grundstück im Geoportal öffnen", maps:"In Google Maps öffnen", mapNote:"Schematische Grundstücksgrafik — genaue Grenzen bitte im Geoportal prüfen.",
+      specKicker:"IMMOBILIENINFORMATIONEN", specTitle:"Die wichtigsten Angaben",
+      specGroups:[
+        {title:"Aufteilung und Raum",items:["5 Schlafzimmer","3 Etagen","Einzelgarage","Wohnzimmer mit Küche und Terrasse"]},
+        {title:"Freizeit",items:["Pool und Sauna","Spielzimmer","Minibar mit Kamin","Veranda und Garten"]},
+        {title:"Heizung und Anlagen",items:["Fußbodenheizung","Wärmepumpe","Induktionskessel von Pereko","Videoüberwachung und Alarmanlage","Außenrollläden","Automatisches Einfahrts- und Garagentor"]}
+      ],
+      conceptsKicker:"MÖGLICHE ENTWICKLUNGSRICHTUNGEN", conceptsTitle:"Von der bestehenden Immobilie zur Vision", conceptsLead:"Scrollen Sie, um zu sehen, wie echte Fotos in beispielhafte Konzeptvisionen übergehen. Die Visualisierungen sind keine genehmigten Entwürfe.",
+      existing:"Bestand", concept:"Konzeptvision", resort:"Boutique-Resort", retreat:"Privater Rückzugsort", boutique:"Boutique Hospitality",
+      topFormTitle:"Anfrage zur Immobilie", topFormButton:"Anfrage senden", topFormNote:"Wir melden uns mit weiteren Informationen und zur Vereinbarung eines Besichtigungstermins."
+    }
+  }[LANG];
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function navLink(label, href) {
+    var wrap = el("div", "gorna-nav-item");
+    var a = el("a", "", label);
+    a.href = href;
+    wrap.appendChild(a);
+    return wrap;
+  }
+
+  function rebuildNavigation() {
+    var nav = document.querySelector("nav.framer-10x8oio");
+    if (!nav || nav.dataset.singlePageReady === "true") return;
+    var children = Array.from(nav.children);
+    var brand = children.filter(function (n) { return n.querySelector(".framer-a44mph"); });
+    var language = nav.querySelector(".gorna-language-switch");
+    var top = el("div", "gorna-nav-topline");
+    var links = el("div", "gorna-nav-links");
+    brand.forEach(function (node) { top.appendChild(node); });
+    if (language) top.appendChild(language);
+    [
+      [T.navHome, "#residence"],
+      [T.navPhotos, "#photo-gallery"],
+      [T.navPlans, "#plans"],
+      [T.navSpec, "#specification"],
+      [T.navLocation, "#location"],
+      [T.navConcepts, "#potencjal"],
+      [T.navContact, "#contact"]
+    ].forEach(function (item) { links.appendChild(navLink(item[0], item[1])); });
+    nav.replaceChildren(top, links);
+    nav.dataset.singlePageReady = "true";
+    nav.setAttribute("aria-label", "Main navigation");
+  }
+
+  function mountTopForm(hero) {
+    var original = document.querySelector("#contact [data-contact-form]");
+    if (!hero || !original || hero.querySelector(".gorna-hero-contact")) return;
+    var form = original.cloneNode(true);
+    form.classList.add("gorna-contact-form--top");
+    form.removeAttribute("id");
+    var honeypot = form.querySelector(".gorna-contact-honeypot");
+    if (honeypot) honeypot.remove();
+    var message = form.querySelector('textarea[name="message"]');
+    if (message) {
+      var field = message.closest(".gorna-contact-field");
+      if (field) field.remove();
+    }
+    var phone = form.querySelector('input[name="phone"]');
+    if (phone) {
+      var phoneField = phone.closest(".gorna-contact-field");
+      if (phoneField) phoneField.remove();
+    }
+    var heading = form.querySelector(".gorna-contact-form-heading h3");
+    if (heading) heading.textContent = T.topFormTitle;
+    var submit = form.querySelector(".gorna-contact-submit");
+    if (submit) submit.textContent = T.topFormButton;
+    var note = form.querySelector(".gorna-contact-form-note");
+    if (note) note.textContent = T.topFormNote;
+    var consentTitle = form.querySelector(".gorna-contact-consent-title");
+    if (consentTitle) consentTitle.remove();
+    var card = el("aside", "gorna-hero-contact");
+    card.appendChild(form);
+    hero.appendChild(card);
+  }
+
+  function shortenIntroduction(section) {
+    var copy = section && section.querySelector(".gorna-residence-copy");
+    if (!copy || copy.dataset.shortened === "true") return;
+    copy.replaceChildren();
+    copy.appendChild(el("p", "gorna-intro-kicker", T.introKicker));
+    copy.appendChild(el("h2", "gorna-intro-title", T.introTitle));
+    var list = el("ul", "gorna-intro-highlights");
+    T.introItems.forEach(function (item) {
+      list.appendChild(el("li", "", item));
+    });
+    copy.appendChild(list);
+    copy.dataset.shortened = "true";
+    var carousel = section.querySelector(".gorna-residence-carousel");
+    if (carousel) carousel.remove();
+  }
+
+  function createLightbox(images) {
+    var dialog = el("div", "gorna-showcase-lightbox");
+    dialog.setAttribute("role", "dialog");
+    dialog.setAttribute("aria-modal", "true");
+    dialog.setAttribute("aria-hidden", "true");
+    var image = el("img", "gorna-showcase-lightbox__image");
+    image.alt = "";
+    var close = el("button", "gorna-showcase-lightbox__close", "×");
+    close.type = "button";
+    close.setAttribute("aria-label", T.close);
+    var prev = el("button", "gorna-showcase-lightbox__previous", "‹");
+    prev.type = "button";
+    prev.setAttribute("aria-label", T.previous);
+    var next = el("button", "gorna-showcase-lightbox__next", "›");
+    next.type = "button";
+    next.setAttribute("aria-label", T.next);
+    var counter = el("span", "gorna-showcase-lightbox__counter");
+    dialog.append(image, close, prev, next, counter);
+    document.body.appendChild(dialog);
+    var index = 0, oldOverflow = "";
+    function render() {
+      if (!images.length) return;
+      index = (index + images.length) % images.length;
+      image.src = images[index].src;
+      image.alt = images[index].alt;
+      counter.textContent = (index + 1) + " / " + images.length;
+    }
+    function open(i) {
+      index = i;
+      oldOverflow = document.body.style.overflow;
+      render();
+      dialog.classList.add("is-open");
+      dialog.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      close.focus();
+    }
+    function shut() {
+      dialog.classList.remove("is-open");
+      dialog.setAttribute("aria-hidden", "true");
+      image.removeAttribute("src");
+      document.body.style.overflow = oldOverflow;
+    }
+    close.addEventListener("click", shut);
+    prev.addEventListener("click", function () { index--; render(); });
+    next.addEventListener("click", function () { index++; render(); });
+    dialog.addEventListener("click", function (event) { if (event.target === dialog) shut(); });
+    document.addEventListener("keydown", function (event) {
+      if (!dialog.classList.contains("is-open")) return;
+      if (event.key === "Escape") shut();
+      else if (event.key === "ArrowLeft") { index--; render(); }
+      else if (event.key === "ArrowRight") { index++; render(); }
+    });
+    return open;
+  }
+
+  function renderPhotoGallery(data) {
+    var intro = document.getElementById("residence");
+    if (!intro) return;
+    var section = el("section", "gorna-single-gallery");
+    section.id = "photo-gallery";
+    var header = el("header", "gorna-editorial-heading");
+    header.append(
+      el("span", "gorna-editorial-kicker", T.galleryKicker),
+      el("h2", "", T.galleryTitle),
+      el("p", "", T.galleryLead)
+    );
+    section.appendChild(header);
+    var allPhotos = [];
+    var groups = [];
+    var property = data.property || {};
+    if (property.images && property.images.length) {
+      groups.push({ title: property["title" + (LANG === "pl" ? "" : "_" + LANG)] || T.property, images: property.images });
+    }
+    (data.rooms || []).forEach(function (room) {
+      var titleKey = "title" + (LANG === "pl" ? "" : "_" + LANG);
+      groups.push({
+        title: room[titleKey] || room.title,
+        description: room["description" + (LANG === "pl" ? "" : "_" + LANG)] || room.description || "",
+        images: room.images || []
+      });
+    });
+    var openLightbox;
+    groups.forEach(function (group, groupIndex) {
+      if (!group.images || !group.images.length) return;
+      var block = el("section", "gorna-photo-group");
+      block.appendChild(el("h3", "gorna-photo-group__title", group.title));
+      if (group.description) block.appendChild(el("p", "gorna-photo-group__description", group.description));
+      var grid = el("div", "gorna-photo-grid");
+      group.images.forEach(function (src, photoIndex) {
+        var item = { src: src, alt: group.title + " — " + T.photo.toLowerCase() + " " + (photoIndex + 1) };
+        var globalIndex = allPhotos.length;
+        allPhotos.push(item);
+        var button = el("button", "gorna-photo-tile");
+        button.type = "button";
+        button.setAttribute("aria-label", T.viewPhoto + ": " + item.alt);
+        var image = el("img", "", "");
+        image.src = src;
+        image.alt = item.alt;
+        image.loading = globalIndex < 3 ? "eager" : "lazy";
+        image.decoding = "async";
+        if (globalIndex < 3) image.fetchPriority = "high";
+        button.appendChild(image);
+        button.addEventListener("click", function () { if (openLightbox) openLightbox(globalIndex); });
+        grid.appendChild(button);
+      });
+      block.appendChild(grid);
+      section.appendChild(block);
+    });
+    var count = el("p", "gorna-gallery-count", allPhotos.length + " " + T.photos);
+    header.appendChild(count);
+    intro.insertAdjacentElement("afterend", section);
+    openLightbox = createLightbox(allPhotos);
+  }
+
+  function renderPlans(section) {
+    var dictPromise = fetch("/data/floor-plans.json", { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("Floor plan data unavailable");
+      return r.json();
+    });
+    return dictPromise.then(function (plans) {
+      section.replaceChildren();
+      var heading = el("header", "gorna-editorial-heading");
+      heading.append(
+        el("span", "gorna-editorial-kicker", T.plansKicker),
+        el("h2", "", T.plansTitle),
+        el("p", "", T.plansLead)
+      );
+      var grid = el("div", "gorna-plans-grid");
+      plans.filter(function (plan) { return plan.visible !== false; }).sort(function (a,b) { return a.sort_order - b.sort_order; }).forEach(function (plan) {
+        var title = plan["title" + (LANG === "pl" ? "" : "_" + LANG)] || plan.title;
+        var subtitle = plan["subtitle" + (LANG === "pl" ? "" : "_" + LANG)] || plan.subtitle || "";
+        var detail = plan["detail" + (LANG === "pl" ? "" : "_" + LANG)] || plan.detail || "";
+        var imageSrc = plan["image" + (LANG === "pl" ? "" : "_" + LANG)] || plan.image;
+        var card = el("article", "gorna-plan-card");
+        var top = el("div", "gorna-plan-card__heading");
+        top.append(el("span", "gorna-plan-card__number", String(plan.sort_order).padStart(2, "0")), el("h3", "", title), el("p", "", subtitle));
+        var link = el("a", "gorna-plan-card__image-link");
+        link.href = imageSrc;
+        link.target = "_blank";
+        link.rel = "noopener";
+        link.setAttribute("aria-label", T.openPlan);
+        var image = el("img", "gorna-plan-card__image");
+        image.src = imageSrc;
+        image.alt = title + " — " + subtitle;
+        image.loading = "lazy";
+        image.decoding = "async";
+        link.appendChild(image);
+        card.append(top, link, el("p", "gorna-plan-card__detail", detail));
+        grid.appendChild(card);
+      });
+      var download = el("a", "gorna-plans-download", T.downloadPlans);
+      download.href = "/assets/library/floorplans/gorna-22a-floor-plans" + (LANG === "pl" ? "" : "-" + LANG) + ".pdf";
+      download.target = "_blank";
+      download.rel = "noopener";
+      section.append(heading, grid, download);
+    });
+  }
+
+  function renderSpecification(section) {
+    section.replaceChildren();
+    var heading = el("header", "gorna-editorial-heading");
+    heading.append(
+      el("span", "gorna-editorial-kicker", T.specKicker),
+      el("h2", "", T.specTitle)
+    );
+    var grid = el("div", "gorna-spec-grid");
+    T.specGroups.forEach(function (group) {
+      var card = el("article", "gorna-spec-card");
+      card.appendChild(el("h3", "", group.title));
+      var list = el("ul", "");
+      group.items.forEach(function (item) { list.appendChild(el("li", "", item)); });
+      card.appendChild(list);
+      grid.appendChild(card);
+    });
+    section.append(heading, grid);
+  }
+
+  function renderLocation(section) {
+    section.replaceChildren();
+    var heading = el("header", "gorna-editorial-heading");
+    heading.append(
+      el("span", "gorna-editorial-kicker", T.locationKicker),
+      el("h2", "", T.locationTitle),
+      el("p", "", T.locationLead)
+    );
+    var card = el("div", "gorna-location-simple");
+    var image = el("img", "gorna-location-simple__image");
+    image.src = "/assets/library/property/geoportal-parcel-preview.webp";
+    image.alt = T.locationTitle;
+    image.loading = "lazy";
+    image.decoding = "async";
+    var copy = el("div", "gorna-location-simple__copy");
+    copy.appendChild(el("p", "gorna-location-simple__note", T.mapNote));
+    var links = el("div", "gorna-location-simple__links");
+    [
+      [T.geoportal, "https://mapy.geoportal.gov.pl/imapnext/imap/?identifyParcel=020604_1.0002.236%2F13"],
+      [T.maps, "https://www.google.com/maps/search/?api=1&query=50.8460%2C15.5416"]
+    ].forEach(function (item) {
+      var a = el("a", "", item[0]); a.href = item[1]; a.target = "_blank"; a.rel = "noopener noreferrer"; links.appendChild(a);
+    });
+    copy.appendChild(links);
+    card.append(image, copy);
+    section.append(heading, card);
+  }
+
+  function renderConcepts(section) {
+    section.replaceChildren();
+    var heading = el("header", "gorna-editorial-heading");
+    heading.append(
+      el("span", "gorna-editorial-kicker", T.conceptsKicker),
+      el("h2", "", T.conceptsTitle),
+      el("p", "", T.conceptsLead)
+    );
+    section.appendChild(heading);
+    var stories = [
+      { title:T.resort, real:"/assets/library/property/cover.webp", vision:"/assets/library/concepts/wizja-resort.jpg", alt:"Dom i otoczenie" },
+      { title:T.retreat, real:"/assets/library/rooms/basen/closeup/6E8A5973.webp", vision:"/assets/library/concepts/wizja-retreat.jpg", alt:"Strefa basenu i sauny" },
+      { title:T.boutique, real:"/assets/library/rooms/salon/closeup/6E8A5797.webp", vision:"/assets/library/concepts/wizja-boutique.jpg", alt:"Salon z kuchnią" }
+    ];
+    stories.forEach(function (story, index) {
+      var block = el("article", "gorna-scroll-story");
+      var label = el("div", "gorna-scroll-story__label");
+      label.append(el("span", "", String(index + 1).padStart(2, "0")), el("h3", "", story.title));
+      var stage = el("div", "gorna-scroll-story__stage");
+      var real = el("img", "gorna-scroll-story__photo gorna-scroll-story__photo--real");
+      real.src = story.real; real.alt = story.alt + " — " + T.existing; real.loading = "lazy";
+      var vision = el("img", "gorna-scroll-story__photo gorna-scroll-story__photo--vision");
+      vision.src = story.vision; vision.alt = story.title + " — " + T.concept; vision.loading = "lazy";
+      var tags = el("div", "gorna-scroll-story__tags");
+      tags.append(el("span", "gorna-scroll-story__tag gorna-scroll-story__tag--real", T.existing), el("span", "gorna-scroll-story__tag gorna-scroll-story__tag--vision", T.concept));
+      stage.append(real, vision, tags);
+      block.append(label, stage);
+      section.appendChild(block);
+    });
+    var note = LANG === "pl" ? "Wizualizacje są materiałem poglądowym i nie stanowią zatwierdzonego projektu." :
+      LANG === "de" ? "Die Visualisierungen dienen nur zur Veranschaulichung und sind keine genehmigten Entwürfe." :
+      "The visualizations are illustrative only and are not approved designs.";
+    section.appendChild(el("p", "gorna-concepts-disclaimer", note));
+    var storiesNodes = Array.from(section.querySelectorAll(".gorna-scroll-story"));
+    var raf = false;
+    function update() {
+      raf = false;
+      var vh = window.innerHeight || 800;
+      storiesNodes.forEach(function (block) {
+        var rect = block.getBoundingClientRect();
+        var start = vh * 0.82;
+        var end = vh * 0.18;
+        var progress = Math.max(0, Math.min(1, (start - rect.top) / (rect.height - (start - end))));
+        var blend = Math.max(0, Math.min(1, (progress - 0.1) / 0.72));
+        block.style.setProperty("--concept-progress", blend.toFixed(3));
+        block.classList.toggle("is-concept-visible", blend > 0.52);
+      });
+    }
+    function onScroll() {
+      if (!raf) { raf = true; window.requestAnimationFrame(update); }
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    update();
+  }
+
+  function hideLegacyContent() {
+    ["#floor-0", "#floor-1", "#floor-2", ".gorna-property-videos", ".gorna-earth-overview"].forEach(function (selector) {
+      document.querySelectorAll(selector).forEach(function (node) { node.hidden = true; });
+    });
+  }
+
+  function init() {
+    if (document.body.dataset.singlePageShowcase === "true") return;
+    document.body.dataset.singlePageShowcase = "true";
+
+    rebuildNavigation();
+    var hero = document.querySelector(".framer-16pzmbf[data-framer-name='Property Cover']");
+    var residence = document.getElementById("residence");
+    shortenIntroduction(residence);
+    mountTopForm(hero);
+    hideLegacyContent();
+
+    var plans = document.getElementById("plans");
+    var location = document.getElementById("location");
+    var concepts = document.getElementById("potencjal");
+    var contact = document.getElementById("contact");
+    var specification = el("section", "gorna-specification");
+    specification.id = "specification";
+
+    if (plans) {
+      renderPlans(plans).catch(function (e) { console.error("[Showcase] Floor plans failed to load", e); });
+      plans.classList.add("gorna-rebuilt-section");
+    }
+    if (location) {
+      renderLocation(location);
+      location.classList.add("gorna-rebuilt-section");
+    }
+    renderSpecification(specification);
+    if (concepts) {
+      renderConcepts(concepts);
+      concepts.classList.add("gorna-rebuilt-section");
+    }
+    if (contact) {
+      if (plans) plans.after(location || specification);
+      if (location) location.after(specification);
+      if (concepts) concepts.after(contact);
+      else specification.after(contact);
+    }
+
+    fetch("/data/showcase-photos.json", { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (photos) { renderPhotoGallery(photos); })
+      .catch(function (e) { console.error("[Showcase] Photo gallery failed to load", e); });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });
+  else init();
+})();
