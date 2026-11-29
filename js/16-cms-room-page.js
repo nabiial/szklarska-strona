@@ -15,18 +15,26 @@
     en:{kicker:'ROOM / DETAILED GALLERY',photos:'photos',photo:'Photo',empty:'More photos will be added to this gallery.',closeups:'Details and close-ups',houseGallery:'ADDITIONAL HOUSE PHOTOS',houseTitle:'Górna 22A',back:'Property',plans:'Floor plans',location:'Location',potential:'Potential',contact:'Contact',disclaimer:'Property presentation · Room information and photographs can be updated in the photo library.'},
     de:{kicker:'RAUM / DETAILGALERIE',photos:'Fotos',photo:'Foto',empty:'Weitere Fotos werden dieser Galerie hinzugefügt.',closeups:'Details und Nahaufnahmen',houseGallery:'WEITERE FOTOS DES HAUSES',houseTitle:'Górna 22A',back:'Immobilie',plans:'Grundrisse',location:'Lage',potential:'Potenzial',contact:'Kontakt',disclaimer:'Immobilienpräsentation · Raumdaten und Fotos können in der Fotobibliothek aktualisiert werden.'}
   }[lang];
-  function addGrid(gallery, paths, photoList, title, startNumber){
+  function addGrid(gallery, paths, photoList, title, startNumber, onPhotoError){
     if(!paths.length)return;
     var grid=document.createElement('div');grid.className='cms-room-gallery__grid';
     paths.forEach(function(path,i){
       var index=photoList.indexOf(path);
-      var number=startNumber+i;
+      if(index<0)return;
+      var number=index+1;
       var b=document.createElement('button');b.type='button';b.className='cms-room-gallery__item';
-      b.setAttribute('data-cms-photo-index',String(index));b.setAttribute('aria-label',T.photo+' '+number);
-      b.innerHTML='<img src="'+escape(path)+'" alt="'+escape(title)+' — '+number+'" loading="lazy"><span>'+String(number).padStart(2,'0')+' / '+String(photoList.length).padStart(2,'0')+'</span>';
+      b.setAttribute('data-cms-photo-index',String(index));
+      b.setAttribute('data-cms-photo-src',path);
+      b.setAttribute('aria-label',T.photo+' '+number);
+      var image=document.createElement('img');
+      image.src=path;image.alt=title+' — '+number;image.loading='lazy';
+      image.addEventListener('error',function(){if(onPhotoError)onPhotoError(path,b);},{once:true});
+      var label=document.createElement('span');
+      label.textContent=String(number).padStart(2,'0')+' / '+String(photoList.length).padStart(2,'0');
+      b.append(image,label);
       grid.appendChild(b);
     });
-    gallery.appendChild(grid);
+    if(grid.children.length)gallery.appendChild(grid);
   }
   function init(){
     var container=document.querySelector('.framer-u05v26');
@@ -55,17 +63,48 @@
       var toolbar=document.createElement('div');toolbar.className='cms-room-gallery__toolbar';
       toolbar.innerHTML='<span>'+escape(T.kicker)+'</span><span>'+photoList.length+' '+escape(T.photos)+'</span>';
       gallery.appendChild(toolbar);
+      function updatePhotoIndices(){
+        Array.prototype.forEach.call(gallery.querySelectorAll('[data-cms-photo-src]'),function(button){
+          var src=button.getAttribute('data-cms-photo-src');
+          var nextIndex=photoList.indexOf(src);
+          button.setAttribute('data-cms-photo-index',String(nextIndex));
+          var number=nextIndex+1;
+          button.setAttribute('aria-label',T.photo+' '+number);
+          var label=button.querySelector('span');
+          if(label && button.classList.contains('cms-room-gallery__item')) {
+            label.textContent=String(number).padStart(2,'0')+' / '+String(photoList.length).padStart(2,'0');
+          }
+        });
+        var count=toolbar.querySelector('span:last-child');
+        if(count)count.textContent=photoList.length+' '+T.photos;
+        if(!photoList.length && !gallery.querySelector('.cms-room-gallery__empty')){
+          var empty=document.createElement('div');empty.className='cms-room-gallery__empty';empty.textContent=T.empty;gallery.appendChild(empty);
+        }
+      }
+      function removeBrokenPhoto(path,button){
+        var index=photoList.indexOf(path);
+        if(index!==-1)photoList.splice(index,1);
+        if(button)button.remove();
+        updatePhotoIndices();
+      }
       if(cover){
-        var featured=document.createElement('button');featured.type='button';featured.className='cms-room-gallery__featured';featured.setAttribute('data-cms-photo-index',String(photoList.indexOf(cover)));featured.setAttribute('aria-label',T.photo+' 1');
-        featured.innerHTML='<img src="'+escape(cover)+'" alt="'+escape(title)+'" loading="eager"><span class="cms-room-gallery__featured-label">01 / '+escape(title)+'</span>';
+        var featured=document.createElement('button');featured.type='button';featured.className='cms-room-gallery__featured';
+        featured.setAttribute('data-cms-photo-index',String(photoList.indexOf(cover)));
+        featured.setAttribute('data-cms-photo-src',cover);
+        featured.setAttribute('aria-label',T.photo+' 1');
+        var featuredImage=document.createElement('img');featuredImage.src=cover;featuredImage.alt=title;featuredImage.loading='eager';
+        featuredImage.addEventListener('error',function(){removeBrokenPhoto(cover,featured);},{once:true});
+        var featuredLabel=document.createElement('span');featuredLabel.className='cms-room-gallery__featured-label';
+        featuredLabel.textContent='01 / '+title;
+        featured.append(featuredImage,featuredLabel);
         gallery.appendChild(featured);
       }
       var mainOthers=normalPhotos.filter(function(p){return p!==cover;});
       // Keep one continuous gallery: regular photos first, then close-ups.
       // The cover remains the featured first image and is never duplicated in the grid.
       var allOthers=unique(mainOthers.concat(closeupPhotos)).filter(function(p){return p!==cover;});
-      addGrid(gallery,allOthers,photoList,title,2);
-      if(!allOthers.length){
+      addGrid(gallery,allOthers,photoList,title,2,removeBrokenPhoto);
+      if(!photoList.length){
         var empty=document.createElement('div');empty.className='cms-room-gallery__empty';empty.textContent=T.empty;gallery.appendChild(empty);
       }
       container.innerHTML='';container.appendChild(gallery);

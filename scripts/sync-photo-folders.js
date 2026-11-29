@@ -108,37 +108,87 @@ function uniqueByUrl(files) {
 function syncRooms() {
   const rooms = readJson('rooms.json');
   let changed = 0;
+
   for (const room of rooms) {
     const folderSlug = slugify(room.slug);
-    const roomDir = path.join(ROOT_DIRS.rooms, folderSlug);
-    if (!fs.existsSync(roomDir)) continue;
+    const sourceSlugs = [folderSlug].concat(
+      Array.isArray(room.additional_photo_folders) ? room.additional_photo_folders.map(slugify) : []
+    );
+    const sourceDirs = sourceSlugs
+      .map(slug => path.join(ROOT_DIRS.rooms, slug))
+      .filter(dir => fs.existsSync(dir) && fs.statSync(dir).isDirectory());
 
-    const directFiles = walkImages(roomDir, false);
-    const normalFiles = walkImages(path.join(roomDir, 'normalne'), true);
-    const closeupFiles = walkImages(path.join(roomDir, 'closeup'), true);
+    const directFiles = sourceDirs.flatMap(dir => walkImages(dir, false));
+    const normalFiles = sourceDirs.flatMap(dir => walkImages(path.join(dir, 'normalne'), true));
+    const closeupFiles = sourceDirs.flatMap(dir => walkImages(path.join(dir, 'closeup'), true));
     const allRoomFiles = [...directFiles, ...normalFiles, ...closeupFiles].sort(naturalSort);
-    // Do not overwrite a CMS gallery when the folder is only a .gitkeep placeholder.
-    if (!allRoomFiles.length) continue;
 
-    const explicitCover = chooseCover(directFiles, folderSlug);
+    // If every source folder was removed or is empty, hide the room and clear
+    // stale URLs so a deleted image can never remain as a broken tile.
+    if (!allRoomFiles.length) {
+      if (room.visible !== false) room._photo_folder_missing_hidden = true;
+      room.visible = false;
+      room.cover = '';
+      room.gallery = [];
+      room.closeup_gallery = [];
+      changed++;
+      log('room ' + room.slug + ': hidden (no photos found).');
+      continue;
+    }
+
+    // Restore visibility only when this script previously hid the room because
+    // its source folder was empty. Explicitly hidden rooms stay hidden.
+    if (room._photo_folder_missing_hidden) {
+      room.visible = true;
+      delete room._photo_folder_missing_hidden;
+    }
+
+    // Prefer the cover in the room's own folder. Additional folders contribute
+    // gallery images, not the primary cover of the combined room.
+    const primaryDir = path.join(ROOT_DIRS.rooms, folderSlug);
+    const primaryDirect = walkImages(primaryDir, false);
+    const explicitCover = chooseCover(primaryDirect, folderSlug);
     let coverFile = explicitCover;
     if (!coverFile && !publicUrlExists(room.cover)) {
-      coverFile = [...normalFiles, ...closeupFiles, ...directFiles].sort(naturalSort)[0] || null;
+      coverFile = [...directFiles, ...normalFiles, ...closeupFiles].sort(naturalSort)[0] || null;
     }
-    if (coverFile) room.cover = publicUrl(coverFile);
+    room.cover = coverFile ? publicUrl(coverFile) : (publicUrlExists(room.cover) ? room.cover : '');
 
     const currentCoverUrl = room.cover || '';
     const normalCandidates = [...directFiles, ...normalFiles].sort(naturalSort);
-    const normalUrls = uniqueByUrl(normalCandidates.filter(file => publicUrl(file) !== currentCoverUrl));
-    const closeupUrls = uniqueByUrl(closeupFiles.filter(file => publicUrl(file) !== currentCoverUrl));
-
-    room.gallery = normalUrls;
-    room.closeup_gallery = closeupUrls;
+    room.gallery = uniqueByUrl(normalCandidates.filter(file => publicUrl(file) !== currentCoverUrl));
+    room.closeup_gallery = uniqueByUrl(closeupFiles.filter(file => publicUrl(file) !== currentCoverUrl));
     changed++;
-    log('room ' + room.slug + ': cover=' + (room.cover || '(none)') + ', normal=' + normalUrls.length + ', closeups=' + closeupUrls.length);
+    log('room ' + room.slug + ': cover=' + (room.cover || '(none)') +
+      ', normal=' + room.gallery.length + ', closeups=' + room.closeup_gallery.length +
+      (sourceSlugs.length > 1 ? ', sources=' + sourceSlugs.join(',') : ''));
   }
+
   writeJson('rooms.json', rooms);
-  log('rooms.json synchronized (' + changed + ' room folders with images).');
+  log('rooms.json synchronized (' + changed + ' room records).');
+}
+
+function syncShowcasePhotos() {
+  const file = path.join(DATA, 'showcase-photos.json');
+  if (!fs.existsSync(file)) return;
+
+  const showcase = readJson('showcase-photos.json');
+  if (showcase.property && Array.isArray(showcase.property.images)) {
+    showcase.property.images = showcase.property.images.filter(publicUrlExists);
+  }
+
+  if (Array.isArray(showcase.rooms)) {
+    showcase.rooms = showcase.rooms
+      .map(room => Object.assign({}, room, {
+        images: Array.isArray(room.images) ? room.images.filter(publicUrlExists) : []
+      }))
+      .filter(room => room.images.length > 0);
+  }
+
+  writeJson('showcase-photos.json', showcase);
+  const total = (showcase.property && showcase.property.images ? showcase.property.images.length : 0) +
+    (showcase.rooms || []).reduce((sum, room) => sum + room.images.length, 0);
+  log('showcase-photos.json synchronized (' + total + ' existing photos).');
 }
 
 function syncPropertyGallery() {
@@ -248,6 +298,7 @@ function syncConcepts() {
 function main() {
   for (const dir of Object.values(ROOT_DIRS)) fs.mkdirSync(dir, { recursive: true });
   syncRooms();
+  syncShowcasePhotos();
   syncPropertyGallery();
   syncPropertyDetailGallery();
   syncPlans();
