@@ -282,9 +282,9 @@
     }
 
     const render = () => {
+      // Load only the active slide. The next slide is prefetched on arrow hover
+      // or keyboard focus; on touch, it loads when the user advances.
       loadSlideImage(current);
-      // Preload only the next slide, not all remaining full-resolution photos.
-      if (current + 1 < slideImages.length) loadSlideImage(current + 1);
       track.style.transform = "translate3d(-" + (current * 100) + "%,0,0)";
       if (counter) counter.textContent = (current + 1) + " / " + slides.length;
       previous.disabled = current === 0;
@@ -293,6 +293,9 @@
 
     previous.addEventListener("click", () => { current = Math.max(0, current - 1); render(); });
     next.addEventListener("click", () => { current = Math.min(slides.length - 1, current + 1); render(); });
+    const prefetchNext = () => loadSlideImage(current + 1);
+    next.addEventListener("pointerenter", prefetchNext, { passive: true });
+    next.addEventListener("focus", prefetchNext);
     render();
   }
 
