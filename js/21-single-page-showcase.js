@@ -274,11 +274,9 @@
         var image = el("img", "", "");
         image.src = src;
         image.alt = item.alt;
-        // This editorial gallery sits below the main introduction. Keep every
-        // tile lazy so it does not compete with the hero and first carousel photo.
-        image.loading = "lazy";
+        image.loading = allPhotos.length <= 3 ? "eager" : "lazy";
         image.decoding = "async";
-        image.fetchPriority = "low";
+        if (allPhotos.length <= 3) image.fetchPriority = "high";
         image.addEventListener("error", function () {
           button.remove();
           var index = allPhotos.indexOf(item);
