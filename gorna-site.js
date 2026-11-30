@@ -33,16 +33,23 @@
     if (document.documentElement.dataset.contactDelegationReady === "true") return;
     document.documentElement.dataset.contactDelegationReady = "true";
 
-    document.addEventListener("submit", async event => {
-      const form = event.target && event.target.closest
-        ? event.target.closest("[data-contact-form]")
+    // Register synchronously through EventTarget.prototype. The site's
+    // scheduler wraps document.addEventListener and defers callbacks; for a
+    // submit event preventDefault must run before the browser's default action.
+    const handleSubmit = async event => {
+      const form = event.target && event.target.matches && event.target.matches("[data-contact-form]")
+        ? event.target
         : null;
       if (!form) return;
 
       event.preventDefault();
+      event.stopImmediatePropagation();
+
       const status = form.querySelector("[data-contact-status]");
-      const submit = form.querySelector('button[type="submit"]');
-      if (!status || !submit || !form.reportValidity()) return;
+      const submit = form.querySelector('button[type="submit"], .gorna-contact-submit');
+      if (!status || !submit) return;
+      if (form.dataset.submitting === "true") return;
+      if (!form.reportValidity()) return;
 
       const endpoint = (form.getAttribute("data-endpoint") || "").trim();
       if (!endpoint) {
@@ -51,26 +58,44 @@
         return;
       }
 
+      form.dataset.submitting = "true";
       submit.disabled = true;
       status.textContent = ui.formSending;
       status.hidden = false;
+
       try {
         const payload = Object.fromEntries(new FormData(form).entries());
         const response = await fetch(endpoint, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload)
+          headers: {
+            "Content-Type": "application/json",
+            "Accept": "application/json"
+          },
+          body: JSON.stringify(payload),
+          credentials: "same-origin",
+          cache: "no-store"
         });
-        if (!response.ok) throw new Error("Contact form request failed: " + response.status);
+
+        let result = {};
+        try { result = await response.json(); } catch (_) {}
+        if (!response.ok || result.ok === false) {
+          throw new Error(result.error || ("Contact form request failed: " + response.status));
+        }
+
         form.reset();
         status.textContent = ui.formSuccess;
+        status.hidden = false;
       } catch (error) {
         console.error("[Gorna 22] Contact form submission failed.", error);
         status.textContent = ui.formError;
+        status.hidden = false;
       } finally {
+        form.dataset.submitting = "false";
         submit.disabled = false;
       }
-    });
+    };
+
+    EventTarget.prototype.addEventListener.call(document, "submit", handleSubmit, true);
   }
 
   initContactForm();
