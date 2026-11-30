@@ -237,15 +237,11 @@
     card.setAttribute("aria-label", T.topFormTitle);
 
     var tools = el("div", "gorna-top-form-tools");
-    var collapse = el("button", "gorna-top-form-expand", T.topFormCollapse);
-    collapse.type = "button";
-    collapse.setAttribute("aria-expanded", "true");
-    collapse.setAttribute("aria-controls", "gorna-top-contact-form");
     var close = el("button", "gorna-top-form-close", "×");
     close.type = "button";
     close.setAttribute("aria-label", T.topFormClose);
     close.setAttribute("title", T.topFormClose);
-    tools.append(collapse, close);
+    tools.append(close);
 
     if (headingBlock) {
       var header = el("div", "gorna-top-form-header");
@@ -269,7 +265,6 @@
 
     var mobileForm = window.matchMedia("(max-width: 1024px)");
     var panelOpen = !mobileForm.matches;
-    var collapsed = false;
 
     function renderState() {
       var showPanel = panelOpen;
@@ -278,15 +273,10 @@
       reopen.hidden = showPanel;
       reopen.style.display = showPanel ? "none" : "inline-flex";
       reopen.setAttribute("aria-expanded", showPanel ? "true" : "false");
-      card.classList.toggle("is-form-open", !collapsed);
-      form.classList.toggle("is-form-collapsed", collapsed);
-      collapse.setAttribute("aria-expanded", collapsed ? "false" : "true");
-      collapse.textContent = collapsed ? T.topFormExpand : T.topFormCollapse;
     }
 
     function openPanel() {
       panelOpen = true;
-      collapsed = false;
       renderState();
     }
 
@@ -295,11 +285,6 @@
       renderState();
     }
 
-    collapse.addEventListener("click", function () {
-      collapsed = !collapsed;
-      renderState();
-      if (collapsed) collapse.focus();
-    });
     close.addEventListener("click", function () {
       closePanel();
       reopen.focus();
