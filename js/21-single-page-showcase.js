@@ -101,7 +101,6 @@
     links.id = "gorna-main-menu";
     links.setAttribute("aria-label", T.navAria);
     brand.forEach(function (node) { top.appendChild(node); });
-    if (language) top.appendChild(language);
     [
       [T.navHome, "#residence"],
       [T.navPhotos, "#photo-gallery"],
@@ -122,13 +121,15 @@
     menuIcon.append(el("span"), el("span"), el("span"));
     var menuLabel = el("span", "gorna-nav-menu-label", T.navMenu);
     menuToggle.append(menuIcon, menuLabel);
+    top.appendChild(links);
+    if (language) top.appendChild(language);
     top.appendChild(menuToggle);
 
-    nav.replaceChildren(top, links);
+    nav.replaceChildren(top);
     nav.dataset.singlePageReady = "true";
     nav.setAttribute("aria-label", T.navAria);
 
-    var mobileMenu = window.matchMedia("(max-width: 860px)");
+    var mobileMenu = window.matchMedia("(max-width: 1024px)");
     function setMenuOpen(open, restoreFocus) {
       nav.classList.toggle("is-menu-open", open);
       menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
