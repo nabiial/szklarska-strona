@@ -260,7 +260,7 @@
     document.body.appendChild(reopen);
     hero.appendChild(card);
 
-    var mobileForm = window.matchMedia("(max-width: 700px)");
+    var mobileForm = window.matchMedia("(max-width: 1024px)");
     var dismissed = false;
     var formExpanded = false;
     var sticky = false;
@@ -315,6 +315,8 @@
     });
     reopen.addEventListener("click", function () {
       dismissed = false;
+      sticky = hero.getBoundingClientRect().bottom < 104;
+      card.classList.toggle("is-sticky", sticky);
       if (mobileForm.matches) setExpanded(true);
       syncVisibility();
       if (mobileForm.matches) expand.focus();
