@@ -548,10 +548,10 @@
       // and fine plan lines sharp while zooming.
       var width = baseWidth * scale;
       var height = baseHeight * scale;
-      image.style.width = width + "px";
-      image.style.height = height + "px";
-      image.style.maxWidth = "none";
-      image.style.maxHeight = "none";
+      image.style.setProperty("width", width + "px", "important");
+      image.style.setProperty("height", height + "px", "important");
+      image.style.setProperty("max-width", "none", "important");
+      image.style.setProperty("max-height", "none", "important");
       image.style.transform = "translate3d(" + panX + "px," + panY + "px,0)";
       zoomLabel.textContent = Math.round(scale * 100) + "%";
       zoomOut.disabled = scale <= 1;
@@ -577,10 +577,10 @@
       var maxHeight = stage.clientHeight * 0.94;
       baseWidth = Math.min(maxWidth, maxHeight * ratio);
       baseHeight = baseWidth / ratio;
-      image.style.width = baseWidth + "px";
-      image.style.height = baseHeight + "px";
-      image.style.maxWidth = "none";
-      image.style.maxHeight = "none";
+      image.style.setProperty("width", baseWidth + "px", "important");
+      image.style.setProperty("height", baseHeight + "px", "important");
+      image.style.setProperty("max-width", "none", "important");
+      image.style.setProperty("max-height", "none", "important");
       panX = 0;
       panY = 0;
     }
