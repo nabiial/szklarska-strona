@@ -2902,3 +2902,73 @@ body .framer-MKYZs p.framer-text{
     font-size:14px!important;
   }
 }
+
+
+/* Lightbox controls — perfectly centred glyphs inside circular hit areas. */
+.gorna-showcase-lightbox__close,
+.gorna-showcase-lightbox__previous,
+.gorna-showcase-lightbox__next{
+  box-sizing:border-box!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:0!important;
+  line-height:0!important;
+  text-align:center!important;
+  overflow:hidden!important;
+  border-radius:50%!important;
+}
+.gorna-showcase-lightbox__close{
+  width:46px!important;
+  height:46px!important;
+  min-width:46px!important;
+  min-height:46px!important;
+}
+.gorna-showcase-lightbox__previous,
+.gorna-showcase-lightbox__next{
+  width:48px!important;
+  height:48px!important;
+  min-width:48px!important;
+  min-height:48px!important;
+}
+.gorna-lightbox-control-glyph{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:100%!important;
+  height:100%!important;
+  margin:0!important;
+  padding:0 0 2px!important;
+  box-sizing:border-box!important;
+  font-family:Arial,Helvetica,sans-serif!important;
+  font-weight:300!important;
+  line-height:1!important;
+  text-align:center!important;
+  transform:none!important;
+}
+.gorna-showcase-lightbox__close .gorna-lightbox-control-glyph{
+  font-size:28px!important;
+  padding-bottom:3px!important;
+}
+.gorna-showcase-lightbox__previous .gorna-lightbox-control-glyph,
+.gorna-showcase-lightbox__next .gorna-lightbox-control-glyph{
+  font-size:37px!important;
+  padding-bottom:5px!important;
+}
+.gorna-showcase-lightbox{
+  touch-action:pan-y!important;
+}
+.gorna-showcase-lightbox__image{
+  touch-action:pan-y!important;
+  user-select:none!important;
+  -webkit-user-select:none!important;
+  -webkit-user-drag:none!important;
+}
+@media(max-width:700px){
+  .gorna-showcase-lightbox__close{
+    width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+  }
+  .gorna-showcase-lightbox__previous,
+  .gorna-showcase-lightbox__next{
+    width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
+  }
+}
