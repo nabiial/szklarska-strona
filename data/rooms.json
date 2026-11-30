@@ -73,10 +73,7 @@
       "/assets/library/rooms/billard/normalne/dji_mimo_20260927_170116_20260927170110_1790612277425_photo.webp",
       "/assets/library/rooms/billard/normalne/dji_mimo_20260927_170116_20260927170114_1790612277170_photo.webp"
     ],
-    "closeup_gallery": [
-      "/assets/library/rooms/billard/closeup/6E8A5998.webp",
-      "/assets/library/rooms/billard/closeup/6E8A6004.webp"
-    ]
+    "closeup_gallery": []
   },
   {
     "slug": "kotłownia",
@@ -99,7 +96,6 @@
     "closeup_gallery": [
       "/assets/library/rooms/kotlownia/closeup/6E8A6056.webp",
       "/assets/library/rooms/kotlownia/closeup/6E8A6071.webp",
-      "/assets/library/rooms/kotlownia/closeup/6E8A6317.webp",
       "/assets/library/rooms/kotlownia/closeup/6E8A6319.webp",
       "/assets/library/rooms/kotlownia/closeup/6E8A6324.webp",
       "/assets/library/rooms/kotlownia/closeup/6E8A6326.webp",
@@ -107,14 +103,12 @@
       "/assets/library/rooms/kotlownia/closeup/6E8A6328.webp",
       "/assets/library/rooms/kotlownia/closeup/6E8A6329.webp",
       "/assets/library/rooms/kotlownia/closeup/6E8A6330.webp",
-      "/assets/library/rooms/kotlownia/closeup/6E8A6332.webp",
       "/assets/library/rooms/kotlownia/closeup/6E8A6334.webp",
       "/assets/library/rooms/kotlownia/closeup/6E8A6335.webp",
       "/assets/library/rooms/kotlownia/closeup/6E8A6337.webp",
       "/assets/library/rooms/kotlownia/closeup/6E8A6338.webp",
       "/assets/library/rooms/kotlownia/closeup/6E8A6339.webp",
       "/assets/library/rooms/kotlownia/closeup/6E8A6340.webp",
-      "/assets/library/rooms/kotlownia/closeup/6E8A6341.webp",
       "/assets/library/rooms/kotlownia/closeup/6E8A6342.webp"
     ]
   },
@@ -267,7 +261,11 @@
     "cover": "/assets/library/rooms/attic-studio/cover.webp",
     "sort_order": 13,
     "visible": true,
-    "gallery": [],
+    "gallery": [
+      "/assets/library/rooms/attic-studio/normalne/dji_mimo_20260927_163110_20260927163108_1792925768559_photo.webp",
+      "/assets/library/rooms/attic-studio/normalne/dji_mimo_20260927_163210_20260927163206_1792925768923_photo.webp",
+      "/assets/library/rooms/attic-studio/normalne/dji_mimo_20260927_163234_20260927163231_1792925768733_photo.webp"
+    ],
     "closeup_gallery": [
       "/assets/library/rooms/attic-studio/closeup/6E8A5637.webp"
     ]
@@ -302,10 +300,13 @@
     "description": "Komfortowe miejsce na odpoczynek, z prywatną łazienką wyposażoną w prysznic, wannę, toaletę i bidet.",
     "description_en": "A comfortable place to relax, with a private bathroom equipped with a shower, bathtub, toilet and bidet.",
     "description_de": "Ein komfortabler Rückzugsort mit eigenem Badezimmer, ausgestattet mit Dusche, Badewanne, WC und Bidet.",
-    "cover": "",
+    "cover": "/assets/library/rooms/sypialnia-lazienka/normalne/dji_mimo_20260927_162918_20260927162917_1792925769078_photo.webp",
     "sort_order": 15,
-    "visible": false,
-    "gallery": [],
+    "visible": true,
+    "gallery": [
+      "/assets/library/rooms/sypialnia-lazienka/normalne/dji_mimo_20260927_163344_20260927163341_1792925767634_photo.webp",
+      "/assets/library/rooms/sypialnia-lazienka/normalne/dji_mimo_20260927_163354_20260927163352_1792925768101_photo.webp"
+    ],
     "closeup_gallery": []
   },
   {
