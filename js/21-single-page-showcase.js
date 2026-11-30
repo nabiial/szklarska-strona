@@ -281,7 +281,7 @@
     }
 
     function syncVisibility() {
-      var mobileCollapsed = mobileForm.matches && sticky && !formExpanded;
+      var mobileCollapsed = mobileForm.matches && !formExpanded;
       card.hidden = dismissed || mobileCollapsed;
       reopen.hidden = !(dismissed || mobileCollapsed);
       if (dismissed) card.classList.remove("is-sticky");
@@ -293,8 +293,6 @@
       if (shouldStick !== sticky) {
         sticky = shouldStick;
         card.classList.toggle("is-sticky", sticky);
-        if (!sticky && mobileForm.matches && !dismissed) setExpanded(false);
-        if (sticky && mobileForm.matches && !dismissed) setExpanded(false);
       }
       syncVisibility();
     }
