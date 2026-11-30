@@ -3251,3 +3251,24 @@ html.gorna-js .framer-MKYZs > nav.framer-10x8oio[data-single-page-ready="true"]{
 @media(prefers-reduced-motion:reduce){
   .gorna-plan-viewer{transition:none!important}
 }
+
+
+/* SVG floor-plan zoom: let the image grow beyond the viewport for legible detail. */
+.gorna-plan-viewer__stage{
+  overflow:hidden!important;
+  touch-action:none!important;
+  cursor:grab!important;
+}
+.gorna-plan-viewer__image{
+  max-width:none!important;
+  max-height:none!important;
+  min-width:0!important;
+  min-height:0!important;
+  width:auto;
+  height:auto;
+  flex:0 0 auto!important;
+  object-fit:fill!important;
+  object-position:center!important;
+  transform-origin:center center!important;
+  image-rendering:auto!important;
+}
