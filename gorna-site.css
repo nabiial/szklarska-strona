@@ -3272,3 +3272,46 @@ html.gorna-js .framer-MKYZs > nav.framer-10x8oio[data-single-page-ready="true"]{
   transform-origin:center center!important;
   image-rendering:auto!important;
 }
+
+
+/* Location section: presentation artwork replaces the former map and attraction cards. */
+#location.gorna-location-presentation-section{
+  display:block!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  padding:clamp(22px,3.2vw,48px) 0!important;
+  overflow:hidden!important;
+  background:#10100f!important;
+}
+#location .gorna-location-presentation{
+  display:block!important;
+  width:100%!important;
+  max-width:1671px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  line-height:0!important;
+  background:#10100f!important;
+}
+#location .gorna-location-presentation__image{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-width:100%!important;
+  margin:0 auto!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  aspect-ratio:1671 / 941!important;
+  background:#10100f!important;
+}
+@media(max-width:700px){
+  #location.gorna-location-presentation-section{
+    padding:16px 0!important;
+  }
+  #location .gorna-location-presentation{
+    width:100%!important;
+  }
+  #location .gorna-location-presentation__image{
+    width:100%!important;
+    height:auto!important;
+  }
+}
