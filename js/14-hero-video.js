@@ -5,7 +5,7 @@
  */
 (function () {
   "use strict";
-  var HERO_VIDEO_URL = "/media/hero/gorna-22a-drone.mp4?v=20261117-hero-fix";
+  var HERO_VIDEO_URL = "/media/hero/gorna-22a-drone.mp4?v=20261130-stream-cache-v2";
   var HERO_VIDEO_FALLBACK_URL = "https://pub-f288736ea0904e60ac1a937066c46821.r2.dev/hero/gorna-22a-drone.mp4?v=20261117-hero-fix";
   var POSTER_URL = "/assets/library/property/cover.webp";
   var hero = document.querySelector(".framer-16pzmbf[data-framer-name='Property Cover']");
