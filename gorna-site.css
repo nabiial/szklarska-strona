@@ -2733,3 +2733,9 @@ body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-form-stat
     line-height:1.5!important;
   }
 }
+
+
+/* Preserve the native hidden state until the asynchronous response arrives. */
+body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-form-status[hidden]{
+  display:none!important;
+}
