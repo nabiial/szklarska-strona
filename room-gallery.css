@@ -63,3 +63,40 @@
 .cms-home-property-gallery__cards .cms-home-property-gallery__count-wrap{display:block!important;flex:none!important;width:auto!important;min-width:0!important;max-width:100%!important;position:relative!important}
 .cms-home-property-gallery__cards .cms-home-property-gallery__count{display:block!important;width:auto!important;margin:0!important;color:#aaa69d!important;font:400 11px/1.4 "Manrope","Manrope Placeholder",sans-serif!important;white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important;writing-mode:horizontal-tb!important}
 .cms-home-property-gallery__cards .cms-home-property-gallery__arrow{display:block!important;flex:0 0 24px!important;width:24px!important;height:24px!important;margin-left:auto!important;color:#e0d8c8!important;overflow:visible!important}
+
+
+/* Stable image slots: reserve gallery space before the image is decoded. */
+.cms-room-gallery__featured{
+  display:block;
+  aspect-ratio:16 / 9;
+  min-height:240px;
+  max-height:72vh;
+  box-sizing:border-box;
+}
+.cms-room-gallery__featured img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:0;
+  max-height:none;
+  object-fit:contain;
+}
+.cms-room-gallery__item{
+  aspect-ratio:1.42 / 1;
+}
+.cms-room-gallery__item img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  aspect-ratio:auto;
+}
+@media(max-width:809px){
+  .cms-room-gallery__featured{min-height:200px}
+}
+@media(max-width:480px){
+  .cms-room-gallery__item{aspect-ratio:1.5 / 1}
+}

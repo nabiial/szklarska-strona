@@ -27,7 +27,7 @@
       b.setAttribute('data-cms-photo-src',path);
       b.setAttribute('aria-label',T.photo+' '+number);
       var image=document.createElement('img');
-      image.src=path;image.alt=title+' — '+number;image.loading='lazy';
+      image.src=path;image.alt=title+' — '+number;image.loading='lazy';image.decoding='async';
       image.addEventListener('error',function(){if(onPhotoError)onPhotoError(path,b);},{once:true});
       var label=document.createElement('span');
       label.textContent=String(number).padStart(2,'0')+' / '+String(photoList.length).padStart(2,'0');
@@ -92,7 +92,7 @@
         featured.setAttribute('data-cms-photo-index',String(photoList.indexOf(cover)));
         featured.setAttribute('data-cms-photo-src',cover);
         featured.setAttribute('aria-label',T.photo+' 1');
-        var featuredImage=document.createElement('img');featuredImage.src=cover;featuredImage.alt=title;featuredImage.loading='eager';
+        var featuredImage=document.createElement('img');featuredImage.src=cover;featuredImage.alt=title;featuredImage.loading='eager';featuredImage.decoding='async';
         featuredImage.addEventListener('error',function(){removeBrokenPhoto(cover,featured);},{once:true});
         var featuredLabel=document.createElement('span');featuredLabel.className='cms-room-gallery__featured-label';
         featuredLabel.textContent='01 / '+title;

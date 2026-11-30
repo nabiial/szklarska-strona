@@ -55,3 +55,19 @@
 @media (max-width:700px) { .cms-room-grid,.cms-property-gallery-grid { grid-template-columns:1fr; } .library-header { align-items:flex-start; } .library-languages { gap:9px; } .library-photo-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .library-meta { gap:10px; } .library-lightbox__prev { left:8px; } .library-lightbox__next { right:8px; } .library-lightbox__image { max-width:96vw; max-height:80vh; } }
 
 .cms-concept-gallery-head{display:flex;justify-content:space-between;align-items:end;gap:18px;border-bottom:1px solid rgba(230,224,211,.18);padding-bottom:12px;margin:34px 0 16px}.cms-concept-gallery-head h2{margin:0;font-size:20px;font-weight:400}.cms-concept-gallery-head span,.cms-concept-empty{color:#aaa69d;font-size:12px}.cms-concept-empty{padding:18px 0;line-height:1.7}
+
+
+/* Keep the room-library hero from growing after its image is fetched. */
+.library-hero{
+  position:relative;
+  aspect-ratio:1.56 / 1;
+}
+.library-hero img{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:0;
+  max-height:none;
+}
