@@ -6,7 +6,7 @@
 
   var T = {
     pl: {
-      navHome:"Dom", navPhotos:"Zdjęcia", navPlans:"Rzuty", navSpec:"Specyfikacja", navLocation:"Lokalizacja", navConcepts:"Koncepcje", navContact:"Kontakt",
+      navMenu:"Menu", navClose:"Zamknij menu", navAria:"Nawigacja główna", navHome:"Dom", navPhotos:"Zdjęcia", navPlans:"Rzuty", navSpec:"Specyfikacja", navLocation:"Lokalizacja", navConcepts:"Koncepcje", navContact:"Kontakt",
       introKicker:"GÓRNA 22A · SZKLARSKA PORĘBA",
       introTitle:"Dom w Karkonoszach. Przestrzeń, prywatność i widok na góry.",
       introItems:["5 sypialni i 3 kondygnacje","Basen, sauna i pokój gier","Salon z kominkiem, kuchnia i taras","Pompa ciepła, ogrzewanie podłogowe i garaż"],
@@ -25,7 +25,7 @@
       topFormTitle:"Zapytaj o nieruchomość", topFormButton:"Wyślij zapytanie", topFormNote:"Odezwiemy się, aby przekazać szczegóły i umówić prezentację."
     },
     en: {
-      navHome:"Home", navPhotos:"Photos", navPlans:"Plans", navSpec:"Details", navLocation:"Location", navConcepts:"Concepts", navContact:"Contact",
+      navMenu:"Menu", navClose:"Close menu", navAria:"Main navigation", navHome:"Home", navPhotos:"Photos", navPlans:"Plans", navSpec:"Details", navLocation:"Location", navConcepts:"Concepts", navContact:"Contact",
       introKicker:"GÓRNA 22A · SZKLARSKA PORĘBA",
       introTitle:"A mountain home. Space, privacy and views of the Karkonosze.",
       introItems:["5 bedrooms and 3 levels","Swimming pool, sauna and games room","Living room with fireplace, kitchen and terrace","Heat pump, underfloor heating and garage"],
@@ -44,7 +44,7 @@
       topFormTitle:"Enquire about the property", topFormButton:"Send enquiry", topFormNote:"We will get back to you with more details and to arrange a viewing."
     },
     de: {
-      navHome:"Haus", navPhotos:"Fotos", navPlans:"Grundrisse", navSpec:"Details", navLocation:"Lage", navConcepts:"Konzepte", navContact:"Kontakt",
+      navMenu:"Menü", navClose:"Menü schließen", navAria:"Hauptnavigation", navHome:"Haus", navPhotos:"Fotos", navPlans:"Grundrisse", navSpec:"Details", navLocation:"Lage", navConcepts:"Konzepte", navContact:"Kontakt",
       introKicker:"GÓRNA 22A · SZKLARSKA PORĘBA",
       introTitle:"Ein Haus im Riesengebirge. Raum, Privatsphäre und Bergblick.",
       introItems:["5 Schlafzimmer und 3 Etagen","Pool, Sauna und Spielzimmer","Wohnzimmer mit Kamin, Küche und Terrasse","Wärmepumpe, Fußbodenheizung und Garage"],
@@ -85,6 +85,7 @@
     var wrap = el("div", "gorna-nav-item");
     var a = el("a", "", label);
     a.href = href;
+    a.setAttribute("data-nav-link", "");
     wrap.appendChild(a);
     return wrap;
   }
@@ -97,6 +98,8 @@
     var language = nav.querySelector(".gorna-language-switch");
     var top = el("div", "gorna-nav-topline");
     var links = el("div", "gorna-nav-links");
+    links.id = "gorna-main-menu";
+    links.setAttribute("aria-label", T.navAria);
     brand.forEach(function (node) { top.appendChild(node); });
     if (language) top.appendChild(language);
     [
@@ -108,9 +111,73 @@
       [T.navConcepts, "#potencjal"],
       [T.navContact, "#contact"]
     ].forEach(function (item) { links.appendChild(navLink(item[0], item[1])); });
+
+    var menuToggle = el("button", "gorna-nav-menu-toggle");
+    menuToggle.type = "button";
+    menuToggle.setAttribute("aria-controls", links.id);
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", T.navMenu);
+    var menuIcon = el("span", "gorna-nav-menu-icon");
+    menuIcon.setAttribute("aria-hidden", "true");
+    menuIcon.append(el("span"), el("span"), el("span"));
+    var menuLabel = el("span", "gorna-nav-menu-label", T.navMenu);
+    menuToggle.append(menuIcon, menuLabel);
+    top.appendChild(menuToggle);
+
     nav.replaceChildren(top, links);
     nav.dataset.singlePageReady = "true";
-    nav.setAttribute("aria-label", "Main navigation");
+    nav.setAttribute("aria-label", T.navAria);
+
+    var mobileMenu = window.matchMedia("(max-width: 860px)");
+    function setMenuOpen(open, restoreFocus) {
+      nav.classList.toggle("is-menu-open", open);
+      menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      menuToggle.setAttribute("aria-label", open ? T.navClose : T.navMenu);
+      menuLabel.textContent = open ? T.navClose : T.navMenu;
+      links.inert = mobileMenu.matches && !open;
+      if (mobileMenu.matches) links.setAttribute("aria-hidden", open ? "false" : "true");
+      else links.removeAttribute("aria-hidden");
+      if (restoreFocus) menuToggle.focus();
+    }
+    setMenuOpen(false, false);
+    menuToggle.addEventListener("click", function () {
+      setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true", false);
+    });
+    links.addEventListener("click", function (event) {
+      if (event.target && event.target.closest("a")) setMenuOpen(false, false);
+    });
+    document.addEventListener("pointerdown", function (event) {
+      if (mobileMenu.matches && nav.classList.contains("is-menu-open") && !nav.contains(event.target)) {
+        setMenuOpen(false, false);
+      }
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && nav.classList.contains("is-menu-open")) setMenuOpen(false, true);
+    });
+    if (mobileMenu.addEventListener) {
+      mobileMenu.addEventListener("change", function () { setMenuOpen(false, false); });
+    } else if (mobileMenu.addListener) {
+      mobileMenu.addListener(function () { setMenuOpen(false, false); });
+    }
+
+    var navAnchors = Array.prototype.slice.call(links.querySelectorAll("a[href^='#']"));
+    if ("IntersectionObserver" in window) {
+      var sectionObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          navAnchors.forEach(function (anchor) {
+            var active = anchor.getAttribute("href") === "#" + entry.target.id;
+            anchor.classList.toggle("is-active", active);
+            if (active) anchor.setAttribute("aria-current", "location");
+            else anchor.removeAttribute("aria-current");
+          });
+        });
+      }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
+      navAnchors.forEach(function (anchor) {
+        var target = document.getElementById(anchor.getAttribute("href").slice(1));
+        if (target) sectionObserver.observe(target);
+      });
+    }
   }
 
   function mountTopForm(hero) {
