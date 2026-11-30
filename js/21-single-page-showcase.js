@@ -766,30 +766,23 @@
 
   function renderLocation(section) {
     section.replaceChildren();
-    var heading = el("header", "gorna-editorial-heading");
-    heading.append(
-      el("span", "gorna-editorial-kicker", T.locationKicker),
-      el("h2", "", T.locationTitle),
-      el("p", "", T.locationLead)
-    );
-    var card = el("div", "gorna-location-simple");
-    var image = el("img", "gorna-location-simple__image");
-    image.src = "/assets/library/property/geoportal-parcel-preview.webp";
-    image.alt = T.locationTitle;
+    section.classList.add("gorna-location-presentation-section");
+    section.setAttribute("aria-label", T.locationTitle);
+
+    var figure = el("figure", "gorna-location-presentation");
+    var image = el("img", "gorna-location-presentation__image");
+    image.src = "/assets/library/property/mapa-atrakcje-szlaki-kolej.webp";
+    image.alt = LANG === "pl"
+      ? "Mapa prezentacyjna Szklarskiej Poręby z atrakcjami, szlakami pieszymi i koleją linową."
+      : LANG === "de"
+        ? "Präsentationskarte von Szklarska Poręba mit Sehenswürdigkeiten, Wanderwegen und Seilbahn."
+        : "Presentation map of Szklarska Poręba showing attractions, hiking trails and the cable car.";
     image.loading = "lazy";
     image.decoding = "async";
-    var copy = el("div", "gorna-location-simple__copy");
-    copy.appendChild(el("p", "gorna-location-simple__note", T.mapNote));
-    var links = el("div", "gorna-location-simple__links");
-    [
-      [T.geoportal, "https://mapy.geoportal.gov.pl/imapnext/imap/?identifyParcel=020604_1.0002.236%2F13"],
-      [T.maps, "https://www.google.com/maps/search/?api=1&query=50.8460%2C15.5416"]
-    ].forEach(function (item) {
-      var a = el("a", "", item[0]); a.href = item[1]; a.target = "_blank"; a.rel = "noopener noreferrer"; links.appendChild(a);
-    });
-    copy.appendChild(links);
-    card.append(image, copy);
-    section.append(heading, card);
+    image.width = 1671;
+    image.height = 941;
+    figure.appendChild(image);
+    section.appendChild(figure);
   }
 
   function renderConcepts(section) {
