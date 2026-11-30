@@ -234,6 +234,7 @@
 
     var card = el("aside", "gorna-hero-contact");
     card.id = "gorna-top-contact-card";
+    card.classList.add("is-form-open");
     card.setAttribute("aria-label", T.topFormTitle);
 
     var tools = el("div", "gorna-top-form-tools");
