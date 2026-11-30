@@ -344,9 +344,16 @@
     next.type = "button";
     next.setAttribute("aria-label", T.next);
     var counter = el("span", "gorna-showcase-lightbox__counter");
+    function centerGlyph(button, glyph) {
+      button.replaceChildren(el("span", "gorna-lightbox-control-glyph", glyph));
+    }
+    centerGlyph(close, "×");
+    centerGlyph(prev, "‹");
+    centerGlyph(next, "›");
     dialog.append(image, close, prev, next, counter);
     document.body.appendChild(dialog);
     var index = 0, oldOverflow = "";
+    var swipeStart = null;
     function render() {
       if (!images.length) return;
       index = (index + images.length) % images.length;
@@ -354,6 +361,25 @@
       image.alt = images[index].alt;
       counter.textContent = (index + 1) + " / " + images.length;
     }
+
+    // Horizontal swipe navigation for touch screens. Keep vertical gestures
+    // available to the browser and ignore small movements/taps on controls.
+    dialog.addEventListener("pointerdown", function (event) {
+      if (!dialog.classList.contains("is-open") || event.pointerType !== "touch") return;
+      if (event.target && event.target.closest && event.target.closest("button")) return;
+      swipeStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
+    });
+    dialog.addEventListener("pointerup", function (event) {
+      if (!swipeStart || event.pointerId !== swipeStart.id) return;
+      var dx = event.clientX - swipeStart.x;
+      var dy = event.clientY - swipeStart.y;
+      swipeStart = null;
+      if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.25) return;
+      if (dx < 0) { index++; render(); }
+      else { index--; render(); }
+    });
+    dialog.addEventListener("pointercancel", function () { swipeStart = null; });
+    dialog.addEventListener("lostpointercapture", function () { swipeStart = null; });
     function open(i) {
       index = i;
       oldOverflow = document.body.style.overflow;
