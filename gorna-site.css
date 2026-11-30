@@ -2421,3 +2421,155 @@
   .gorna-contact-form--top .gorna-contact-form-grid{gap:7px!important}
 }
 @media(prefers-reduced-motion:reduce){.gorna-hero-contact,.gorna-contact-reopen{transition:none!important}}
+
+
+/* Contact widget v2 — explicit document-layer positioning and reliable visibility. */
+body > #gorna-top-contact-card{
+  display:block!important;
+  position:fixed!important;
+  top:104px!important;
+  right:clamp(20px,3vw,42px)!important;
+  bottom:auto!important;
+  left:auto!important;
+  width:min(354px,calc(100vw - 40px))!important;
+  max-width:calc(100vw - 40px)!important;
+  max-height:calc(100vh - 128px)!important;
+  margin:0!important;
+  overflow:auto!important;
+  z-index:2147482000!important;
+  border:1px solid rgba(238,233,223,.2)!important;
+  border-radius:5px!important;
+  background:rgba(17,19,17,.96)!important;
+  box-shadow:0 16px 48px rgba(0,0,0,.32)!important;
+  backdrop-filter:blur(20px) saturate(112%)!important;
+  -webkit-backdrop-filter:blur(20px) saturate(112%)!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+}
+body > #gorna-top-contact-card[hidden]{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+body > #gorna-top-contact-card .gorna-contact-form--top{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:15px 16px 14px!important;
+}
+body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-form-grid,
+body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-consent,
+body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-form-footer{
+  display:grid!important;
+}
+body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-form-footer{
+  display:flex!important;
+}
+body > #gorna-top-contact-card:not(.is-form-open) .gorna-contact-form-grid,
+body > #gorna-top-contact-card:not(.is-form-open) .gorna-contact-consent,
+body > #gorna-top-contact-card:not(.is-form-open) .gorna-contact-form-footer,
+body > #gorna-top-contact-card:not(.is-form-open) .gorna-contact-form-status{
+  display:none!important;
+}
+body > #gorna-top-contact-card .gorna-top-form-header{
+  display:flex!important;
+  align-items:flex-start!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+}
+body > #gorna-top-contact-card .gorna-top-form-tools{
+  display:flex!important;
+  flex:0 0 auto!important;
+  align-items:center!important;
+  gap:7px!important;
+}
+body > #gorna-top-contact-card .gorna-top-form-expand,
+body > #gorna-top-contact-card .gorna-top-form-close{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-height:32px!important;
+  border:1px solid rgba(231,225,214,.22)!important;
+  border-radius:3px!important;
+  background:rgba(255,255,255,.045)!important;
+  color:#f5f1e8!important;
+  cursor:pointer!important;
+  font-family:"Inter",sans-serif!important;
+}
+body > #gorna-top-contact-card .gorna-top-form-close{
+  width:32px!important;
+  min-width:32px!important;
+  padding:0!important;
+  font-size:19px!important;
+}
+body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-field input{
+  min-height:40px!important;
+  height:40px!important;
+  font-size:13px!important;
+}
+body > #gorna-contact-reopen,
+body > button.gorna-contact-reopen{
+  display:inline-flex!important;
+  position:fixed!important;
+  right:24px!important;
+  bottom:22px!important;
+  left:auto!important;
+  top:auto!important;
+  z-index:2147482001!important;
+  align-items:center!important;
+  justify-content:center!important;
+  min-width:118px!important;
+  min-height:46px!important;
+  margin:0!important;
+  padding:0 18px!important;
+  border:1px solid rgba(218,198,166,.62)!important;
+  border-radius:4px!important;
+  background:rgba(20,22,19,.97)!important;
+  color:#e7d8bd!important;
+  box-shadow:0 8px 26px rgba(0,0,0,.3)!important;
+  font:500 13px/1 "Inter",sans-serif!important;
+  cursor:pointer!important;
+  pointer-events:auto!important;
+  visibility:visible!important;
+  opacity:1!important;
+}
+body > button.gorna-contact-reopen[hidden]{
+  display:none!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+body > button.gorna-contact-reopen:hover{
+  color:#fff!important;
+  border-color:rgba(218,198,166,.92)!important;
+  background:#292a24!important;
+}
+@media(max-width:1024px){
+  body > #gorna-top-contact-card{
+    top:auto!important;
+    right:12px!important;
+    bottom:12px!important;
+    left:12px!important;
+    width:auto!important;
+    max-width:540px!important;
+    max-height:min(78vh,640px)!important;
+    border-radius:6px!important;
+  }
+  body > #gorna-top-contact-card .gorna-contact-form--top{
+    padding:14px 14px 15px!important;
+  }
+  body > #gorna-contact-reopen,
+  body > button.gorna-contact-reopen{
+    right:14px!important;
+    bottom:14px!important;
+    left:auto!important;
+    min-width:116px!important;
+    min-height:46px!important;
+    font-size:13px!important;
+  }
+}
+@media(max-width:390px){
+  body > #gorna-top-contact-card .gorna-contact-form--top{padding:12px!important}
+  body > #gorna-top-contact-card .gorna-contact-form-heading h3{font-size:15px!important}
+}
