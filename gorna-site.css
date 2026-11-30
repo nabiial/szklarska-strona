@@ -2739,3 +2739,166 @@ body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-form-stat
 body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-form-status[hidden]{
   display:none!important;
 }
+
+
+/* Typography refresh — stronger reading size across the property page. */
+body .framer-MKYZs p.framer-text{
+  font-size:max(14px,var(--framer-font-size,16px))!important;
+  line-height:1.65!important;
+}
+.gorna-editorial-kicker,
+.gorna-intro-kicker,
+.gorna-potential-section-kicker,
+.gorna-potential-vision__kicker,
+.gorna-earth-overview-heading>span{
+  font-size:11px!important;
+  letter-spacing:.14em!important;
+}
+.gorna-editorial-heading h2{
+  font-size:clamp(30px,4.2vw,49px)!important;
+  line-height:1.13!important;
+}
+.gorna-editorial-heading>p{
+  font-size:15px!important;
+  line-height:1.75!important;
+  color:rgba(234,229,218,.76)!important;
+}
+.gorna-gallery-count{
+  font-size:12px!important;
+  letter-spacing:.09em!important;
+}
+.gorna-photo-group__title{
+  font-size:clamp(23px,2.6vw,29px)!important;
+  line-height:1.24!important;
+  margin-bottom:10px!important;
+}
+.gorna-photo-group__description{
+  max-width:790px!important;
+  margin-bottom:19px!important;
+  color:rgba(234,229,218,.76)!important;
+  font-size:15px!important;
+  line-height:1.75!important;
+}
+.gorna-intro-highlights li{
+  font-size:14px!important;
+  line-height:1.75!important;
+}
+.gorna-intro-title{
+  font-size:clamp(32px,4.7vw,58px)!important;
+}
+.gorna-plan-card__heading h3,
+.gorna-spec-card h3{
+  font-size:19px!important;
+}
+.gorna-plan-card__heading p,
+.gorna-plan-card__detail,
+.gorna-location-simple__note,
+.gorna-spec-card li{
+  font-size:14px!important;
+  line-height:1.7!important;
+}
+.gorna-plans-download,
+.gorna-location-simple__links a{
+  font-size:13px!important;
+}
+.gorna-editorial-heading>p,
+.gorna-photo-group__description,
+.gorna-location-simple__note,
+.gorna-potential-section-lead,
+.gorna-potential-vision__description,
+.gorna-earth-overview-heading p{
+  text-wrap:pretty;
+}
+.gorna-potential-section-lead{
+  font-size:16px!important;
+  line-height:1.8!important;
+}
+.gorna-potential-vision__description{
+  font-size:15px!important;
+  line-height:1.8!important;
+}
+.gorna-potential-vision__note,
+.gorna-concepts-disclaimer{
+  font-size:12px!important;
+  line-height:1.65!important;
+}
+.gorna-potential-vision__count,
+.gorna-scroll-story__label>span,
+.gorna-scroll-story__tag{
+  font-size:11px!important;
+}
+.gorna-scroll-story__label h3{
+  font-size:19px!important;
+}
+.gorna-earth-overview-heading h2{
+  font-size:clamp(28px,3.4vw,43px)!important;
+}
+.gorna-earth-overview-heading p{
+  font-size:15px!important;
+  line-height:1.75!important;
+}
+.gorna-earth-overview-note{
+  font-size:12px!important;
+  line-height:1.7!important;
+}
+.gorna-location-card-heading h3,
+.gorna-location-attractions-heading h3{
+  font-size:19px!important;
+}
+.gorna-location-card-heading p,
+.gorna-location-attraction__description{
+  font-size:14px!important;
+  line-height:1.7!important;
+}
+.gorna-contact-form--top .gorna-contact-field span,
+.gorna-contact-form--top .gorna-contact-consent-label{
+  font-size:11px!important;
+  line-height:1.55!important;
+}
+.gorna-contact-form--top .gorna-contact-submit{
+  font-size:12px!important;
+}
+.gorna-nav-item a{
+  font-size:13px!important;
+}
+@media(max-width:1024px){
+  body .framer-MKYZs p.framer-text{
+    font-size:max(14px,var(--framer-font-size,16px))!important;
+    line-height:1.65!important;
+  }
+  .gorna-editorial-heading h2{
+    font-size:clamp(27px,7vw,37px)!important;
+  }
+  .gorna-photo-group__title{
+    font-size:clamp(21px,5.5vw,25px)!important;
+    line-height:1.25!important;
+  }
+  .gorna-photo-group__description{
+    font-size:14px!important;
+  }
+  .gorna-intro-highlights li,
+  .gorna-plan-card__detail,
+  .gorna-location-simple__note,
+  .gorna-spec-card li{
+    font-size:14px!important;
+  }
+  .gorna-potential-section-lead,
+  .gorna-potential-vision__description,
+  .gorna-earth-overview-heading p{
+    font-size:14px!important;
+  }
+}
+@media(max-width:700px){
+  /* On small screens, keep photo groups scannable: heading only, no paragraph. */
+  .gorna-photo-group__description{
+    display:none!important;
+  }
+  .gorna-photo-group__title{
+    margin:0 0 12px!important;
+    font-size:22px!important;
+    line-height:1.25!important;
+  }
+  .gorna-editorial-heading>p{
+    font-size:14px!important;
+  }
+}
