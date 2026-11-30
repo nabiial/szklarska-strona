@@ -12,7 +12,7 @@
       introItems:["5 sypialni i 3 kondygnacje","Basen, sauna i pokój gier","Salon z kominkiem, kuchnia i taras","Pompa ciepła, ogrzewanie podłogowe i garaż"],
       galleryKicker:"GALERIA · JEDNA STRONA", galleryTitle:"Zobacz całą nieruchomość", galleryLead:"Wszystkie fotografie w jednym miejscu. Przewijaj stronę, aby obejrzeć dom, wnętrza i detale.", property:"Dom i otoczenie",
       photos:"zdjęć", photo:"Zdjęcie", viewPhoto:"Otwórz zdjęcie", close:"Zamknij", previous:"Poprzednie zdjęcie", next:"Następne zdjęcie",
-      plansKicker:"DOKUMENTACJA", plansTitle:"Rzuty kondygnacji", plansLead:"Trzy poziomy domu przedstawione w jednym miejscu.", openPlan:"Otwórz rzut w nowej karcie", downloadPlans:"Pobierz komplet rzutów (PDF)",
+      plansKicker:"DOKUMENTACJA", plansTitle:"Rzuty kondygnacji", plansLead:"Trzy poziomy domu przedstawione w jednym miejscu.", openPlan:"Powiększ rzut", downloadPlans:"Pobierz komplet rzutów (PDF)",
       locationKicker:"POŁOŻENIE", locationTitle:"Szklarska Poręba · Górna 22A", locationLead:"Zobacz położenie nieruchomości i działkę w oficjalnym Geoportalu.", geoportal:"Otwórz działkę w Geoportalu", maps:"Otwórz w Google Maps", mapNote:"Grafika poglądowa działki — szczegółowy przebieg granic należy sprawdzić w Geoportalu.",
       specKicker:"INFORMACJE O NIERUCHOMOŚCI", specTitle:"Najważniejsze informacje",
       specGroups:[
@@ -31,7 +31,7 @@
       introItems:["5 bedrooms and 3 levels","Swimming pool, sauna and games room","Living room with fireplace, kitchen and terrace","Heat pump, underfloor heating and garage"],
       galleryKicker:"GALLERY · ONE PAGE", galleryTitle:"Explore the entire property", galleryLead:"All photographs in one place. Scroll to explore the house, interiors and details.", property:"House and surroundings",
       photos:"photos", photo:"Photo", viewPhoto:"Open photo", close:"Close", previous:"Previous photo", next:"Next photo",
-      plansKicker:"DOCUMENTATION", plansTitle:"Floor plans", plansLead:"All three levels of the house in one place.", openPlan:"Open plan in a new tab", downloadPlans:"Download all floor plans (PDF)",
+      plansKicker:"DOCUMENTATION", plansTitle:"Floor plans", plansLead:"All three levels of the house in one place.", openPlan:"View floor plan", downloadPlans:"Download all floor plans (PDF)",
       locationKicker:"LOCATION", locationTitle:"Szklarska Poręba · Górna 22A", locationLead:"View the property location and plot in the official land registry map.", geoportal:"Open plot in Geoportal", maps:"Open in Google Maps", mapNote:"Illustrative plot graphic — verify the exact boundaries in Geoportal.",
       specKicker:"PROPERTY INFORMATION", specTitle:"Key details",
       specGroups:[
@@ -50,7 +50,7 @@
       introItems:["5 Schlafzimmer und 3 Etagen","Pool, Sauna und Spielzimmer","Wohnzimmer mit Kamin, Küche und Terrasse","Wärmepumpe, Fußbodenheizung und Garage"],
       galleryKicker:"GALERIE · EINE SEITE", galleryTitle:"Entdecken Sie die gesamte Immobilie", galleryLead:"Alle Fotos an einem Ort. Scrollen Sie durch das Haus, die Innenräume und Details.", property:"Haus und Umgebung",
       photos:"Fotos", photo:"Foto", viewPhoto:"Foto öffnen", close:"Schließen", previous:"Vorheriges Foto", next:"Nächstes Foto",
-      plansKicker:"DOKUMENTATION", plansTitle:"Grundrisse", plansLead:"Alle drei Etagen des Hauses an einem Ort.", openPlan:"Grundriss in neuem Tab öffnen", downloadPlans:"Alle Grundrisse herunterladen (PDF)",
+      plansKicker:"DOKUMENTATION", plansTitle:"Grundrisse", plansLead:"Alle drei Etagen des Hauses an einem Ort.", openPlan:"Grundriss ansehen", downloadPlans:"Alle Grundrisse herunterladen (PDF)",
       locationKicker:"LAGE", locationTitle:"Szklarska Poręba · Górna 22A", locationLead:"Sehen Sie die Lage der Immobilie und das Grundstück im offiziellen Geoportal.", geoportal:"Grundstück im Geoportal öffnen", maps:"In Google Maps öffnen", mapNote:"Schematische Grundstücksgrafik — genaue Grenzen bitte im Geoportal prüfen.",
       specKicker:"IMMOBILIENINFORMATIONEN", specTitle:"Die wichtigsten Angaben",
       specGroups:[
@@ -499,6 +499,144 @@
     openLightbox = createLightbox(allPhotos);
   }
 
+  function createPlanViewer() {
+    var dialog = el("div", "gorna-plan-viewer");
+    dialog.setAttribute("role", "dialog");
+    dialog.setAttribute("aria-modal", "true");
+    dialog.setAttribute("aria-hidden", "true");
+    dialog.setAttribute("aria-label", T.plansTitle);
+
+    var toolbar = el("div", "gorna-plan-viewer__toolbar");
+    var zoomOut = el("button", "gorna-plan-viewer__control", "−");
+    var zoomLabel = el("span", "gorna-plan-viewer__zoom-label", "100%");
+    var zoomIn = el("button", "gorna-plan-viewer__control", "+");
+    var reset = el("button", "gorna-plan-viewer__reset", LANG === "pl" ? "Dopasuj" : (LANG === "de" ? "Einpassen" : "Fit"));
+    var close = el("button", "gorna-plan-viewer__close", "×");
+    [zoomOut, zoomIn, reset, close].forEach(function (button) { button.type = "button"; });
+    zoomOut.setAttribute("aria-label", LANG === "pl" ? "Pomniejsz rzut" : (LANG === "de" ? "Verkleinern" : "Zoom out"));
+    zoomIn.setAttribute("aria-label", LANG === "pl" ? "Powiększ rzut" : (LANG === "de" ? "Vergrößern" : "Zoom in"));
+    reset.setAttribute("aria-label", LANG === "pl" ? "Dopasuj rzut do ekranu" : (LANG === "de" ? "An Bildschirm anpassen" : "Fit plan to screen"));
+    close.setAttribute("aria-label", T.close);
+    toolbar.append(zoomOut, zoomLabel, zoomIn, reset, close);
+
+    var stage = el("div", "gorna-plan-viewer__stage");
+    stage.tabIndex = 0;
+    stage.setAttribute("aria-label", LANG === "pl" ? "Podgląd rzutu. Użyj kółka myszy, przycisków lub gestu szczypania, aby zmienić powiększenie." : (LANG === "de" ? "Grundrissvorschau. Verwenden Sie Mausrad, Tasten oder Pinch-Geste zum Zoomen." : "Floor plan preview. Use the mouse wheel, controls or pinch gesture to zoom."));
+    var image = el("img", "gorna-plan-viewer__image");
+    image.alt = "";
+    image.draggable = false;
+    stage.appendChild(image);
+    dialog.append(toolbar, stage);
+    document.body.appendChild(dialog);
+
+    var scale = 1;
+    var panX = 0;
+    var panY = 0;
+    var pointers = new Map();
+    var pinchStartDistance = 0;
+    var pinchStartScale = 1;
+    var dragPointer = null;
+    var dragStart = null;
+    var oldOverflow = "";
+
+    function updateTransform() {
+      image.style.transform = "translate3d(" + panX + "px," + panY + "px,0) scale(" + scale + ")";
+      zoomLabel.textContent = Math.round(scale * 100) + "%";
+      zoomOut.disabled = scale <= 1;
+      zoomIn.disabled = scale >= 5;
+    }
+    function setScale(value) {
+      scale = Math.max(1, Math.min(5, value));
+      if (scale === 1) { panX = 0; panY = 0; }
+      updateTransform();
+    }
+    function fit() {
+      scale = 1; panX = 0; panY = 0;
+      updateTransform();
+    }
+    function open(src, alt) {
+      image.src = src;
+      image.alt = alt || T.plansTitle;
+      oldOverflow = document.body.style.overflow;
+      fit();
+      dialog.classList.add("is-open");
+      dialog.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      stage.focus();
+    }
+    function shut() {
+      dialog.classList.remove("is-open");
+      dialog.setAttribute("aria-hidden", "true");
+      image.removeAttribute("src");
+      document.body.style.overflow = oldOverflow;
+      pointers.clear();
+      dragPointer = null;
+    }
+    function distance(a, b) {
+      var dx = a.x - b.x, dy = a.y - b.y;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    zoomOut.addEventListener("click", function () { setScale(scale - 0.25); });
+    zoomIn.addEventListener("click", function () { setScale(scale + 0.25); });
+    reset.addEventListener("click", fit);
+    close.addEventListener("click", shut);
+    dialog.addEventListener("click", function (event) {
+      if (event.target === dialog) shut();
+    });
+    stage.addEventListener("wheel", function (event) {
+      event.preventDefault();
+      setScale(scale + (event.deltaY < 0 ? 0.18 : -0.18));
+    }, { passive: false });
+
+    stage.addEventListener("pointerdown", function (event) {
+      if (!dialog.classList.contains("is-open")) return;
+      if (event.pointerType === "mouse" && event.button !== 0) return;
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      try { stage.setPointerCapture(event.pointerId); } catch (_) {}
+      if (pointers.size === 2) {
+        var pts = Array.from(pointers.values());
+        pinchStartDistance = distance(pts[0], pts[1]);
+        pinchStartScale = scale;
+        dragPointer = null;
+      } else if (pointers.size === 1 && scale > 1) {
+        dragPointer = event.pointerId;
+        dragStart = { x: event.clientX, y: event.clientY, panX: panX, panY: panY };
+      }
+    });
+    stage.addEventListener("pointermove", function (event) {
+      if (!pointers.has(event.pointerId)) return;
+      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+      if (pointers.size === 2 && pinchStartDistance > 0) {
+        var pts = Array.from(pointers.values());
+        setScale(pinchStartScale * distance(pts[0], pts[1]) / pinchStartDistance);
+      } else if (dragPointer === event.pointerId && dragStart) {
+        panX = dragStart.panX + event.clientX - dragStart.x;
+        panY = dragStart.panY + event.clientY - dragStart.y;
+        updateTransform();
+      }
+    });
+    function endPointer(event) {
+      pointers.delete(event.pointerId);
+      if (pointers.size < 2) pinchStartDistance = 0;
+      if (dragPointer === event.pointerId) {
+        dragPointer = null;
+        dragStart = null;
+      }
+    }
+    stage.addEventListener("pointerup", endPointer);
+    stage.addEventListener("pointercancel", endPointer);
+    document.addEventListener("keydown", function (event) {
+      if (!dialog.classList.contains("is-open")) return;
+      if (event.key === "Escape") shut();
+      else if (event.key === "+" || event.key === "=") setScale(scale + 0.25);
+      else if (event.key === "-") setScale(scale - 0.25);
+      else if (event.key === "0") fit();
+    });
+
+    return open;
+  }
+
   function renderPlans(section) {
     var embeddedPlans = readEmbeddedJson("gorna-floor-plans-data");
     var dictPromise = Array.isArray(embeddedPlans)
@@ -516,6 +654,7 @@
         el("p", "", T.plansLead)
       );
       var grid = el("div", "gorna-plans-grid");
+      var openPlanViewer = createPlanViewer();
       plans.filter(function (plan) { return plan.visible !== false; }).sort(function (a,b) { return a.sort_order - b.sort_order; }).forEach(function (plan) {
         var title = plan["title" + (LANG === "pl" ? "" : "_" + LANG)] || plan.title;
         var subtitle = plan["subtitle" + (LANG === "pl" ? "" : "_" + LANG)] || plan.subtitle || "";
@@ -524,17 +663,18 @@
         var card = el("article", "gorna-plan-card");
         var top = el("div", "gorna-plan-card__heading");
         top.append(el("span", "gorna-plan-card__number", String(plan.sort_order).padStart(2, "0")), el("h3", "", title), el("p", "", subtitle));
-        var link = el("a", "gorna-plan-card__image-link");
-        link.href = imageSrc;
-        link.target = "_blank";
-        link.rel = "noopener";
-        link.setAttribute("aria-label", T.openPlan);
+        var link = el("button", "gorna-plan-card__image-link");
+        link.type = "button";
+        link.setAttribute("aria-label", T.openPlan + ": " + title);
         var image = el("img", "gorna-plan-card__image");
         image.src = imageSrc;
         image.alt = title + " — " + subtitle;
         image.loading = "lazy";
         image.decoding = "async";
         link.appendChild(image);
+        link.addEventListener("click", function () {
+          openPlanViewer(imageSrc, title + " — " + subtitle);
+        });
         card.append(top, link, el("p", "gorna-plan-card__detail", detail));
         grid.appendChild(card);
       });
