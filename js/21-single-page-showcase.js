@@ -173,10 +173,26 @@
           });
         });
       }, { rootMargin: "-18% 0px -68% 0px", threshold: 0 });
-      navAnchors.forEach(function (anchor) {
-        var target = document.getElementById(anchor.getAttribute("href").slice(1));
-        if (target) sectionObserver.observe(target);
-      });
+      function observeNavigationTargets() {
+        navAnchors.forEach(function (anchor) {
+          var target = document.getElementById(anchor.getAttribute("href").slice(1));
+          if (target && target.dataset.gornaNavObserved !== "true") {
+            target.dataset.gornaNavObserved = "true";
+            sectionObserver.observe(target);
+          }
+        });
+        var allTargetsReady = navAnchors.every(function (anchor) {
+          return !!document.getElementById(anchor.getAttribute("href").slice(1));
+        });
+        if (allTargetsReady && navMutationObserver) navMutationObserver.disconnect();
+      }
+      var navMutationObserver = null;
+      observeNavigationTargets();
+      if (window.MutationObserver) {
+        navMutationObserver = new MutationObserver(observeNavigationTargets);
+        navMutationObserver.observe(document.body, { childList: true, subtree: true });
+        observeNavigationTargets();
+      }
     }
   }
 
