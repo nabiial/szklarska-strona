@@ -2573,3 +2573,65 @@ body > button.gorna-contact-reopen:hover{
   body > #gorna-top-contact-card .gorna-contact-form--top{padding:12px!important}
   body > #gorna-top-contact-card .gorna-contact-form-heading h3{font-size:15px!important}
 }
+
+
+/* Contact widget v3 — desktop card fixed at bottom-right, no collapse control. */
+body > #gorna-top-contact-card{
+  top:auto!important;
+  right:24px!important;
+  bottom:22px!important;
+  left:auto!important;
+  width:min(354px,calc(100vw - 40px))!important;
+  max-height:min(78vh,650px)!important;
+  overflow:auto!important;
+}
+body > #gorna-top-contact-card .gorna-top-form-tools{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:0!important;
+}
+body > #gorna-top-contact-card .gorna-top-form-expand{
+  display:none!important;
+}
+body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-form-grid,
+body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-consent{
+  display:grid!important;
+}
+body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-form-footer{
+  display:flex!important;
+}
+body > #gorna-top-contact-card:not(.is-form-open) .gorna-contact-form-grid,
+body > #gorna-top-contact-card:not(.is-form-open) .gorna-contact-consent,
+body > #gorna-top-contact-card:not(.is-form-open) .gorna-contact-form-footer,
+body > #gorna-top-contact-card:not(.is-form-open) .gorna-contact-form-status{
+  display:block!important;
+}
+@media(min-width:1025px){
+  body > #gorna-top-contact-card{
+    position:fixed!important;
+    top:auto!important;
+    right:24px!important;
+    bottom:22px!important;
+    left:auto!important;
+  }
+  body > button.gorna-contact-reopen{
+    right:24px!important;
+    bottom:22px!important;
+  }
+}
+@media(max-width:1024px){
+  body > #gorna-top-contact-card{
+    top:auto!important;
+    right:12px!important;
+    bottom:12px!important;
+    left:12px!important;
+    width:auto!important;
+    max-width:540px!important;
+    max-height:min(78vh,640px)!important;
+  }
+  body > button.gorna-contact-reopen{
+    right:14px!important;
+    bottom:14px!important;
+  }
+}
