@@ -777,8 +777,9 @@
       : LANG === "de"
         ? "Präsentationskarte von Szklarska Poręba mit Sehenswürdigkeiten, Wanderwegen und Seilbahn."
         : "Presentation map of Szklarska Poręba showing attractions, hiking trails and the cable car.";
-    image.loading = "lazy";
+    image.loading = "eager";
     image.decoding = "async";
+    image.setAttribute("fetchpriority", "high");
     image.width = 1671;
     image.height = 941;
     figure.appendChild(image);
