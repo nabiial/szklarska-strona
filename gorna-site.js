@@ -244,7 +244,7 @@
       const image = document.createElement("img");
       image.loading = index === 0 ? "eager" : "lazy";
       image.decoding = "async";
-      image.fetchPriority = index === 0 ? "high" : "low";
+      if (index === 0) image.fetchPriority = "high";
       image.alt = item.alt?.[lang] || (ui.photo + " " + (index + 1));
       image.tabIndex = 0;
       image.setAttribute("role", "button");
