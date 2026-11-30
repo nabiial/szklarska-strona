@@ -2635,3 +2635,101 @@ body > #gorna-top-contact-card:not(.is-form-open) .gorna-contact-form-status{
     bottom:14px!important;
   }
 }
+
+
+/* Top contact form: phone and free-text notes are included in the compact panel. */
+body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-form-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px 10px!important;
+  align-items:start!important;
+}
+body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-field{
+  display:block!important;
+  min-width:0!important;
+}
+body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-field-wide{
+  grid-column:1 / -1!important;
+}
+body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-field input{
+  width:100%!important;
+}
+body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-field textarea{
+  display:block!important;
+  width:100%!important;
+  min-height:82px!important;
+  height:auto!important;
+  max-height:150px!important;
+  padding:8px 10px!important;
+  border:1px solid rgba(230,224,211,.26)!important;
+  border-radius:2px!important;
+  background:rgba(0,0,0,.26)!important;
+  color:#fff!important;
+  font:400 12px/1.5 "Inter",sans-serif!important;
+  resize:vertical!important;
+}
+body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-field textarea:focus{
+  border-color:rgba(230,224,211,.72)!important;
+  outline:none!important;
+  box-shadow:0 0 0 2px rgba(230,224,211,.08)!important;
+}
+body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-field textarea::placeholder{
+  color:rgba(243,239,232,.45)!important;
+}
+body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-consent{
+  display:block!important;
+  margin-top:10px!important;
+  padding-top:9px!important;
+}
+body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-consent-label{
+  display:flex!important;
+  align-items:flex-start!important;
+}
+body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-form-status{
+  display:block!important;
+  margin:8px 0 0!important;
+  font-size:11px!important;
+  line-height:1.45!important;
+}
+@media(min-width:1025px){
+  body > #gorna-top-contact-card{
+    width:min(390px,calc(100vw - 40px))!important;
+    max-height:min(84vh,760px)!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+  }
+}
+@media(max-width:1024px){
+  body > #gorna-top-contact-card{
+    max-height:min(82vh,720px)!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+  }
+  body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-form-grid{
+    grid-template-columns:1fr!important;
+    gap:10px!important;
+  }
+  body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-field-wide{
+    grid-column:auto!important;
+  }
+  body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-field textarea{
+    min-height:92px!important;
+    max-height:180px!important;
+    font-size:13px!important;
+  }
+  body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-field input{
+    min-height:42px!important;
+    height:42px!important;
+    font-size:13px!important;
+  }
+  body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-consent{
+    margin-top:11px!important;
+    padding-top:10px!important;
+  }
+  body > #gorna-top-contact-card .gorna-contact-form--top .gorna-contact-consent-label{
+    font-size:10px!important;
+    line-height:1.5!important;
+  }
+}
