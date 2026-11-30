@@ -216,11 +216,11 @@
       if (honeypotLabel) honeypotLabel.htmlFor = "contact-website-top";
     }
 
-    ["textarea[name='message']", "input[name='phone']"].forEach(function (selector) {
-      var field = form.querySelector(selector);
-      var wrapper = field && field.closest(".gorna-contact-field");
-      if (wrapper) wrapper.remove();
-    });
+    var phoneInput = form.querySelector('input[name="phone"]');
+    var phoneField = phoneInput && phoneInput.closest(".gorna-contact-field");
+    if (phoneField) phoneField.classList.add("gorna-contact-field-wide");
+    var messageInput = form.querySelector('textarea[name="message"]');
+    if (messageInput) messageInput.rows = 3;
 
     var headingBlock = form.querySelector(".gorna-contact-form-heading");
     var heading = form.querySelector(".gorna-contact-form-heading h3");
