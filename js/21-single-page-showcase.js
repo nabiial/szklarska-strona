@@ -199,10 +199,12 @@
 
   function mountTopForm(hero) {
     var original = document.querySelector("#contact [data-contact-form]");
-    if (!hero || !original || hero.querySelector(".gorna-hero-contact")) return;
+    if (!hero || !original || document.getElementById("gorna-top-contact-card")) return;
+
     var form = original.cloneNode(true);
     form.classList.add("gorna-contact-form--top");
     form.removeAttribute("id");
+
     var honeypot = form.querySelector(".gorna-contact-honeypot");
     if (honeypot) {
       var honeypotInput = honeypot.querySelector("input");
@@ -213,16 +215,13 @@
       }
       if (honeypotLabel) honeypotLabel.htmlFor = "contact-website-top";
     }
-    var message = form.querySelector('textarea[name="message"]');
-    if (message) {
-      var field = message.closest(".gorna-contact-field");
-      if (field) field.remove();
-    }
-    var phone = form.querySelector('input[name="phone"]');
-    if (phone) {
-      var phoneField = phone.closest(".gorna-contact-field");
-      if (phoneField) phoneField.remove();
-    }
+
+    ["textarea[name='message']", "input[name='phone']"].forEach(function (selector) {
+      var field = form.querySelector(selector);
+      var wrapper = field && field.closest(".gorna-contact-field");
+      if (wrapper) wrapper.remove();
+    });
+
     var headingBlock = form.querySelector(".gorna-contact-form-heading");
     var heading = form.querySelector(".gorna-contact-form-heading h3");
     if (heading) heading.textContent = T.topFormTitle;
@@ -234,117 +233,99 @@
     if (consentTitle) consentTitle.remove();
 
     var card = el("aside", "gorna-hero-contact");
+    card.id = "gorna-top-contact-card";
     card.setAttribute("aria-label", T.topFormTitle);
+
     var tools = el("div", "gorna-top-form-tools");
-    var expand = el("button", "gorna-top-form-expand", T.topFormExpand);
-    expand.type = "button";
-    expand.setAttribute("aria-expanded", "false");
+    var collapse = el("button", "gorna-top-form-expand", T.topFormCollapse);
+    collapse.type = "button";
+    collapse.setAttribute("aria-expanded", "true");
+    collapse.setAttribute("aria-controls", "gorna-top-contact-form");
     var close = el("button", "gorna-top-form-close", "×");
     close.type = "button";
     close.setAttribute("aria-label", T.topFormClose);
     close.setAttribute("title", T.topFormClose);
-    tools.append(expand, close);
+    tools.append(collapse, close);
+
     if (headingBlock) {
       var header = el("div", "gorna-top-form-header");
-      header.appendChild(headingBlock);
-      header.appendChild(tools);
+      header.append(headingBlock, tools);
       form.insertBefore(header, form.firstChild);
     } else {
       form.insertBefore(tools, form.firstChild);
     }
+    form.id = "gorna-top-contact-form";
+    card.appendChild(form);
 
     var reopen = el("button", "gorna-contact-reopen", T.topFormReopen);
     reopen.type = "button";
     reopen.setAttribute("aria-label", T.topFormReopen);
-    reopen.hidden = true;
-    document.body.appendChild(reopen);
-    hero.appendChild(card);
+    reopen.setAttribute("aria-controls", card.id);
+    reopen.setAttribute("aria-expanded", "false");
+
+    // Mount both controls at document level so the hero's clipping/stacking
+    // context cannot hide the contact window or intercept mobile taps.
+    document.body.append(card, reopen);
 
     var mobileForm = window.matchMedia("(max-width: 1024px)");
-    var dismissed = false;
-    var formExpanded = false;
-    var sticky = false;
-    var scrollFrame = false;
+    var panelOpen = !mobileForm.matches;
+    var collapsed = false;
 
-    function setExpanded(open) {
-      formExpanded = !!open;
-      card.classList.toggle("is-form-open", formExpanded);
-      expand.setAttribute("aria-expanded", formExpanded ? "true" : "false");
-      expand.textContent = formExpanded ? T.topFormCollapse : T.topFormExpand;
-      if (formExpanded && mobileForm.matches) {
-        var firstField = form.querySelector('input:not([type="hidden"])');
-        if (firstField && card.classList.contains("is-sticky")) {
-          // Keep focus on the compact panel rather than forcing the keyboard open.
-          expand.focus();
-        }
-      }
+    function renderState() {
+      var showPanel = panelOpen;
+      card.hidden = !showPanel;
+      card.style.display = showPanel ? "block" : "none";
+      reopen.hidden = showPanel;
+      reopen.style.display = showPanel ? "none" : "inline-flex";
+      reopen.setAttribute("aria-expanded", showPanel ? "true" : "false");
+      card.classList.toggle("is-form-open", !collapsed);
+      form.classList.toggle("is-form-collapsed", collapsed);
+      collapse.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      collapse.textContent = collapsed ? T.topFormExpand : T.topFormCollapse;
     }
 
-    function syncVisibility() {
-      var mobileCollapsed = mobileForm.matches && !formExpanded;
-      card.hidden = dismissed || mobileCollapsed;
-      reopen.hidden = !(dismissed || mobileCollapsed);
-      if (dismissed) card.classList.remove("is-sticky");
+    function openPanel() {
+      panelOpen = true;
+      collapsed = false;
+      renderState();
     }
 
-    function updateStickyState() {
-      scrollFrame = false;
-      var shouldStick = hero.getBoundingClientRect().bottom < 104;
-      if (shouldStick !== sticky) {
-        sticky = shouldStick;
-        card.classList.toggle("is-sticky", sticky);
-      }
-      syncVisibility();
+    function closePanel() {
+      panelOpen = false;
+      renderState();
     }
 
-    function onScroll() {
-      if (!scrollFrame) {
-        scrollFrame = true;
-        window.requestAnimationFrame(updateStickyState);
-      }
-    }
-
-    expand.addEventListener("click", function () {
-      setExpanded(!formExpanded);
-      syncVisibility();
+    collapse.addEventListener("click", function () {
+      collapsed = !collapsed;
+      renderState();
+      if (collapsed) collapse.focus();
     });
     close.addEventListener("click", function () {
-      dismissed = true;
-      syncVisibility();
+      closePanel();
       reopen.focus();
     });
-    reopen.addEventListener("click", function () {
-      dismissed = false;
-      sticky = hero.getBoundingClientRect().bottom < 104;
-      card.classList.toggle("is-sticky", sticky);
-      if (mobileForm.matches) setExpanded(true);
-      syncVisibility();
-      if (mobileForm.matches) expand.focus();
+    reopen.addEventListener("click", function (event) {
+      event.preventDefault();
+      event.stopPropagation();
+      openPanel();
+      close.focus();
     });
     document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && !card.hidden) {
-        dismissed = true;
-        syncVisibility();
+      if (event.key === "Escape" && panelOpen) {
+        closePanel();
         reopen.focus();
       }
     });
-    if (mobileForm.addEventListener) {
-      mobileForm.addEventListener("change", function () {
-        setExpanded(!mobileForm.matches);
-        syncVisibility();
-        onScroll();
-      });
-    } else if (mobileForm.addListener) {
-      mobileForm.addListener(function () {
-        setExpanded(!mobileForm.matches);
-        syncVisibility();
-        onScroll();
-      });
+
+    function onViewportChange() {
+      panelOpen = !mobileForm.matches;
+      collapsed = false;
+      renderState();
     }
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    setExpanded(!mobileForm.matches);
-    updateStickyState();
+    if (mobileForm.addEventListener) mobileForm.addEventListener("change", onViewportChange);
+    else if (mobileForm.addListener) mobileForm.addListener(onViewportChange);
+
+    renderState();
   }
 
   function shortenIntroduction(section) {
