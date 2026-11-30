@@ -286,7 +286,7 @@
         image.alt = item.alt;
         image.loading = allPhotos.length <= 3 ? "eager" : "lazy";
         image.decoding = "async";
-        image.fetchPriority = allPhotos.length <= 3 ? "high" : "low";
+        if (allPhotos.length <= 3) image.fetchPriority = "high";
         image.addEventListener("error", function () {
           button.remove();
           var index = allPhotos.indexOf(item);
@@ -428,9 +428,9 @@
       label.append(el("span", "", String(index + 1).padStart(2, "0")), el("h3", "", story.title));
       var stage = el("div", "gorna-scroll-story__stage");
       var real = el("img", "gorna-scroll-story__photo gorna-scroll-story__photo--real");
-      real.src = story.real; real.alt = story.alt + " — " + T.existing; real.loading = "lazy"; real.decoding = "async"; real.fetchPriority = "low";
+      real.src = story.real; real.alt = story.alt + " — " + T.existing; real.loading = "lazy"; real.decoding = "async";
       var vision = el("img", "gorna-scroll-story__photo gorna-scroll-story__photo--vision");
-      vision.src = story.vision; vision.alt = story.title + " — " + T.concept; vision.loading = "lazy"; vision.decoding = "async"; vision.fetchPriority = "low";
+      vision.src = story.vision; vision.alt = story.title + " — " + T.concept; vision.loading = "lazy"; vision.decoding = "async";
       var tags = el("div", "gorna-scroll-story__tags");
       tags.append(el("span", "gorna-scroll-story__tag gorna-scroll-story__tag--real", T.existing), el("span", "gorna-scroll-story__tag gorna-scroll-story__tag--vision", T.concept));
       stage.append(real, vision, tags);
@@ -442,26 +442,16 @@
       "The visualizations are illustrative only and are not approved designs.";
     section.appendChild(el("p", "gorna-concepts-disclaimer", note));
     var storiesNodes = Array.from(section.querySelectorAll(".gorna-scroll-story"));
-    var storyMetrics = [];
     var raf = false;
-    function measureStories() {
-      var pageY = window.scrollY || window.pageYOffset || 0;
-      storyMetrics = storiesNodes.map(function (block) {
-        var rect = block.getBoundingClientRect();
-        return { top: rect.top + pageY, height: rect.height };
-      });
-      update();
-    }
     function update() {
       raf = false;
       var vh = window.innerHeight || 800;
-      var pageY = window.scrollY || window.pageYOffset || 0;
-      var start = vh * 0.82, end = vh * 0.18;
-      storyMetrics.forEach(function (metric, index) {
-        var top = metric.top - pageY;
-        var progress = Math.max(0, Math.min(1, (start - top) / (metric.height - (start - end))));
+      storiesNodes.forEach(function (block) {
+        var rect = block.getBoundingClientRect();
+        var start = vh * 0.82;
+        var end = vh * 0.18;
+        var progress = Math.max(0, Math.min(1, (start - rect.top) / (rect.height - (start - end))));
         var blend = Math.max(0, Math.min(1, (progress - 0.1) / 0.72));
-        var block = storiesNodes[index];
         block.style.setProperty("--concept-progress", blend.toFixed(3));
         block.classList.toggle("is-concept-visible", blend > 0.52);
       });
@@ -470,8 +460,8 @@
       if (!raf) { raf = true; window.requestAnimationFrame(update); }
     }
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", measureStories);
-    measureStories();
+    window.addEventListener("resize", onScroll);
+    update();
   }
 
   function hideLegacyContent() {
