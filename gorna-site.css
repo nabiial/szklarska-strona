@@ -2972,3 +2972,84 @@ body .framer-MKYZs p.framer-text{
     width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;
   }
 }
+
+
+/* Residence intro: put the feature list underneath the main heading. */
+#residence .gorna-residence-copy{
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  grid-auto-flow:row!important;
+  align-items:start!important;
+  gap:0!important;
+  max-width:1120px!important;
+}
+#residence .gorna-intro-kicker{
+  grid-column:1!important;
+  grid-row:auto!important;
+  margin-bottom:9px!important;
+}
+#residence .gorna-intro-title{
+  grid-column:1!important;
+  grid-row:auto!important;
+  width:100%!important;
+  max-width:1000px!important;
+  margin:0!important;
+}
+#residence .gorna-intro-highlights{
+  grid-column:1!important;
+  grid-row:auto!important;
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:12px clamp(20px,3vw,38px)!important;
+  width:100%!important;
+  max-width:900px!important;
+  margin:clamp(18px,2.4vw,28px) 0 0!important;
+}
+#residence .gorna-intro-highlights li{
+  min-width:0!important;
+}
+@media(max-width:700px){
+  #residence .gorna-intro-highlights{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:9px!important;
+    margin-top:17px!important;
+  }
+}
+
+/* Prevent the unenhanced Framer navigation from flashing vertically on first paint.
+   The short inline head script adds .gorna-js; the showcase script reveals the nav
+   only after its final one-row / mobile-menu structure has been mounted. */
+html.gorna-js .framer-MKYZs > nav.framer-10x8oio:not([data-single-page-ready="true"]){
+  box-sizing:border-box!important;
+  display:block!important;
+  width:100%!important;
+  height:76px!important;
+  min-height:76px!important;
+  max-height:76px!important;
+  overflow:hidden!important;
+  visibility:hidden!important;
+  opacity:0!important;
+  pointer-events:none!important;
+}
+html.gorna-js .framer-MKYZs > nav.framer-10x8oio[data-single-page-ready="true"]{
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  transition:opacity .16s ease!important;
+}
+@media(max-width:1024px){
+  html.gorna-js .framer-MKYZs > nav.framer-10x8oio:not([data-single-page-ready="true"]){
+    height:60px!important;
+    min-height:60px!important;
+    max-height:60px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  html.gorna-js .framer-MKYZs > nav.framer-10x8oio[data-single-page-ready="true"]{
+    transition:none!important;
+  }
+}
