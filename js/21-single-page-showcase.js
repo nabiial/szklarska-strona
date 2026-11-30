@@ -304,7 +304,6 @@
 
     function onViewportChange() {
       panelOpen = !mobileForm.matches;
-      collapsed = false;
       renderState();
     }
     if (mobileForm.addEventListener) mobileForm.addEventListener("change", onViewportChange);
