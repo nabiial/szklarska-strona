@@ -217,8 +217,6 @@
     }
 
     var phoneInput = form.querySelector('input[name="phone"]');
-    var phoneField = phoneInput && phoneInput.closest(".gorna-contact-field");
-    if (phoneField) phoneField.classList.add("gorna-contact-field-wide");
     var messageInput = form.querySelector('textarea[name="message"]');
     if (messageInput) messageInput.rows = 3;
 
