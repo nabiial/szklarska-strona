@@ -530,6 +530,8 @@
     document.body.appendChild(dialog);
 
     var scale = 1;
+    var baseWidth = 0;
+    var baseHeight = 0;
     var panX = 0;
     var panY = 0;
     var pointers = new Map();
@@ -538,40 +540,92 @@
     var dragPointer = null;
     var dragStart = null;
     var oldOverflow = "";
+    var sizingFrame = 0;
 
     function updateTransform() {
-      image.style.transform = "translate3d(" + panX + "px," + panY + "px,0) scale(" + scale + ")";
+      // Resize the SVG itself instead of transform:scale(). This asks the
+      // browser to rasterize the vector at the target size, keeping labels
+      // and fine plan lines sharp while zooming.
+      var width = baseWidth * scale;
+      var height = baseHeight * scale;
+      image.style.width = width + "px";
+      image.style.height = height + "px";
+      image.style.maxWidth = "none";
+      image.style.maxHeight = "none";
+      image.style.transform = "translate3d(" + panX + "px," + panY + "px,0)";
       zoomLabel.textContent = Math.round(scale * 100) + "%";
       zoomOut.disabled = scale <= 1;
       zoomIn.disabled = scale >= 5;
     }
+
     function setScale(value) {
       scale = Math.max(1, Math.min(5, value));
       if (scale === 1) { panX = 0; panY = 0; }
       updateTransform();
     }
-    function fit() {
-      scale = 1; panX = 0; panY = 0;
-      updateTransform();
+
+    function measureBaseSize() {
+      if (!image.naturalWidth || !image.naturalHeight || !stage.clientWidth || !stage.clientHeight) return;
+      var ratio = image.naturalWidth / image.naturalHeight;
+      if (!Number.isFinite(ratio) || ratio <= 0) ratio = 595.2755737 / 841.8898315;
+      var maxWidth = stage.clientWidth * 0.94;
+      var maxHeight = stage.clientHeight * 0.94;
+      baseWidth = Math.min(maxWidth, maxHeight * ratio);
+      baseHeight = baseWidth / ratio;
+      image.style.width = baseWidth + "px";
+      image.style.height = baseHeight + "px";
+      image.style.maxWidth = "none";
+      image.style.maxHeight = "none";
+      panX = 0;
+      panY = 0;
     }
+
+    function fit() {
+      scale = 1;
+      panX = 0;
+      panY = 0;
+      if (baseWidth && baseHeight) updateTransform();
+    }
+
     function open(src, alt) {
+      image.onload = function () {
+        measureBaseSize();
+        var initialScale = window.matchMedia("(max-width: 700px)").matches ? 1.65 : 2.2;
+        setScale(initialScale);
+      };
+      image.onerror = function () {
+        zoomLabel.textContent = LANG === "pl" ? "Nie udało się wczytać" : (LANG === "de" ? "Laden fehlgeschlagen" : "Failed to load");
+      };
       image.src = src;
       image.alt = alt || T.plansTitle;
       oldOverflow = document.body.style.overflow;
-      fit();
       dialog.classList.add("is-open");
       dialog.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
+      if (image.complete && image.naturalWidth) {
+        if (sizingFrame) cancelAnimationFrame(sizingFrame);
+        sizingFrame = requestAnimationFrame(function () {
+          measureBaseSize();
+          var initialScale = window.matchMedia("(max-width: 700px)").matches ? 1.65 : 2.2;
+          setScale(initialScale);
+        });
+      }
       stage.focus();
     }
+
     function shut() {
       dialog.classList.remove("is-open");
       dialog.setAttribute("aria-hidden", "true");
+      image.onload = null;
+      image.onerror = null;
       image.removeAttribute("src");
       document.body.style.overflow = oldOverflow;
       pointers.clear();
       dragPointer = null;
+      baseWidth = 0;
+      baseHeight = 0;
     }
+
     function distance(a, b) {
       var dx = a.x - b.x, dy = a.y - b.y;
       return Math.sqrt(dx * dx + dy * dy);
