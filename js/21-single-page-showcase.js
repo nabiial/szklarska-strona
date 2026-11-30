@@ -771,7 +771,7 @@
 
     var figure = el("figure", "gorna-location-presentation");
     var image = el("img", "gorna-location-presentation__image");
-    image.src = "/assets/library/property/mapa-atrakcje-szlaki-kolej.webp";
+    image.src = "/assets/library/property/mapa-atrakcje-szlaki-kolej.svg?v=20261130-map-svg-v1";
     image.alt = LANG === "pl"
       ? "Mapa prezentacyjna Szklarskiej Poręby z atrakcjami, szlakami pieszymi i koleją linową."
       : LANG === "de"
