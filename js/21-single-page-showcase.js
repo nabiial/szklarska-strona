@@ -328,20 +328,20 @@
     });
     if (mobileForm.addEventListener) {
       mobileForm.addEventListener("change", function () {
-        setExpanded(false);
+        setExpanded(!mobileForm.matches);
         syncVisibility();
         onScroll();
       });
     } else if (mobileForm.addListener) {
       mobileForm.addListener(function () {
-        setExpanded(false);
+        setExpanded(!mobileForm.matches);
         syncVisibility();
         onScroll();
       });
     }
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
-    setExpanded(false);
+    setExpanded(!mobileForm.matches);
     updateStickyState();
   }
 
