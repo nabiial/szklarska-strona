@@ -566,8 +566,13 @@
 
     function measureBaseSize() {
       if (!image.naturalWidth || !image.naturalHeight || !stage.clientWidth || !stage.clientHeight) return;
-      var ratio = image.naturalWidth / image.naturalHeight;
-      if (!Number.isFinite(ratio) || ratio <= 0) ratio = 595.2755737 / 841.8898315;
+      // These plans are portrait A4 SVGs. Prefer their actual viewBox ratio
+      // over the fallback 300x150 intrinsic size some browsers report for SVG.
+      var ratio = 595.2755737 / 841.8898315;
+      if (image.naturalWidth && image.naturalHeight) {
+        var nativeRatio = image.naturalWidth / image.naturalHeight;
+        if (Number.isFinite(nativeRatio) && nativeRatio > 0.65 && nativeRatio < 0.8) ratio = nativeRatio;
+      }
       var maxWidth = stage.clientWidth * 0.94;
       var maxHeight = stage.clientHeight * 0.94;
       baseWidth = Math.min(maxWidth, maxHeight * ratio);
@@ -590,7 +595,7 @@
     function open(src, alt) {
       image.onload = function () {
         measureBaseSize();
-        var initialScale = window.matchMedia("(max-width: 700px)").matches ? 1.65 : 2.2;
+        var initialScale = window.matchMedia("(max-width: 700px)").matches ? 1.9 : 2.4;
         setScale(initialScale);
       };
       image.onerror = function () {
