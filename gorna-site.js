@@ -242,8 +242,9 @@
       slide.className = "gorna-carousel-slide";
 
       const image = document.createElement("img");
-      image.loading = "eager";
+      image.loading = index === 0 ? "eager" : "lazy";
       image.decoding = "async";
+      image.fetchPriority = index === 0 ? "high" : "low";
       image.alt = item.alt?.[lang] || (ui.photo + " " + (index + 1));
       image.tabIndex = 0;
       image.setAttribute("role", "button");

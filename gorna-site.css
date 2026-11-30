@@ -1572,3 +1572,26 @@
     min-height:260px;
   }
 }
+
+
+/* Visible cover while the background movie is still buffering. */
+.framer-3RWtH .framer-16pzmbf [data-framer-background-image-wrapper]>.gorna-hero-poster{
+  position:absolute!important;
+  inset:0!important;
+  z-index:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:none!important;
+  transition:none!important;
+}
+.framer-3RWtH .framer-16pzmbf .gorna-hero-video{
+  z-index:1!important;
+}
+.framer-3RWtH .framer-16pzmbf.gorna-hero-video-playing .gorna-hero-poster{
+  opacity:0!important;
+}

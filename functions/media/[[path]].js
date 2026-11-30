@@ -70,7 +70,8 @@ function setMediaHeaders(object, headers, contentLength) {
 
   headers.set("Accept-Ranges", "bytes");
   headers.set("Content-Length", String(contentLength));
-  headers.set("Cache-Control", "public, max-age=3600, s-maxage=86400");
+  // Media URLs are versioned in the page markup; long caching makes revisits instant.
+  headers.set("Cache-Control", "public, max-age=31536000, s-maxage=31536000, immutable");
   headers.set("X-Content-Type-Options", "nosniff");
 
   if (object.httpEtag) headers.set("ETag", object.httpEtag);

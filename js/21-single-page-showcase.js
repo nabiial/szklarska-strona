@@ -71,6 +71,16 @@
     return node;
   }
 
+  function readEmbeddedJson(id) {
+    var node = document.getElementById(id);
+    if (!node) return null;
+    try { return JSON.parse(node.textContent || "null"); }
+    catch (error) {
+      console.error("[Showcase] Invalid embedded data: " + id, error);
+      return null;
+    }
+  }
+
   function navLink(label, href) {
     var wrap = el("div", "gorna-nav-item");
     var a = el("a", "", label);
@@ -276,7 +286,7 @@
         image.alt = item.alt;
         image.loading = allPhotos.length <= 3 ? "eager" : "lazy";
         image.decoding = "async";
-        if (allPhotos.length <= 3) image.fetchPriority = "high";
+        image.fetchPriority = allPhotos.length <= 3 ? "high" : "low";
         image.addEventListener("error", function () {
           button.remove();
           var index = allPhotos.indexOf(item);
@@ -305,10 +315,13 @@
   }
 
   function renderPlans(section) {
-    var dictPromise = fetch("/data/floor-plans.json", { cache: "no-store" }).then(function (r) {
-      if (!r.ok) throw new Error("Floor plan data unavailable");
-      return r.json();
-    });
+    var embeddedPlans = readEmbeddedJson("gorna-floor-plans-data");
+    var dictPromise = Array.isArray(embeddedPlans)
+      ? Promise.resolve(embeddedPlans)
+      : fetch("/data/floor-plans.json", { cache: "no-store" }).then(function (r) {
+          if (!r.ok) throw new Error("Floor plan data unavailable");
+          return r.json();
+        });
     return dictPromise.then(function (plans) {
       section.replaceChildren();
       var heading = el("header", "gorna-editorial-heading");
@@ -415,9 +428,9 @@
       label.append(el("span", "", String(index + 1).padStart(2, "0")), el("h3", "", story.title));
       var stage = el("div", "gorna-scroll-story__stage");
       var real = el("img", "gorna-scroll-story__photo gorna-scroll-story__photo--real");
-      real.src = story.real; real.alt = story.alt + " — " + T.existing; real.loading = "lazy";
+      real.src = story.real; real.alt = story.alt + " — " + T.existing; real.loading = "lazy"; real.decoding = "async"; real.fetchPriority = "low";
       var vision = el("img", "gorna-scroll-story__photo gorna-scroll-story__photo--vision");
-      vision.src = story.vision; vision.alt = story.title + " — " + T.concept; vision.loading = "lazy";
+      vision.src = story.vision; vision.alt = story.title + " — " + T.concept; vision.loading = "lazy"; vision.decoding = "async"; vision.fetchPriority = "low";
       var tags = el("div", "gorna-scroll-story__tags");
       tags.append(el("span", "gorna-scroll-story__tag gorna-scroll-story__tag--real", T.existing), el("span", "gorna-scroll-story__tag gorna-scroll-story__tag--vision", T.concept));
       stage.append(real, vision, tags);
@@ -429,16 +442,26 @@
       "The visualizations are illustrative only and are not approved designs.";
     section.appendChild(el("p", "gorna-concepts-disclaimer", note));
     var storiesNodes = Array.from(section.querySelectorAll(".gorna-scroll-story"));
+    var storyMetrics = [];
     var raf = false;
+    function measureStories() {
+      var pageY = window.scrollY || window.pageYOffset || 0;
+      storyMetrics = storiesNodes.map(function (block) {
+        var rect = block.getBoundingClientRect();
+        return { top: rect.top + pageY, height: rect.height };
+      });
+      update();
+    }
     function update() {
       raf = false;
       var vh = window.innerHeight || 800;
-      storiesNodes.forEach(function (block) {
-        var rect = block.getBoundingClientRect();
-        var start = vh * 0.82;
-        var end = vh * 0.18;
-        var progress = Math.max(0, Math.min(1, (start - rect.top) / (rect.height - (start - end))));
+      var pageY = window.scrollY || window.pageYOffset || 0;
+      var start = vh * 0.82, end = vh * 0.18;
+      storyMetrics.forEach(function (metric, index) {
+        var top = metric.top - pageY;
+        var progress = Math.max(0, Math.min(1, (start - top) / (metric.height - (start - end))));
         var blend = Math.max(0, Math.min(1, (progress - 0.1) / 0.72));
+        var block = storiesNodes[index];
         block.style.setProperty("--concept-progress", blend.toFixed(3));
         block.classList.toggle("is-concept-visible", blend > 0.52);
       });
@@ -447,8 +470,8 @@
       if (!raf) { raf = true; window.requestAnimationFrame(update); }
     }
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    update();
+    window.addEventListener("resize", measureStories);
+    measureStories();
   }
 
   function hideLegacyContent() {
@@ -498,10 +521,15 @@
       else specification.after(contact);
     }
 
-    fetch("/data/showcase-photos.json", { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-      .then(function (photos) { renderPhotoGallery(photos); })
-      .catch(function (e) { console.error("[Showcase] Photo gallery failed to load", e); });
+    var embeddedPhotos = readEmbeddedJson("gorna-showcase-photos-data");
+    if (embeddedPhotos && typeof embeddedPhotos === "object") {
+      renderPhotoGallery(embeddedPhotos);
+    } else {
+      fetch("/data/showcase-photos.json", { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (photos) { renderPhotoGallery(photos); })
+        .catch(function (e) { console.error("[Showcase] Photo gallery failed to load", e); });
+    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, { once: true });

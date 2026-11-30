@@ -333,6 +333,29 @@ function syncConcepts() {
   log('concepts.json synchronized (' + changed + ' concept folders with images).');
 }
 
+function syncEmbeddedHomepageData() {
+  const datasets = [
+    { id: 'gorna-showcase-photos-data', file: 'showcase-photos.json' },
+    { id: 'gorna-floor-plans-data', file: 'floor-plans.json' }
+  ];
+  const pages = ['index.html', path.join('en', 'index.html'), path.join('de', 'index.html')];
+  function upsert(html, id, value) {
+    const json = JSON.stringify(value).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+    const tag = '<script type="application/json" id="' + id + '">' + json + '</script>';
+    const pattern = new RegExp('<script\\b[^>]*\\bid="' + id + '"[^>]*>[\\s\\S]*?<\\/script>', 'i');
+    if (pattern.test(html)) return html.replace(pattern, tag);
+    const bodyEnd = html.lastIndexOf('</body>');
+    if (bodyEnd < 0) throw new Error('Cannot embed ' + id + ': missing </body> in homepage.');
+    return html.slice(0, bodyEnd) + tag + '\\n' + html.slice(bodyEnd);
+  }
+  for (const page of pages) {
+    if (!fs.existsSync(page)) continue;
+    const original = fs.readFileSync(page, 'utf8');
+    let next = original;
+    for (const dataset of datasets) next = upsert(next, dataset.id, readJson(dataset.file));
+    if (next !== original) { fs.writeFileSync(page, next, 'utf8'); log('embedded gallery data updated in ' + page); }
+  }
+}
 function main() {
   for (const dir of Object.values(ROOT_DIRS)) fs.mkdirSync(dir, { recursive: true });
   syncRooms();
@@ -341,6 +364,7 @@ function main() {
   syncPropertyDetailGallery();
   syncPlans();
   syncConcepts();
+  syncEmbeddedHomepageData();
   log('Done. Static files are ready to publish.');
 }
 
