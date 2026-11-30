@@ -22,7 +22,7 @@
       ],
       conceptsKicker:"MOŻLIWE KIERUNKI ROZWOJU", conceptsTitle:"Od istniejącej nieruchomości do wizji", conceptsLead:"Przewijaj, aby zobaczyć, jak prawdziwe zdjęcia przechodzą w przykładowe wizje koncepcyjne. Wizualizacje nie są zatwierdzonymi projektami.",
       existing:"Stan obecny", concept:"Wizja koncepcyjna", resort:"Resort butikowy", retreat:"Prywatna strefa wypoczynku", boutique:"Boutique hospitality",
-      topFormTitle:"Zapytaj o nieruchomość", topFormButton:"Wyślij zapytanie", topFormNote:"Odezwiemy się, aby przekazać szczegóły i umówić prezentację."
+      topFormTitle:"Zapytaj o nieruchomość", topFormButton:"Wyślij zapytanie", topFormNote:"Odezwiemy się, aby przekazać szczegóły i umówić prezentację.", topFormExpand:"Wypełnij", topFormCollapse:"Zwiń", topFormClose:"Zamknij okno kontaktowe", topFormReopen:"Zapytaj"
     },
     en: {
       navMenu:"Menu", navClose:"Close menu", navAria:"Main navigation", navHome:"Home", navPhotos:"Photos", navPlans:"Plans", navSpec:"Details", navLocation:"Location", navConcepts:"Concepts", navContact:"Contact",
@@ -41,7 +41,7 @@
       ],
       conceptsKicker:"POSSIBLE DIRECTIONS FOR DEVELOPMENT", conceptsTitle:"From the existing property to a vision", conceptsLead:"Scroll to see real photographs transition into illustrative concept visions. These visualizations are not approved designs.",
       existing:"Existing property", concept:"Concept vision", resort:"Boutique resort", retreat:"Private retreat", boutique:"Boutique hospitality",
-      topFormTitle:"Enquire about the property", topFormButton:"Send enquiry", topFormNote:"We will get back to you with more details and to arrange a viewing."
+      topFormTitle:"Enquire about the property", topFormButton:"Send enquiry", topFormNote:"We will get back to you with more details and to arrange a viewing.", topFormExpand:"Open form", topFormCollapse:"Minimise", topFormClose:"Close contact window", topFormReopen:"Enquire"
     },
     de: {
       navMenu:"Menü", navClose:"Menü schließen", navAria:"Hauptnavigation", navHome:"Haus", navPhotos:"Fotos", navPlans:"Grundrisse", navSpec:"Details", navLocation:"Lage", navConcepts:"Konzepte", navContact:"Kontakt",
@@ -60,7 +60,7 @@
       ],
       conceptsKicker:"MÖGLICHE ENTWICKLUNGSRICHTUNGEN", conceptsTitle:"Von der bestehenden Immobilie zur Vision", conceptsLead:"Scrollen Sie, um zu sehen, wie echte Fotos in beispielhafte Konzeptvisionen übergehen. Die Visualisierungen sind keine genehmigten Entwürfe.",
       existing:"Bestand", concept:"Konzeptvision", resort:"Boutique-Resort", retreat:"Privater Rückzugsort", boutique:"Boutique Hospitality",
-      topFormTitle:"Anfrage zur Immobilie", topFormButton:"Anfrage senden", topFormNote:"Wir melden uns mit weiteren Informationen und zur Vereinbarung eines Besichtigungstermins."
+      topFormTitle:"Anfrage zur Immobilie", topFormButton:"Anfrage senden", topFormNote:"Wir melden uns mit weiteren Informationen und zur Vereinbarung eines Besichtigungstermins.", topFormExpand:"Formular öffnen", topFormCollapse:"Einklappen", topFormClose:"Kontaktfenster schließen", topFormReopen:"Anfragen"
     }
   }[LANG];
 
@@ -223,6 +223,7 @@
       var phoneField = phone.closest(".gorna-contact-field");
       if (phoneField) phoneField.remove();
     }
+    var headingBlock = form.querySelector(".gorna-contact-form-heading");
     var heading = form.querySelector(".gorna-contact-form-heading h3");
     if (heading) heading.textContent = T.topFormTitle;
     var submit = form.querySelector(".gorna-contact-submit");
@@ -231,9 +232,119 @@
     if (note) note.textContent = T.topFormNote;
     var consentTitle = form.querySelector(".gorna-contact-consent-title");
     if (consentTitle) consentTitle.remove();
+
     var card = el("aside", "gorna-hero-contact");
-    card.appendChild(form);
+    card.setAttribute("aria-label", T.topFormTitle);
+    var tools = el("div", "gorna-top-form-tools");
+    var expand = el("button", "gorna-top-form-expand", T.topFormExpand);
+    expand.type = "button";
+    expand.setAttribute("aria-expanded", "false");
+    var close = el("button", "gorna-top-form-close", "×");
+    close.type = "button";
+    close.setAttribute("aria-label", T.topFormClose);
+    close.setAttribute("title", T.topFormClose);
+    tools.append(expand, close);
+    if (headingBlock) {
+      var header = el("div", "gorna-top-form-header");
+      header.appendChild(headingBlock);
+      header.appendChild(tools);
+      form.insertBefore(header, form.firstChild);
+    } else {
+      form.insertBefore(tools, form.firstChild);
+    }
+
+    var reopen = el("button", "gorna-contact-reopen", T.topFormReopen);
+    reopen.type = "button";
+    reopen.setAttribute("aria-label", T.topFormReopen);
+    reopen.hidden = true;
+    document.body.appendChild(reopen);
     hero.appendChild(card);
+
+    var mobileForm = window.matchMedia("(max-width: 700px)");
+    var dismissed = false;
+    var formExpanded = false;
+    var sticky = false;
+    var scrollFrame = false;
+
+    function setExpanded(open) {
+      formExpanded = !!open;
+      card.classList.toggle("is-form-open", formExpanded);
+      expand.setAttribute("aria-expanded", formExpanded ? "true" : "false");
+      expand.textContent = formExpanded ? T.topFormCollapse : T.topFormExpand;
+      if (formExpanded && mobileForm.matches) {
+        var firstField = form.querySelector('input:not([type="hidden"])');
+        if (firstField && card.classList.contains("is-sticky")) {
+          // Keep focus on the compact panel rather than forcing the keyboard open.
+          expand.focus();
+        }
+      }
+    }
+
+    function syncVisibility() {
+      var mobileCollapsed = mobileForm.matches && sticky && !formExpanded;
+      card.hidden = dismissed || mobileCollapsed;
+      reopen.hidden = !(dismissed || mobileCollapsed);
+      if (dismissed) card.classList.remove("is-sticky");
+    }
+
+    function updateStickyState() {
+      scrollFrame = false;
+      var shouldStick = hero.getBoundingClientRect().bottom < 104;
+      if (shouldStick !== sticky) {
+        sticky = shouldStick;
+        card.classList.toggle("is-sticky", sticky);
+        if (!sticky && mobileForm.matches && !dismissed) setExpanded(false);
+        if (sticky && mobileForm.matches && !dismissed) setExpanded(false);
+      }
+      syncVisibility();
+    }
+
+    function onScroll() {
+      if (!scrollFrame) {
+        scrollFrame = true;
+        window.requestAnimationFrame(updateStickyState);
+      }
+    }
+
+    expand.addEventListener("click", function () {
+      setExpanded(!formExpanded);
+      syncVisibility();
+    });
+    close.addEventListener("click", function () {
+      dismissed = true;
+      syncVisibility();
+      reopen.focus();
+    });
+    reopen.addEventListener("click", function () {
+      dismissed = false;
+      if (mobileForm.matches) setExpanded(true);
+      syncVisibility();
+      if (mobileForm.matches) expand.focus();
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && !card.hidden) {
+        dismissed = true;
+        syncVisibility();
+        reopen.focus();
+      }
+    });
+    if (mobileForm.addEventListener) {
+      mobileForm.addEventListener("change", function () {
+        setExpanded(false);
+        syncVisibility();
+        onScroll();
+      });
+    } else if (mobileForm.addListener) {
+      mobileForm.addListener(function () {
+        setExpanded(false);
+        syncVisibility();
+        onScroll();
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    setExpanded(false);
+    updateStickyState();
   }
 
   function shortenIntroduction(section) {
