@@ -27,6 +27,7 @@ const IMAGE_EXTENSIONS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.avif', '.g
 const ROOT_DIRS = {
   rooms: path.join(ROOT, 'assets', 'library', 'rooms'),
   property: path.join(ROOT, 'assets', 'library', 'property'),
+  gallery: path.join(ROOT, 'assets', 'library', 'gallery'),
   plans: path.join(ROOT, 'assets', 'library', 'plans'),
   concepts: path.join(ROOT, 'assets', 'library', 'concepts')
 };
@@ -293,6 +294,34 @@ function syncPropertyDetailGallery() {
   log('property-detail-gallery.json synchronized (cover=' + (cover ? 'yes' : 'no') + ', normal=' + normalFiles.length + ', closeups=' + closeupFiles.length + ').');
 }
 
+
+function sortGalleryImages(files) {
+  return files.slice().sort((a, b) => {
+    const left = path.basename(a, path.extname(a));
+    const right = path.basename(b, path.extname(b));
+    const lm = /^(\\d+)([a-z]*)$/i.exec(left);
+    const rm = /^(\\d+)([a-z]*)$/i.exec(right);
+    if (lm && rm) {
+      const numberDiff = Number(lm[1]) - Number(rm[1]);
+      if (numberDiff) return numberDiff;
+      const suffixDiff = lm[2].toLowerCase().localeCompare(rm[2].toLowerCase());
+      if (suffixDiff) return suffixDiff;
+    }
+    return naturalSort(a, b);
+  });
+}
+
+function syncMainGallery() {
+  const files = sortGalleryImages(walkImages(ROOT_DIRS.gallery, false));
+  if (!files.length) {
+    log('main gallery unchanged (no numbered images found).');
+    return;
+  }
+  const images = files.map(publicUrl);
+  writeJson('gallery.json', { images });
+  log('gallery.json synchronized (' + images.length + ' photos).');
+}
+
 function syncPlans() {
   const plans = readJson('floor-plans.json');
   let changed = 0;
@@ -336,6 +365,7 @@ function syncConcepts() {
 function syncEmbeddedHomepageData() {
   const datasets = [
     { id: 'gorna-showcase-photos-data', file: 'showcase-photos.json' },
+    { id: 'gorna-main-gallery-data', file: 'gallery.json' },
     { id: 'gorna-floor-plans-data', file: 'floor-plans.json' }
   ];
   const pages = ['index.html', path.join('en', 'index.html'), path.join('de', 'index.html')];
@@ -362,6 +392,7 @@ function main() {
   syncShowcasePhotos();
   syncPropertyGallery();
   syncPropertyDetailGallery();
+  syncMainGallery();
   syncPlans();
   syncConcepts();
   syncEmbeddedHomepageData();
