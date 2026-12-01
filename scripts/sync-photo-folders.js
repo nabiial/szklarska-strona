@@ -299,8 +299,8 @@ function sortGalleryImages(files) {
   return files.slice().sort((a, b) => {
     const left = path.basename(a, path.extname(a));
     const right = path.basename(b, path.extname(b));
-    const lm = /^(\\d+)([a-z]*)$/i.exec(left);
-    const rm = /^(\\d+)([a-z]*)$/i.exec(right);
+    const lm = /^(\d+)([a-z]*)$/i.exec(left);
+    const rm = /^(\d+)([a-z]*)$/i.exec(right);
     if (lm && rm) {
       const numberDiff = Number(lm[1]) - Number(rm[1]);
       if (numberDiff) return numberDiff;
