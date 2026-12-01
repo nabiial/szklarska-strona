@@ -10,8 +10,8 @@
     "/assets/library/concepts/pairs-normalized/Ogrod-zimowy-koncept.webp",
     "/assets/library/concepts/pairs-normalized/kuchnia.webp",
     "/assets/library/concepts/pairs-normalized/kuchnia-koncept.webp",
-    "/assets/library/concepts/pairs-normalized/sauna.webp",
-    "/assets/library/concepts/pairs-normalized/sauna-koncept.webp"
+    "/assets/library/concepts/pairs/sauna.webp",
+    "/assets/library/concepts/pairs/sauna-koncept.webp"
   ];
 
   function init() {
@@ -29,16 +29,15 @@
 
     var layers = IMAGES.map(function (src, index) {
       var img = document.createElement("img");
-      img.className = "gorna-pairs-image";
+      img.className = "gorna-pairs-image" + (index >= 6 ? " gorna-pairs-image--portrait" : "");
       img.alt = "";
       img.src = src;
       img.loading = "eager";
       img.decoding = "async";
       if (index === 0) img.fetchPriority = "high";
       img.addEventListener("error", function () {
-        // Keep the gallery usable while normalized copies are being generated
-        // or if a deploy temporarily serves an older asset set.
-        if (img.dataset.originalFallback !== "true") {
+        // Horizontal images can fall back to their untouched originals.
+        if (src.indexOf("/pairs-normalized/") !== -1 && img.dataset.originalFallback !== "true") {
           img.dataset.originalFallback = "true";
           img.src = src.replace("/pairs-normalized/", "/pairs/");
           return;
