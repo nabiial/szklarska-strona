@@ -48,6 +48,12 @@
       return img;
     });
 
+    var scrollHint = document.createElement("span");
+    scrollHint.className = "gorna-pairs-scroll-hint";
+    scrollHint.setAttribute("aria-hidden", "true");
+    scrollHint.textContent = "PRZEWIŃ ↓";
+    stage.appendChild(scrollHint);
+
     var scrollSpace = document.createElement("div");
     scrollSpace.className = "gorna-pairs-scroll-space";
     scrollSpace.setAttribute("aria-hidden", "true");
@@ -65,6 +71,8 @@
         ? Math.max(0, Math.min(1, (stickyTop - galleryRect.top) / travel))
         : 0;
       var imagePosition = progress * (layers.length - 1);
+      stage.style.setProperty("--pairs-progress", progress.toFixed(3));
+      scrollHint.style.opacity = Math.max(0, 1 - progress * 5).toFixed(3);
 
       var currentIndex = Math.min(layers.length - 1, Math.floor(imagePosition));
       var transition = imagePosition - currentIndex;
