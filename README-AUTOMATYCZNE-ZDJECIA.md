@@ -51,7 +51,7 @@ Zdjęcia z folderu `normalne` (oraz pliki wrzucone bezpośrednio do folderu poko
 
 ## Zdjęcia domu i otoczenia
 
-Wrzuć je do `assets/library/property/`. Skrypt doda zdjęcia do galerii domu. Nowe podpisy domyślnie powstaną z nazw plików; można je potem dopracować w `data/property-gallery.json`.
+Główną galerię domu umieszczaj w `assets/library/gallery/` jako ponumerowane pliki (np. `1.webp`, `2.webp`, `2B.webp`, `3.png`). Skrypt generuje z nich `data/gallery.json`. Folder `assets/library/property/` jest przeznaczony na zdjęcie okładkowe i mapy pomocnicze, nie na główną galerię.
 
 ## Rzuty kondygnacji
 
