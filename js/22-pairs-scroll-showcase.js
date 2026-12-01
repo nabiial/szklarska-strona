@@ -23,7 +23,7 @@
   function image(src, alt, cls) {
     var img = document.createElement("img");
     img.className = cls;
-    img.src = "/pairs/" + src;
+    img.src = "/assets/library/concepts/pairs/" + src;
     img.alt = alt;
     img.loading = "lazy";
     img.decoding = "async";
