@@ -4,7 +4,7 @@ Strona główna wyświetla 4 pary obrazów (łącznie 8 plików). Podczas przewi
 
 ## Wymagane pliki
 
-Umieść w tym folderze dokładnie te pliki (zachowaj nazwy):
+Umieść obrazy w folderze `assets/library/concepts/pairs/` (zachowaj nazwy):
 
 1. `01-room.webp` — rzeczywisty pokój 1
 2. `01-concept.webp` — koncepcja pokoju 1
