@@ -1,47 +1,62 @@
-/* One continuous scroll-driven gallery with a uniform landscape image frame. */
+/* One fixed landscape canvas shared by every one of the eight images. */
 #potencjal .gorna-pairs-showcase{
-  position:relative;
-  width:100%;
-  overflow:visible;
+  position:relative!important;
+  display:block!important;
+  width:100%!important;
+  max-width:1180px!important;
+  margin-inline:auto!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
 }
 #potencjal .gorna-pairs-stage{
-  position:sticky;
-  top:clamp(76px,12vh,132px);
-  z-index:2;
-  width:100%;
-  height:auto;
-  aspect-ratio:16 / 9;
-  min-height:0;
-  overflow:hidden;
-  background:#101210;
+  position:sticky!important;
+  top:clamp(76px,12vh,132px)!important;
+  z-index:2!important;
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  aspect-ratio:16 / 9!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:hidden!important;
+  box-sizing:border-box!important;
+  background:#101210!important;
 }
-#potencjal .gorna-pairs-image{
-  position:absolute;
-  inset:0;
-  display:block;
-  width:100%;
-  height:100%;
-  max-width:none;
-  max-height:none;
-  object-fit:cover;
-  object-position:center;
+#potencjal .gorna-pairs-stage > .gorna-pairs-image{
+  position:absolute!important;
+  inset:0!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  min-width:0!important;
+  min-height:0!important;
+  max-width:none!important;
+  max-height:none!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  object-fit:cover!important;
+  object-position:50% 50%!important;
   opacity:0;
   transition:opacity .12s linear;
   will-change:opacity;
 }
 #potencjal .gorna-pairs-scroll-space{
-  height:calc(7 * 72vh);
-  pointer-events:none;
+  display:block!important;
+  width:1px!important;
+  height:calc(7 * 72vh)!important;
+  min-height:0!important;
+  pointer-events:none!important;
 }
 @media(max-width:700px){
   #potencjal .gorna-pairs-stage{
-    top:76px;
-    aspect-ratio:4 / 3;
+    top:76px!important;
+    aspect-ratio:16 / 9!important;
   }
   #potencjal .gorna-pairs-scroll-space{
-    height:calc(7 * 66vh);
+    height:calc(7 * 66vh)!important;
   }
 }
 @media(prefers-reduced-motion:reduce){
-  #potencjal .gorna-pairs-image{transition:none}
+  #potencjal .gorna-pairs-stage > .gorna-pairs-image{transition:none!important}
 }
