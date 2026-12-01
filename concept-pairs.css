@@ -1,0 +1,47 @@
+/* One continuous scroll-driven gallery: a single image stage, no captions. */
+#potencjal .gorna-pairs-showcase{
+  position:relative;
+  width:100%;
+  overflow:visible;
+}
+#potencjal .gorna-pairs-stage{
+  position:sticky;
+  top:clamp(76px,12vh,132px);
+  z-index:2;
+  width:100%;
+  height:min(68vh,700px);
+  min-height:320px;
+  overflow:hidden;
+  background:#101210;
+}
+#potencjal .gorna-pairs-image{
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  object-fit:contain;
+  object-position:center;
+  opacity:0;
+  transition:opacity .12s linear;
+  will-change:opacity;
+}
+#potencjal .gorna-pairs-scroll-space{
+  height:calc(7 * 72vh);
+  pointer-events:none;
+}
+@media(max-width:700px){
+  #potencjal .gorna-pairs-stage{
+    top:76px;
+    height:64vh;
+    min-height:250px;
+  }
+  #potencjal .gorna-pairs-scroll-space{
+    height:calc(7 * 66vh);
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #potencjal .gorna-pairs-image{transition:none}
+}
