@@ -1,4 +1,4 @@
-/* One continuous scroll-driven gallery: a single image stage, no captions. */
+/* One continuous scroll-driven gallery with a uniform landscape image frame. */
 #potencjal .gorna-pairs-showcase{
   position:relative;
   width:100%;
@@ -9,8 +9,9 @@
   top:clamp(76px,12vh,132px);
   z-index:2;
   width:100%;
-  height:min(68vh,700px);
-  min-height:320px;
+  height:auto;
+  aspect-ratio:16 / 9;
+  min-height:0;
   overflow:hidden;
   background:#101210;
 }
@@ -22,7 +23,7 @@
   height:100%;
   max-width:none;
   max-height:none;
-  object-fit:contain;
+  object-fit:cover;
   object-position:center;
   opacity:0;
   transition:opacity .12s linear;
@@ -35,8 +36,7 @@
 @media(max-width:700px){
   #potencjal .gorna-pairs-stage{
     top:76px;
-    height:64vh;
-    min-height:250px;
+    aspect-ratio:4 / 3;
   }
   #potencjal .gorna-pairs-scroll-space{
     height:calc(7 * 66vh);
