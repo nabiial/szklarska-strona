@@ -54,7 +54,7 @@
     aspect-ratio:16 / 9!important;
   }
   #potencjal .gorna-pairs-scroll-space{
-    height:calc(7 * 82vh)!important;
+    height:calc(7 * 54vh)!important;
   }
 }
 @media(prefers-reduced-motion:reduce){
