@@ -19,13 +19,19 @@ FILES = (
     "Ogrod-zimowy-koncept.webp",
     "kuchnia.webp",
     "kuchnia-koncept.webp",
-    "sauna.webp",
-    "sauna-koncept.webp",
 )
 
 
 def main() -> None:
     DEST.mkdir(parents=True, exist_ok=True)
+
+    # Do not keep old landscape crops of the two portrait sauna originals.
+    for portrait_name in ("sauna.webp", "sauna-koncept.webp"):
+        obsolete = DEST / portrait_name
+        if obsolete.exists():
+            obsolete.unlink()
+            print(f"Removed cropped portrait copy: {obsolete.relative_to(ROOT)}")
+
     missing = [name for name in FILES if not (SOURCE / name).is_file()]
     if missing:
         raise SystemExit("Missing source image(s): " + ", ".join(missing))
