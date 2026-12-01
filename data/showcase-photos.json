@@ -3,27 +3,7 @@
     "title": "Dom i otoczenie",
     "title_en": "The house and surroundings",
     "title_de": "Haus und Umgebung",
-    "images": [
-      "/assets/library/property/cover.webp",
-      "/assets/library/property/normalne/DJI_20260926154221_0048_D.webp",
-      "/assets/library/property/normalne/DJI_20260926154429_0053_D.webp",
-      "/assets/library/property/normalne/DJI_20260928095453_0138_D.webp",
-      "/assets/library/property/normalne/DJI_20260928100022_0158_D.webp",
-      "/assets/library/property/normalne/DJI_20260928100118_0159_D.webp",
-      "/assets/library/property/closeup/6E8A6150.webp",
-      "/assets/library/property/closeup/6E8A6198.webp",
-      "/assets/library/property/closeup/6E8A6234.webp",
-      "/assets/library/property/closeup/6E8A6282.webp",
-      "/assets/library/property/closeup/6E8A6298.webp",
-      "/assets/library/property/closeup/6E8A6310.webp",
-      "/assets/library/property/closeup/6E8A6352.webp",
-      "/assets/library/property/property-01.webp",
-      "/assets/library/property/property-02.webp",
-      "/assets/library/property/property-03.webp",
-      "/assets/library/property/property-04.webp",
-      "/assets/library/property/property-05.webp",
-      "/assets/library/property/property-06.webp"
-    ]
+    "images": []
   },
   "rooms": [
     {
@@ -36,7 +16,7 @@
       "description_en": "A private wellness area where you can unwind without leaving the house. After a day on the trails or ski slopes, there is no better way to recharge. Direct access leads to the veranda and garden.",
       "description_de": "Ein privater Wellnessbereich, in dem Sie sich entspannen können, ohne das Haus zu verlassen. Nach einem Tag auf den Wanderwegen oder Skipisten gibt es kaum eine bessere Möglichkeit, neue Energie zu tanken. Ein direkter Ausgang führt auf den überdachten Gang und in den Garten.",
       "images": [
-        "/assets/library/rooms/basen/cover.png",
+        "/assets/library/gallery/7.png",
         "/assets/library/rooms/basen/normalne/dji_mimo_20260927_165800_20260927165757_1790612279018_photo.webp",
         "/assets/library/rooms/basen/normalne/dji_mimo_20260927_165932_20260927165930_1790612278255_photo.webp",
         "/assets/library/rooms/basen/closeup/6E8A5975.webp",
@@ -74,7 +54,7 @@
       "description_en": "A space for children and adults to enjoy games together. It has a separate exit to a small terrace and access to the veranda with its garden. The intimate terrace beside the games room is ideal for taking a breather while enjoying the garden view.",
       "description_de": "Ein Ort für gemeinsame Spiele von Kindern und Erwachsenen. Von hier gibt es einen separaten Ausgang auf die kleine Terrasse sowie Zugang zum überdachten Gang mit Garten. Die gemütliche Terrasse direkt am Spielzimmer lädt zu einer kurzen Pause mit Blick ins Grüne ein.",
       "images": [
-        "/assets/library/rooms/billard/cover.webp",
+        "/assets/library/gallery/11.webp",
         "/assets/library/rooms/billard/normalne/dji_mimo_20260927_170116_20260927170110_1790612277425_photo.webp",
         "/assets/library/rooms/billard/normalne/dji_mimo_20260927_170116_20260927170114_1790612277170_photo.webp"
       ]
@@ -89,25 +69,24 @@
       "description_en": "The heart of the house’s utilities: a heat pump and a Pereko induction boiler provide heating and hot water.",
       "description_de": "Das Herzstück der Haustechnik: Eine Wärmepumpe und ein Induktionskessel von Pereko sorgen für Heizung und Warmwasser.",
       "images": [
-        "/assets/library/rooms/kotlownia/cover.webp",
-        "/assets/library/rooms/kotlownia/normalne/dji_mimo_20260927_170924_20260927170921_1790612272506_photo.webp",
-        "/assets/library/rooms/kotlownia/normalne/dji_mimo_20260927_170928_20260927170925_1790612272323_photo.webp",
-        "/assets/library/rooms/kotlownia/normalne/dji_mimo_20260927_170932_20260927170931_1790612271749_photo.webp",
+        "/assets/library/gallery/28.webp",
+        "/assets/library/gallery/30.webp",
+        "/assets/library/gallery/29.webp",
         "/assets/library/rooms/kotlownia/closeup/6E8A6056.webp",
         "/assets/library/rooms/kotlownia/closeup/6E8A6071.webp",
-        "/assets/library/rooms/kotlownia/closeup/6E8A6319.webp",
+        "/assets/library/gallery/31.webp",
         "/assets/library/rooms/kotlownia/closeup/6E8A6324.webp",
-        "/assets/library/rooms/kotlownia/closeup/6E8A6326.webp",
-        "/assets/library/rooms/kotlownia/closeup/6E8A6327.webp",
+        "/assets/library/gallery/32.webp",
+        "/assets/library/gallery/35.webp",
         "/assets/library/rooms/kotlownia/closeup/6E8A6328.webp",
         "/assets/library/rooms/kotlownia/closeup/6E8A6329.webp",
         "/assets/library/rooms/kotlownia/closeup/6E8A6330.webp",
         "/assets/library/rooms/kotlownia/closeup/6E8A6334.webp",
         "/assets/library/rooms/kotlownia/closeup/6E8A6335.webp",
-        "/assets/library/rooms/kotlownia/closeup/6E8A6337.webp",
+        "/assets/library/gallery/34.webp",
         "/assets/library/rooms/kotlownia/closeup/6E8A6338.webp",
         "/assets/library/rooms/kotlownia/closeup/6E8A6339.webp",
-        "/assets/library/rooms/kotlownia/closeup/6E8A6340.webp",
+        "/assets/library/gallery/33.webp",
         "/assets/library/rooms/kotlownia/closeup/6E8A6342.webp"
       ]
     },
@@ -121,11 +100,10 @@
       "description_en": "Additional storage space for sports equipment, tools and household supplies. It has direct access to the veranda and garden, making it an ideal space for relaxing and spending time outdoors.",
       "description_de": "Zusätzlicher Stauraum für Sportausrüstung, Werkzeuge und Vorräte. Der Raum bietet einen direkten Zugang zur Veranda und zum Garten und schafft damit einen idealen Ort zum Entspannen und für gemeinsame Zeit im Freien.",
       "images": [
-        "/assets/library/rooms/pomieszczenie-gospodarcze/cover.webp",
+        "/assets/library/gallery/26.webp",
         "/assets/library/rooms/pomieszczenie-gospodarcze/normalne/dji_mimo_20260927_165622_20260927165620_1790612281715_photo.webp",
         "/assets/library/rooms/pomieszczenie-gospodarcze/normalne/dji_mimo_20260927_165626_20260927165624_1790612281495_photo.webp",
-        "/assets/library/rooms/pomieszczenie-gospodarcze/normalne/dji_mimo_20260927_165734_20260927165728_1790612280699_photo.webp",
-        "/assets/library/rooms/pomieszczenie-gospodarcze/normalne/dji_mimo_20260927_165742_20260927165737_1790612280020_photo.webp"
+        "/assets/library/gallery/27.webp"
       ]
     },
     {
@@ -139,9 +117,9 @@
       "description_de": "Ein Schlafzimmer im Erdgeschoss mit eigenem Badezimmer mit Dusche, Badewanne, WC und Bidet. Ideal für Gäste oder Personen, die Treppen lieber vermeiden.",
       "images": [
         "/assets/library/rooms/primary-suite/cover.webp",
-        "/assets/library/rooms/primary-suite/normalne/dji_mimo_20260927_164444_20260927164441_1790612288348_photo.webp",
-        "/assets/library/rooms/primary-suite/normalne/dji_mimo_20260927_164516_20260927164511_1790612287613_photo.webp",
-        "/assets/library/rooms/primary-suite/normalne/dji_mimo_20260927_164532_20260927164530_1790612287041_photo.webp",
+        "/assets/library/gallery/4.webp",
+        "/assets/library/gallery/5.webp",
+        "/assets/library/gallery/6.webp",
         "/assets/library/rooms/primary-suite/closeup/6E8A5755.webp",
         "/assets/library/rooms/primary-suite/closeup/6E8A5760.webp",
         "/assets/library/rooms/primary-suite/closeup/6E8A5773.webp"
@@ -158,8 +136,8 @@
       "description_de": "Ein separates Arbeitszimmer, in dem Sie in angenehmer Umgebung und mit Blick auf die Berge bequem im Homeoffice arbeiten können.",
       "images": [
         "/assets/library/rooms/guest-bedroom/cover.webp",
-        "/assets/library/rooms/guest-bedroom/normalne/dji_mimo_20260927_164812_20260927164809_1790612285013_photo.webp",
-        "/assets/library/rooms/guest-bedroom/normalne/dji_mimo_20260927_164818_20260927164815_1790612284828_photo.webp"
+        "/assets/library/gallery/37.webp",
+        "/assets/library/gallery/36.webp"
       ]
     },
     {
@@ -178,10 +156,10 @@
         "/assets/library/rooms/salon/normalne/dji_mimo_20260927_165152_20260927165149_1790612282792_photo-Prompt.webp",
         "/assets/library/rooms/salon/normalne/dji_mimo_20260927_171346_20260927171342_1790612271561_photo.webp",
         "/assets/library/rooms/salon/normalne/dji_mimo_20260927_171358_20260927171353_1790612270685_photo.webp",
-        "/assets/library/rooms/salon/closeup/f2da93ed-9158-4b4b-a624-9d537a7ca322.webp",
+        "/assets/library/gallery/8.webp",
         "/assets/library/rooms/kuchnia/cover.webp",
-        "/assets/library/rooms/kuchnia/normalne/dji_mimo_20260927_165040_20260927165037_1790612283996_photo.webp",
-        "/assets/library/rooms/kuchnia/normalne/dji_mimo_20260927_165044_20260927165042_1790612283773_photo.webp"
+        "/assets/library/gallery/9.webp",
+        "/assets/library/gallery/10.webp"
       ]
     },
     {
@@ -194,7 +172,7 @@
       "description_en": "A single-car garage with front access through an automatic door. It provides a secure space for a car, as well as extra room for seasonal equipment, skis and bicycles.",
       "description_de": "Eine Einzelgarage mit Zufahrt von der Vorderseite des Hauses und einem automatischen Garagentor. Sie bietet einen sicheren Stellplatz für ein Auto sowie zusätzlichen Raum für saisonale Ausrüstung, Skier und Fahrräder.",
       "images": [
-        "/assets/library/rooms/garaz/normalne/6E8A6084.webp"
+        "/assets/library/gallery/39.webp"
       ]
     },
     {
@@ -209,9 +187,9 @@
       "images": [
         "/assets/library/rooms/attic-studio/cover.webp",
         "/assets/library/rooms/attic-studio/closeup/6E8A5637.webp",
-        "/assets/library/rooms/attic-studio/normalne/dji_mimo_20260927_163110_20260927163108_1792925768559_photo.webp",
-        "/assets/library/rooms/attic-studio/normalne/dji_mimo_20260927_163210_20260927163206_1792925768923_photo.webp",
-        "/assets/library/rooms/attic-studio/normalne/dji_mimo_20260927_163234_20260927163231_1792925768733_photo.webp"
+        "/assets/library/gallery/16.webp",
+        "/assets/library/gallery/17.webp",
+        "/assets/library/gallery/18.webp"
       ]
     },
     {
@@ -225,10 +203,10 @@
       "description_de": "Ein gemütliches Schlafzimmer mit eigenem Badezimmer mit Dusche, Whirlpool-Badewanne, WC und Bidet. Eine private Wohlfühloase direkt im Haus.",
       "images": [
         "/assets/library/rooms/flexible-space/cover.webp",
-        "/assets/library/rooms/flexible-space/normalne/dji_mimo_20260927_164030_20260927164027_1790612290723_photo.webp",
-        "/assets/library/rooms/flexible-space/normalne/dji_mimo_20260927_164122_20260927164119_1790612289509_photo.webp",
-        "/assets/library/rooms/flexible-space/normalne/dji_mimo_20260927_164148_20260927164143_1790612289328_photo.webp",
-        "/assets/library/rooms/flexible-space/normalne/dji_mimo_20260927_164148_20260927164147_1790612288777_photo.webp"
+        "/assets/library/gallery/12.webp",
+        "/assets/library/gallery/13.webp",
+        "/assets/library/gallery/14.webp",
+        "/assets/library/gallery/15.webp"
       ]
     },
     {
@@ -241,9 +219,9 @@
       "description_en": "A comfortable place to relax, with a private bathroom equipped with a shower, bathtub, toilet and bidet.",
       "description_de": "Ein komfortabler Rückzugsort mit eigenem Badezimmer, ausgestattet mit Dusche, Badewanne, WC und Bidet.",
       "images": [
-        "/assets/library/rooms/sypialnia-lazienka/normalne/dji_mimo_20260927_162918_20260927162917_1792925769078_photo.webp",
-        "/assets/library/rooms/sypialnia-lazienka/normalne/dji_mimo_20260927_163344_20260927163341_1792925767634_photo.webp",
-        "/assets/library/rooms/sypialnia-lazienka/normalne/dji_mimo_20260927_163354_20260927163352_1792925768101_photo.webp"
+        "/assets/library/gallery/20.webp",
+        "/assets/library/gallery/19.webp",
+        "/assets/library/gallery/21.webp"
       ]
     },
     {
@@ -257,10 +235,10 @@
       "description_de": "Ein separates Schlafzimmer mit eigenem Bad mit Dusche, WC und Bidet. Ideal für jüngere Familienmitglieder.",
       "images": [
         "/assets/library/rooms/sypialnia-lazienka-2/cover.webp",
-        "/assets/library/rooms/sypialnia-lazienka-2/normalne/dji_mimo_20260927_163608_20260927163605_1790612292761_photo.webp",
-        "/assets/library/rooms/sypialnia-lazienka-2/normalne/dji_mimo_20260927_163614_20260927163612_1790612292228_photo.webp",
-        "/assets/library/rooms/sypialnia-lazienka-2/normalne/dji_mimo_20260927_163634_20260927163630_1790612291849_photo.webp",
-        "/assets/library/rooms/sypialnia-lazienka-2/normalne/dji_mimo_20260927_163652_20260927163649_1790612291445_photo.webp"
+        "/assets/library/gallery/22.webp",
+        "/assets/library/gallery/23.webp",
+        "/assets/library/gallery/25.webp",
+        "/assets/library/gallery/24.webp"
       ]
     }
   ]
