@@ -4,14 +4,14 @@
   // Osiem obrazów w kolejności: pokój, koncepcja, pokój, koncepcja...
   // Wszystkie pliki są WebP i znajdują się w assets/library/concepts/pairs/.
   var IMAGES = [
-    "/assets/library/concepts/pairs/Jadalnia.webp",
-    "/assets/library/concepts/pairs/Jadalnia-koncept.webp",
-    "/assets/library/concepts/pairs/Ogrod-zimowy.webp",
-    "/assets/library/concepts/pairs/Ogrod-zimowy-koncept.webp",
-    "/assets/library/concepts/pairs/kuchnia.webp",
-    "/assets/library/concepts/pairs/kuchnia-koncept.webp",
-    "/assets/library/concepts/pairs/sauna.webp",
-    "/assets/library/concepts/pairs/sauna-koncept.webp"
+    "/assets/library/concepts/pairs-normalized/Jadalnia.webp",
+    "/assets/library/concepts/pairs-normalized/Jadalnia-koncept.webp",
+    "/assets/library/concepts/pairs-normalized/Ogrod-zimowy.webp",
+    "/assets/library/concepts/pairs-normalized/Ogrod-zimowy-koncept.webp",
+    "/assets/library/concepts/pairs-normalized/kuchnia.webp",
+    "/assets/library/concepts/pairs-normalized/kuchnia-koncept.webp",
+    "/assets/library/concepts/pairs-normalized/sauna.webp",
+    "/assets/library/concepts/pairs-normalized/sauna-koncept.webp"
   ];
 
   function init() {
