@@ -2,54 +2,5 @@
   "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=50.8460%2C15.5416",
   "geoportalUrl": "https://mapy.geoportal.gov.pl/imapnext/imap/?identifyParcel=020604_1.0002.236%2F13",
   "geoportalImage": "",
-  "residenceGallery": [
-    {
-      "src": "/assets/library/gallery/1.webp",
-      "alt": {
-        "pl": "Zdjęcie domu 1",
-        "en": "House photo 1",
-        "de": "Hausfoto 1"
-      }
-    },
-    {
-      "src": "/assets/library/gallery/2.webp",
-      "alt": {
-        "pl": "Zdjęcie domu 2",
-        "en": "House photo 2",
-        "de": "Hausfoto 2"
-      }
-    },
-    {
-      "src": "/assets/library/gallery/2B.webp",
-      "alt": {
-        "pl": "Zdjęcie domu 3",
-        "en": "House photo 3",
-        "de": "Hausfoto 3"
-      }
-    },
-    {
-      "src": "/assets/library/gallery/3.png",
-      "alt": {
-        "pl": "Zdjęcie domu 4",
-        "en": "House photo 4",
-        "de": "Hausfoto 4"
-      }
-    },
-    {
-      "src": "/assets/library/gallery/4.webp",
-      "alt": {
-        "pl": "Zdjęcie domu 5",
-        "en": "House photo 5",
-        "de": "Hausfoto 5"
-      }
-    },
-    {
-      "src": "/assets/library/gallery/5.webp",
-      "alt": {
-        "pl": "Zdjęcie domu 6",
-        "en": "House photo 6",
-        "de": "Hausfoto 6"
-      }
-    }
-  ]
+  "residenceGallery": []
 }

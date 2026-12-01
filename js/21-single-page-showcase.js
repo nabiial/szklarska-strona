@@ -773,8 +773,8 @@
     section.appendChild(heading);
     var stories = [
       { title:T.resort, real:"/assets/library/property/cover.webp", vision:"/assets/library/concepts/wizja-resort.jpg", alt:"Dom i otoczenie" },
-      { title:T.retreat, real:"/assets/library/rooms/basen/closeup/6E8A5973.webp", vision:"/assets/library/concepts/wizja-retreat.jpg", alt:"Strefa basenu i sauny" },
-      { title:T.boutique, real:"/assets/library/rooms/salon/closeup/6E8A5797.webp", vision:"/assets/library/concepts/wizja-boutique.jpg", alt:"Salon z kuchnią" }
+      { title:T.retreat, real:"/assets/library/gallery/7.png", vision:"/assets/library/concepts/wizja-retreat.jpg", alt:"Strefa basenu i sauny" },
+      { title:T.boutique, real:"/assets/library/gallery/3.png", vision:"/assets/library/concepts/wizja-boutique.jpg", alt:"Salon z kuchnią" }
     ];
     stories.forEach(function (story, index) {
       var block = el("article", "gorna-scroll-story");
