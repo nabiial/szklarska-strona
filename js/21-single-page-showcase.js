@@ -411,6 +411,12 @@
   function renderPhotoGallery(data) {
     var intro = document.getElementById("residence");
     if (!intro) return;
+    var paths = data && Array.isArray(data.images) ? data.images.filter(Boolean) : [];
+    if (!paths.length) {
+      console.error("[Showcase] Main gallery contains no images.");
+      return;
+    }
+
     var section = el("section", "gorna-single-gallery");
     section.id = "photo-gallery";
     var header = el("header", "gorna-editorial-heading");
@@ -419,84 +425,54 @@
       el("h2", "", T.galleryTitle),
       el("p", "", T.galleryLead)
     );
+    var count = el("p", "gorna-gallery-count", paths.length + " " + T.photos);
+    header.appendChild(count);
     section.appendChild(header);
 
+    var grid = el("div", "gorna-photo-grid");
     var allPhotos = [];
-    var groups = [];
-    var count = el("p", "gorna-gallery-count", "0 " + T.photos);
-    header.appendChild(count);
+    paths.forEach(function (src, index) {
+      var item = {
+        src: src,
+        alt: T.photo + " " + (index + 1)
+      };
+      allPhotos.push(item);
 
-    var property = data.property || {};
-    if (Array.isArray(property.images) && property.images.length) {
-      groups.push({ title: property["title" + (LANG === "pl" ? "" : "_" + LANG)] || T.property, images: property.images });
-    }
-    (data.rooms || []).forEach(function (room) {
-      var titleKey = "title" + (LANG === "pl" ? "" : "_" + LANG);
-      groups.push({
-        title: room[titleKey] || room.title,
-        description: room["description" + (LANG === "pl" ? "" : "_" + LANG)] || room.description || "",
-        images: Array.isArray(room.images) ? room.images : []
-      });
-    });
+      var button = el("button", "gorna-photo-tile");
+      button.type = "button";
+      button._photoItem = item;
+      button.setAttribute("data-photo-src", src);
+      button.setAttribute("data-photo-index", String(index));
+      button.setAttribute("aria-label", T.viewPhoto + ": " + item.alt);
 
-    var openLightbox;
-    function refreshPhotoIndexes() {
-      Array.prototype.forEach.call(section.querySelectorAll(".gorna-photo-tile"), function (tile) {
-        tile.setAttribute("data-photo-index", String(allPhotos.indexOf(tile._photoItem)));
-      });
-      count.textContent = allPhotos.length + " " + T.photos;
-    }
-
-    groups.forEach(function (group) {
-      if (!group.images || !group.images.length) return;
-      var block = el("section", "gorna-photo-group");
-      block.appendChild(el("h3", "gorna-photo-group__title", group.title));
-      if (group.description) block.appendChild(el("p", "gorna-photo-group__description", group.description));
-      var grid = el("div", "gorna-photo-grid");
-
-      group.images.forEach(function (src, photoIndex) {
-        if (!src) return;
-        var item = { src: src, alt: group.title + " — " + T.photo.toLowerCase() + " " + (photoIndex + 1) };
-        allPhotos.push(item);
-
-        var button = el("button", "gorna-photo-tile");
-        button.type = "button";
-        button.setAttribute("data-photo-src", src);
-        button._photoItem = item;
-        button.setAttribute("data-photo-index", String(allPhotos.length - 1));
-        button.setAttribute("aria-label", T.viewPhoto + ": " + item.alt);
-
-        var image = el("img", "", "");
-        image.src = src;
-        image.alt = item.alt;
-        image.loading = allPhotos.length <= 3 ? "eager" : "lazy";
-        image.decoding = "async";
-        if (allPhotos.length <= 3) image.fetchPriority = "high";
-        image.addEventListener("error", function () {
-          button.remove();
-          var index = allPhotos.indexOf(item);
-          if (index !== -1) allPhotos.splice(index, 1);
-          if (!grid.querySelector(".gorna-photo-tile")) block.remove();
-          refreshPhotoIndexes();
-        }, { once: true });
-
-        button.appendChild(image);
-        button.addEventListener("click", function () {
-          var index = Number(button.getAttribute("data-photo-index"));
-          if (openLightbox && index >= 0) openLightbox(index);
+      var image = el("img", "", "");
+      image.src = src;
+      image.alt = item.alt;
+      image.loading = index < 3 ? "eager" : "lazy";
+      image.decoding = "async";
+      if (index < 3) image.fetchPriority = "high";
+      image.addEventListener("error", function () {
+        button.remove();
+        var failedIndex = allPhotos.indexOf(item);
+        if (failedIndex !== -1) allPhotos.splice(failedIndex, 1);
+        Array.prototype.forEach.call(grid.querySelectorAll(".gorna-photo-tile"), function (tile) {
+          tile.setAttribute("data-photo-index", String(allPhotos.indexOf(tile._photoItem)));
         });
-        grid.appendChild(button);
-      });
+        count.textContent = allPhotos.length + " " + T.photos;
+        if (!allPhotos.length) section.remove();
+      }, { once: true });
 
-      if (grid.children.length) {
-        block.appendChild(grid);
-        section.appendChild(block);
-      }
+      button.appendChild(image);
+      button.addEventListener("click", function () {
+        var indexNow = Number(button.getAttribute("data-photo-index"));
+        if (openLightbox && indexNow >= 0) openLightbox(indexNow);
+      });
+      grid.appendChild(button);
     });
 
-    refreshPhotoIndexes();
+    section.appendChild(grid);
     intro.insertAdjacentElement("afterend", section);
-    openLightbox = createLightbox(allPhotos);
+    var openLightbox = createLightbox(allPhotos);
   }
 
   function createPlanViewer() {
@@ -889,14 +865,14 @@
       else specification.after(contact);
     }
 
-    var embeddedPhotos = readEmbeddedJson("gorna-showcase-photos-data");
-    if (embeddedPhotos && typeof embeddedPhotos === "object") {
-      renderPhotoGallery(embeddedPhotos);
+    var embeddedGallery = readEmbeddedJson("gorna-main-gallery-data");
+    if (embeddedGallery && Array.isArray(embeddedGallery.images)) {
+      renderPhotoGallery(embeddedGallery);
     } else {
-      fetch("/data/showcase-photos.json", { cache: "no-store" })
+      fetch("/data/gallery.json", { cache: "no-store" })
         .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then(function (photos) { renderPhotoGallery(photos); })
-        .catch(function (e) { console.error("[Showcase] Photo gallery failed to load", e); });
+        .then(function (gallery) { renderPhotoGallery(gallery); })
+        .catch(function (e) { console.error("[Showcase] Main gallery failed to load", e); });
     }
   }
 
