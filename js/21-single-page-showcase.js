@@ -595,7 +595,7 @@
     function open(src, alt) {
       image.onload = function () {
         measureBaseSize();
-        var initialScale = window.matchMedia("(max-width: 700px)").matches ? 1.9 : 2.4;
+        var initialScale = 1;
         setScale(initialScale);
       };
       image.onerror = function () {
@@ -611,7 +611,7 @@
         if (sizingFrame) cancelAnimationFrame(sizingFrame);
         sizingFrame = requestAnimationFrame(function () {
           measureBaseSize();
-          var initialScale = window.matchMedia("(max-width: 700px)").matches ? 1.65 : 2.2;
+          var initialScale = 1;
           setScale(initialScale);
         });
       }
