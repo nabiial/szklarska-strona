@@ -60,10 +60,16 @@
         : 0;
       var imagePosition = progress * (layers.length - 1);
 
+      var currentIndex = Math.min(layers.length - 1, Math.floor(imagePosition));
+      var transition = imagePosition - currentIndex;
+
+      // Current image remains fully visible; the next image fades over it.
+      // This avoids a dark gap or a separate-looking crossfade between images.
       layers.forEach(function (img, index) {
-        var opacity = Math.max(0, 1 - Math.abs(index - imagePosition));
+        var opacity = index === currentIndex ? 1 :
+          (index === currentIndex + 1 ? transition : 0);
         img.style.opacity = opacity.toFixed(3);
-        img.style.zIndex = index === Math.round(imagePosition) ? "2" : "1";
+        img.style.zIndex = index === currentIndex + 1 ? "3" : "2";
       });
     }
 
