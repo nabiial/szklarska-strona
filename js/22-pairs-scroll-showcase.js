@@ -36,8 +36,15 @@
       img.decoding = "async";
       if (index === 0) img.fetchPriority = "high";
       img.addEventListener("error", function () {
-        console.error("[Pairs gallery] Nie udało się wczytać obrazu:", src);
-      }, { once: true });
+        // Keep the gallery usable while normalized copies are being generated
+        // or if a deploy temporarily serves an older asset set.
+        if (img.dataset.originalFallback !== "true") {
+          img.dataset.originalFallback = "true";
+          img.src = src.replace("/pairs-normalized/", "/pairs/");
+          return;
+        }
+        console.error("[Pairs gallery] Nie udało się wczytać obrazu:", img.src);
+      });
       stage.appendChild(img);
       return img;
     });
