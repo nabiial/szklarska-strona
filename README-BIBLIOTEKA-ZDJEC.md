@@ -35,3 +35,8 @@ Wszystkie zdjęcia głównej galerii umieszczaj bezpośrednio w folderze `assets
 Nie dziel ich na pomieszczenia i nie dodawaj podpisów pokoi. Pliki muszą mieć numer w nazwie, np. `1.webp`, `2.webp`, `2B.webp`, `3.png`. Skrypt sortuje najpierw po numerze, a przy takim samym numerze po literze, więc `2B` pojawia się po `2`, a przed `3`.
 
 Podczas wdrożenia `scripts/sync-photo-folders.js` generuje `data/gallery.json` i osadza listę zdjęć w polskiej, angielskiej i niemieckiej stronie. Główna galeria wyświetla wszystkie obrazy w jednej siatce, bez nagłówków pomieszczeń. Stare foldery `property` i `rooms` pozostają na razie oddzielnymi źródłami dla innych części strony.
+
+
+## Porządek i współdzielenie plików
+
+Główna galeria korzysta z `assets/library/gallery/`. Jeżeli fotografia z głównej galerii jest również używana na podstronie pokoju, należy wskazać ten sam plik z folderu `gallery`, zamiast przechowywać drugą kopię w folderze pokoju. Synchronizacja zachowuje takie odwołania. Foldery `rooms/<slug>/` nadal mogą zawierać dodatkowe zdjęcia potrzebne na podstronach pomieszczeń.
