@@ -3315,3 +3315,18 @@ html.gorna-js .framer-MKYZs > nav.framer-10x8oio[data-single-page-ready="true"]{
     height:auto!important;
   }
 }
+
+
+/* Main gallery: use the uploaded numbered photo set without room captions. */
+.gorna-photo-grid{align-items:start!important}
+.gorna-photo-tile{
+  aspect-ratio:auto!important;
+  height:auto!important;
+  background:transparent!important;
+}
+.gorna-photo-tile img{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  object-fit:contain!important;
+}
