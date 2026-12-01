@@ -1,0 +1,16 @@
+/* Scroll-driven room -> concept transition */
+.gorna-pairs-list{display:grid;gap:clamp(54px,9vw,120px);margin-top:clamp(34px,6vw,80px)}
+.gorna-pair{min-width:0}
+.gorna-pair__label{display:flex;align-items:baseline;gap:16px;margin:0 0 18px}
+.gorna-pair__label>span{font-size:11px;letter-spacing:.14em;opacity:.65}
+.gorna-pair__label h3{margin:0;font:inherit;font-size:clamp(19px,2.4vw,30px);font-weight:500}
+.gorna-pair__stage{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:16/10;background:#e8e5df;border-radius:4px}
+.gorna-pair__image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.gorna-pair__image--room{opacity:calc(1 - var(--pair-progress,0));z-index:1}
+.gorna-pair__image--concept{opacity:var(--pair-progress,0);z-index:2}
+.gorna-pair__tags{display:flex;justify-content:space-between;gap:12px;padding-top:12px;font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.gorna-pair__tags span{opacity:.55}
+.gorna-pair__tags span:last-child{opacity:calc(.35 + var(--pair-progress,0)*.65)}
+.gorna-pair.is-concept-visible .gorna-pair__tags span:first-child{opacity:.35}
+@media(max-width:700px){.gorna-pair__stage{aspect-ratio:4/5}.gorna-pairs-list{gap:64px}.gorna-pair__label{margin-bottom:12px}}
+@media(prefers-reduced-motion:reduce){.gorna-pair__image{transition:none}}
