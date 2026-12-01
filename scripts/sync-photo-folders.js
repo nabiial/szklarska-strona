@@ -126,7 +126,15 @@ function syncRooms() {
 
     // If every source folder was removed or is empty, hide the room and clear
     // stale URLs so a deleted image can never remain as a broken tile.
-    if (!allRoomFiles.length) {
+    const isMainGalleryUrl = url =>
+      typeof url === 'string' &&
+      url.startsWith('/assets/library/gallery/') &&
+      publicUrlExists(url);
+    const preservedCover = isMainGalleryUrl(room.cover) ? room.cover : '';
+    const preservedGallery = (Array.isArray(room.gallery) ? room.gallery : []).filter(isMainGalleryUrl);
+    const preservedCloseups = (Array.isArray(room.closeup_gallery) ? room.closeup_gallery : []).filter(isMainGalleryUrl);
+
+    if (!allRoomFiles.length && !preservedCover && !preservedGallery.length && !preservedCloseups.length) {
       if (room.visible !== false) room._photo_folder_missing_hidden = true;
       room.visible = false;
       room.cover = '';
@@ -150,15 +158,21 @@ function syncRooms() {
     const primaryDirect = walkImages(primaryDir, false);
     const explicitCover = chooseCover(primaryDirect, folderSlug);
     let coverFile = explicitCover;
-    if (!coverFile && !publicUrlExists(room.cover)) {
+    if (!coverFile && !preservedCover && !publicUrlExists(room.cover)) {
       coverFile = [...directFiles, ...normalFiles, ...closeupFiles].sort(naturalSort)[0] || null;
     }
-    room.cover = coverFile ? publicUrl(coverFile) : (publicUrlExists(room.cover) ? room.cover : '');
+    room.cover = coverFile
+      ? publicUrl(coverFile)
+      : (preservedCover || (publicUrlExists(room.cover) ? room.cover : ''));
 
     const currentCoverUrl = room.cover || '';
     const normalCandidates = [...directFiles, ...normalFiles].sort(naturalSort);
-    room.gallery = uniqueByUrl(normalCandidates.filter(file => publicUrl(file) !== currentCoverUrl));
-    room.closeup_gallery = uniqueByUrl(closeupFiles.filter(file => publicUrl(file) !== currentCoverUrl));
+    const normalUrls = uniqueByUrl(normalCandidates.filter(file => publicUrl(file) !== currentCoverUrl));
+    room.gallery = [...new Set(normalUrls.concat(preservedGallery))]
+      .filter(url => url !== currentCoverUrl);
+    const closeupUrls = uniqueByUrl(closeupFiles.filter(file => publicUrl(file) !== currentCoverUrl));
+    room.closeup_gallery = [...new Set(closeupUrls.concat(preservedCloseups))]
+      .filter(url => url !== currentCoverUrl);
     changed++;
     log('room ' + room.slug + ': cover=' + (room.cover || '(none)') +
       ', normal=' + room.gallery.length + ', closeups=' + room.closeup_gallery.length +
@@ -231,7 +245,9 @@ function syncShowcasePhotos() {
 }
 
 function syncPropertyGallery() {
-  const files = walkImages(ROOT_DIRS.property, false);
+  const utilityFiles = new Set(['cover.webp', 'geoportal-parcel-preview.webp', 'mapa-atrakcje-szlaki-kolej.webp']);
+  const files = walkImages(ROOT_DIRS.property, false)
+    .filter(file => !utilityFiles.has(path.basename(file).toLowerCase()));
   if (!files.length) { log('property gallery unchanged (no images found).'); return; }
   const current = readJson('property-gallery.json');
   const byImage = new Map(current.map(item => [item.image, item]));
