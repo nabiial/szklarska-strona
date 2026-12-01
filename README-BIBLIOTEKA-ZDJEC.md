@@ -27,3 +27,11 @@ To ważne: bez tej komendy Cloudflare opublikuje pliki, ale nie przeskanuje fold
 ## Podstawowa zasada
 
 W folderze pomieszczenia umieść `cover.webp` jako okładkę i dowolną liczbę dodatkowych zdjęć. Skrypt automatycznie dopisze je do galerii i zmodyfikuje wygenerowane dane. Po skopiowaniu zdjęć otwórz GitHub Desktop, zatwierdź zmianę (`Commit to main`) i wyślij ją (`Push origin`). Po wdrożeniu o statusie `Success` zdjęcia będą widoczne na stronie.
+
+
+## Główna galeria — ponumerowane zdjęcia
+
+Wszystkie zdjęcia głównej galerii umieszczaj bezpośrednio w folderze `assets/library/gallery/`.
+Nie dziel ich na pomieszczenia i nie dodawaj podpisów pokoi. Pliki muszą mieć numer w nazwie, np. `1.webp`, `2.webp`, `2B.webp`, `3.png`. Skrypt sortuje najpierw po numerze, a przy takim samym numerze po literze, więc `2B` pojawia się po `2`, a przed `3`.
+
+Podczas wdrożenia `scripts/sync-photo-folders.js` generuje `data/gallery.json` i osadza listę zdjęć w polskiej, angielskiej i niemieckiej stronie. Główna galeria wyświetla wszystkie obrazy w jednej siatce, bez nagłówków pomieszczeń. Stare foldery `property` i `rooms` pozostają na razie oddzielnymi źródłami dla innych części strony.
