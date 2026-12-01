@@ -44,7 +44,7 @@
 #potencjal .gorna-pairs-scroll-space{
   display:block!important;
   width:1px!important;
-  height:calc(7 * 72vh)!important;
+  height:calc(7 * 90vh)!important;
   min-height:0!important;
   pointer-events:none!important;
 }
@@ -54,9 +54,14 @@
     aspect-ratio:16 / 9!important;
   }
   #potencjal .gorna-pairs-scroll-space{
-    height:calc(7 * 66vh)!important;
+    height:calc(7 * 82vh)!important;
   }
 }
 @media(prefers-reduced-motion:reduce){
   #potencjal .gorna-pairs-stage > .gorna-pairs-image{transition:none!important}
+}
+/* The final sauna photos are portrait originals: show the complete frame. */
+#potencjal .gorna-pairs-stage > .gorna-pairs-image--portrait{
+  object-fit:contain!important;
+  object-position:center center!important;
 }
