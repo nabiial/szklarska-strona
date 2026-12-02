@@ -65,7 +65,7 @@ export async function onRequestPost({ request, env }) {
       },
       body: rawBody,
       cache: "no-store",
-      redirect: "error"
+      redirect: "follow"
     });
 
     let result = {};
