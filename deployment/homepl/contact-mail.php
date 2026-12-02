@@ -41,9 +41,16 @@ if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 12000) {
     respond(413, ['error' => 'Request is too large.']);
 }
 
+$accountRoot = dirname(__DIR__);
+$documentRoot = isset($_SERVER['DOCUMENT_ROOT']) && is_string($_SERVER['DOCUMENT_ROOT'])
+    ? rtrim($_SERVER['DOCUMENT_ROOT'], '/')
+    : __DIR__;
+$documentRootParent = dirname($documentRoot);
+
 $configCandidates = [
-    '/hidden/contact-mail-config.php',
-    dirname(__DIR__) . '/contact-mail-config.php'
+    $accountRoot . '/hidden/contact-mail-config.php',
+    $documentRootParent . '/hidden/contact-mail-config.php',
+    $accountRoot . '/contact-mail-config.php'
 ];
 $configPath = null;
 foreach ($configCandidates as $candidate) {
@@ -53,7 +60,7 @@ foreach ($configCandidates as $candidate) {
     }
 }
 if ($configPath === null) {
-    error_log('[Gorna 22A] Contact mail config not found in /hidden or the FTP parent directory.');
+    error_log('[Gorna 22A] Contact mail config not found in the private hidden directory or FTP parent directory.');
     respond(503, ['error' => 'The contact form configuration file was not found.', 'code' => 'CONFIG_NOT_FOUND']);
 }
 if (!is_file($configPath)) {
