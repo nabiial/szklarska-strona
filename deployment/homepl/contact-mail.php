@@ -41,7 +41,21 @@ if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 12000) {
     respond(413, ['error' => 'Request is too large.']);
 }
 
-$configPath = dirname(__DIR__) . '/contact-mail-config.php';
+$configCandidates = [
+    '/hidden/contact-mail-config.php',
+    dirname(__DIR__) . '/contact-mail-config.php'
+];
+$configPath = null;
+foreach ($configCandidates as $candidate) {
+    if (is_file($candidate)) {
+        $configPath = $candidate;
+        break;
+    }
+}
+if ($configPath === null) {
+    error_log('[Gorna 22A] Contact mail config not found in /hidden or the FTP parent directory.');
+    respond(503, ['error' => 'The contact form configuration file was not found.', 'code' => 'CONFIG_NOT_FOUND']);
+}
 if (!is_file($configPath)) {
     error_log('[Gorna 22A] Contact mail config is missing at the expected parent-directory path.');
     respond(503, ['error' => 'The contact form configuration file was not found.', 'code' => 'CONFIG_NOT_FOUND']);
