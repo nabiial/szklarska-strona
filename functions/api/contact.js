@@ -75,7 +75,11 @@ export async function onRequestPost({ request, env }) {
 
     if (!upstream.ok || result.ok !== true) {
       const status = [400, 413].includes(upstream.status) ? upstream.status : 502;
-      console.error("[Gorna 22A] home.pl contact endpoint failed:", upstream.status);
+      console.error(
+        "[Gorna 22A] home.pl contact endpoint failed:",
+        upstream.status,
+        typeof result.code === "string" ? result.code : "NO_DIAGNOSTIC_CODE"
+      );
       return jsonResponse(
         { error: result.error || "The message could not be sent. Please try again later." },
         status
