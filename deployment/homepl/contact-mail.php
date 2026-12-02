@@ -43,14 +43,23 @@ if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 12000) {
 
 $configPath = dirname(__DIR__) . '/contact-mail-config.php';
 if (!is_file($configPath)) {
-    error_log('[Gorna 22A] Contact mail config is missing.');
-    respond(503, ['error' => 'The contact form is not configured yet.']);
+    error_log('[Gorna 22A] Contact mail config is missing at the expected parent-directory path.');
+    respond(503, ['error' => 'The contact form configuration file was not found.', 'code' => 'CONFIG_NOT_FOUND']);
+}
+if (!is_readable($configPath)) {
+    error_log('[Gorna 22A] Contact mail config exists but PHP cannot read it.');
+    respond(503, ['error' => 'The contact form configuration file is not readable.', 'code' => 'CONFIG_NOT_READABLE']);
 }
 
-$config = require $configPath;
+try {
+    $config = require $configPath;
+} catch (Throwable $error) {
+    error_log('[Gorna 22A] Contact mail config failed to load: ' . get_class($error));
+    respond(503, ['error' => 'The contact form configuration could not be loaded.', 'code' => 'CONFIG_LOAD_FAILED']);
+}
 if (!is_array($config)) {
-    error_log('[Gorna 22A] Contact mail config is invalid.');
-    respond(503, ['error' => 'The contact form is not configured yet.']);
+    error_log('[Gorna 22A] Contact mail config did not return an array.');
+    respond(503, ['error' => 'The contact form configuration is invalid.', 'code' => 'CONFIG_INVALID']);
 }
 
 $expectedToken = (string)($config['token'] ?? '');
@@ -86,7 +95,7 @@ $to = (string)($config['to'] ?? '');
 $from = (string)($config['from'] ?? '');
 if (!filter_var($to, FILTER_VALIDATE_EMAIL) || !filter_var($from, FILTER_VALIDATE_EMAIL)) {
     error_log('[Gorna 22A] Contact mail recipient or sender is invalid.');
-    respond(503, ['error' => 'The contact form is not configured yet.']);
+    respond(503, ['error' => 'The contact form mail addresses are invalid.', 'code' => 'CONFIG_ADDRESSES_INVALID']);
 }
 
 $lang = strtolower((string)($_SERVER['HTTP_X_SITE_LANGUAGE'] ?? 'pl'));
