@@ -97,21 +97,24 @@ $labels = [
         'title' => 'Nowe zapytanie ze strony Górna 22A',
         'name' => 'Imię i nazwisko', 'email' => 'Adres e-mail', 'phone' => 'Telefon',
         'message' => 'Dodatkowe uwagi', 'language' => 'Wersja językowa',
-        'consent' => 'Zgoda', 'consent_text' => 'Wyrażam zgodę na przetwarzanie moich danych osobowych w celu przesłania oferty nieruchomości oraz zaproszenia na dni otwarte, a także kontaktu w tej sprawie drogą e-mailową lub telefoniczną.',
+        'consent' => 'Zgoda', 'consent_details' => 'Treść zaakceptowanej zgody',
+        'consent_text' => 'Wyrażam zgodę na przetwarzanie moich danych osobowych w celu przesłania oferty nieruchomości oraz zaproszenia na dni otwarte, a także kontaktu w tej sprawie drogą e-mailową lub telefoniczną.',
         'date' => 'Data otrzymania'
     ],
     'en' => [
         'title' => 'New enquiry from Górna 22A website',
         'name' => 'Full name', 'email' => 'Email address', 'phone' => 'Phone',
         'message' => 'Additional notes', 'language' => 'Language version',
-        'consent' => 'Consent', 'consent_text' => 'I consent to the processing of my personal data for the purpose of sending me the property offer and an invitation to the open days, and contacting me about this by email or telephone.',
+        'consent' => 'Consent', 'consent_details' => 'Text of accepted consent',
+        'consent_text' => 'I consent to the processing of my personal data for the purpose of sending me the property offer and an invitation to the open days, and contacting me about this by email or telephone.',
         'date' => 'Received at'
     ],
     'de' => [
         'title' => 'Neue Anfrage von der Website Górna 22A',
         'name' => 'Vor- und Nachname', 'email' => 'E-Mail-Adresse', 'phone' => 'Telefon',
         'message' => 'Zusätzliche Hinweise', 'language' => 'Sprachversion',
-        'consent' => 'Einwilligung', 'consent_text' => 'Ich willige in die Verarbeitung meiner personenbezogenen Daten ein, damit mir das Immobilienangebot und eine Einladung zu den Besichtigungstagen zugesandt werden können und wir Sie hierzu per E-Mail oder telefonisch kontaktieren dürfen.',
+        'consent' => 'Einwilligung', 'consent_details' => 'Wortlaut der Einwilligung',
+        'consent_text' => 'Ich willige in die Verarbeitung meiner personenbezogenen Daten ein, damit mir das Immobilienangebot und eine Einladung zu den Besichtigungstagen zugesandt werden können und wir Sie hierzu per E-Mail oder telefonisch kontaktieren dürfen.',
         'date' => 'Eingegangen am'
     ]
 ];
@@ -125,14 +128,14 @@ $rows = [
     [$label['message'], $message !== '' ? $message : '—'],
     [$label['language'], strtoupper($lang)],
     [$label['consent'], 'Tak / Yes'],
-    [$label['consent_text'], ''],
+    [$label['consent_details'], $label['consent_text']],
     [$label['date'], $receivedAt]
 ];
 
 $lines = [$label['title'], str_repeat('=', 48), ''];
 foreach ($rows as [$rowLabel, $value]) {
-    $lines[] = $rowLabel . ($value !== '' ? ':' : '');
-    if ($value !== '') $lines[] = $value;
+    $lines[] = $rowLabel . ':';
+    $lines[] = $value;
     $lines[] = '';
 }
 $plainText = implode("\r\n", $lines);
