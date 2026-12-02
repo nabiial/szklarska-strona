@@ -3,10 +3,28 @@ const JSON_HEADERS = {
   "Cache-Control": "no-store"
 };
 
-const HOMEPL_CONTACT_ENDPOINT = "https://gorna22a.pl/contact-mail.php";
+const CONSENT_TEXT = {
+  pl: "Wyrażam zgodę na przetwarzanie moich danych osobowych w celu przesłania oferty nieruchomości oraz zaproszenia na dni otwarte, a także kontaktu w tej sprawie drogą e-mailową lub telefoniczną.",
+  en: "I consent to the processing of my personal data for the purpose of sending me the property offer and an invitation to the open days, and contacting me about this by email or telephone.",
+  de: "Ich willige in die Verarbeitung meiner personenbezogenen Daten ein, damit mir das Immobilienangebot und eine Einladung zu den Besichtigungstagen zugesandt werden können und wir Sie hierzu per E-Mail oder telefonisch kontaktieren dürfen."
+};
 
 function jsonResponse(body, status = 200) {
   return new Response(JSON.stringify(body), { status, headers: JSON_HEADERS });
+}
+
+function clean(value, maxLength) {
+  return typeof value === "string" ? value.trim().slice(0, maxLength) : "";
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[character]);
 }
 
 function getLanguage(request) {
@@ -29,14 +47,13 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ error: "Request is too large." }, 413);
   }
 
-  let rawBody;
   let body;
   try {
-    rawBody = await request.text();
-    if (rawBody.length > 12000) {
+    const raw = await request.text();
+    if (raw.length > 12000) {
       return jsonResponse({ error: "Request is too large." }, 413);
     }
-    body = JSON.parse(rawBody);
+    body = JSON.parse(raw);
     if (!body || typeof body !== "object" || Array.isArray(body)) {
       return jsonResponse({ error: "Invalid request body." }, 400);
     }
@@ -44,51 +61,100 @@ export async function onRequestPost({ request, env }) {
     return jsonResponse({ error: "Invalid request body." }, 400);
   }
 
-  // Honeypot: fake success for simple bots without contacting home.pl.
-  if (typeof body.website === "string" && body.website.trim()) {
-    return jsonResponse({ ok: true });
+  // Honeypot for simple automated spam submissions.
+  if (clean(body.website, 200)) return jsonResponse({ ok: true });
+
+  const fullName = clean(body.fullName, 120);
+  const email = clean(body.email, 254).toLowerCase();
+  const phone = clean(body.phone, 40);
+  const message = clean(body.message, 5000);
+  const consent = body.consent === "yes";
+
+  if (fullName.length < 2) {
+    return jsonResponse({ error: "Please enter your name." }, 400);
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return jsonResponse({ error: "Please enter a valid email address." }, 400);
+  }
+  if (!consent) {
+    return jsonResponse({ error: "Required consent is missing." }, 400);
   }
 
-  if (!env.HOMEPL_CONTACT_TOKEN) {
-    console.error("[Gorna 22A] HOMEPL_CONTACT_TOKEN is not configured.");
+  if (!env.RESEND_API_KEY || !env.CONTACT_TO || !env.CONTACT_FROM) {
+    console.error("[Gorna 22A] Resend is not configured: missing one or more required environment variables.");
     return jsonResponse({ error: "The email service is not configured yet." }, 503);
   }
 
+  const lang = getLanguage(request);
+  const receivedAt = new Date().toISOString();
+  const subjectName = fullName.replace(/[\r\n]+/g, " ").slice(0, 100);
+  const subject = "[Górna 22A] Nowe zapytanie od " + subjectName;
+
+  const rows = [
+    ["Imię i nazwisko", fullName],
+    ["Adres e-mail", email],
+    ["Telefon", phone || "Nie podano"],
+    ["Dodatkowe uwagi", message || "Brak"],
+    ["Wersja językowa", lang.toUpperCase()],
+    ["Zgoda", "Tak"],
+    ["Treść zaakceptowanej zgody", CONSENT_TEXT[lang]],
+    ["Data otrzymania", receivedAt]
+  ];
+
+  const html = [
+    '<div style="font-family:Arial,sans-serif;max-width:680px;color:#222;line-height:1.55">',
+    '<h2>Nowe zapytanie ze strony Górna 22A</h2>',
+    '<table cellpadding="8" cellspacing="0" style="border-collapse:collapse;width:100%">',
+    rows.map(([label, value]) =>
+      '<tr><th align="left" valign="top" style="width:220px;border-bottom:1px solid #ddd;text-align:left">' +
+      escapeHtml(label) +
+      '</th><td style="border-bottom:1px solid #ddd;white-space:pre-wrap">' +
+      escapeHtml(value) +
+      '</td></tr>'
+    ).join(""),
+    '</table>',
+    '<p style="margin-top:20px;color:#666;font-size:12px">Aby odpowiedzieć osobie zainteresowanej, użyj przycisku „Odpowiedz” — adres klienta jest ustawiony jako Reply-To.</p>',
+    '</div>'
+  ].join("");
+
+  const text = rows.map(([label, value]) => label + ":\n" + value).join("\n\n");
+
   try {
-    const upstream = await fetch(HOMEPL_CONTACT_ENDPOINT, {
+    const providerResponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json",
-        "X-Homepl-Contact-Token": env.HOMEPL_CONTACT_TOKEN,
-        "X-Site-Language": getLanguage(request)
+        "Authorization": "Bearer " + env.RESEND_API_KEY,
+        "Content-Type": "application/json"
       },
-      body: rawBody,
-      cache: "no-store",
-      redirect: "follow"
+      body: JSON.stringify({
+        from: env.CONTACT_FROM,
+        to: [env.CONTACT_TO],
+        reply_to: email,
+        subject,
+        html,
+        text
+      })
     });
 
-    let result = {};
-    try {
-      result = await upstream.json();
-    } catch (_) {}
-
-    if (!upstream.ok || result.ok !== true) {
-      const status = [400, 413].includes(upstream.status) ? upstream.status : 502;
+    if (!providerResponse.ok) {
+      const providerError = await providerResponse.text();
       console.error(
-        "[Gorna 22A] home.pl contact endpoint failed:",
-        upstream.status,
-        typeof result.code === "string" ? result.code : "NO_DIAGNOSTIC_CODE"
+        "[Gorna 22A] Resend rejected contact email:",
+        providerResponse.status,
+        providerError.slice(0, 1000)
       );
       return jsonResponse(
-        { error: result.error || "The message could not be sent. Please try again later." },
-        status
+        { error: "The message could not be sent. Please try again later." },
+        502
       );
     }
 
     return jsonResponse({ ok: true });
   } catch (error) {
-    console.error("[Gorna 22A] home.pl contact request failed:", String(error));
-    return jsonResponse({ error: "The message could not be sent. Please try again later." }, 502);
+    console.error("[Gorna 22A] Resend request failed:", String(error));
+    return jsonResponse(
+      { error: "The message could not be sent. Please try again later." },
+      502
+    );
   }
 }
